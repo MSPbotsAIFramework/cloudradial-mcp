@@ -298,7 +298,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_archive_item',
   'method': 'GET',
   'path': '/v2/odata/archiveitem',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List archive items. Lists the reports stored in the tenant's archive folders. Supports `$filter`, `$select`, `$orderby`, "
              '`$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow `@odata.nextLink` for the rest). For '
              "example: - a folder's items, newest first: `$filter=companyReportFolderId eq 17&$orderby=dateUploaded desc`; - error items "
@@ -515,7 +515,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_article',
   'method': 'GET',
   'path': '/v2/odata/article',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List articles. Lists the knowledge base articles of the partner's companies. Supports `$filter`, `$select`, `$orderby`, "
              '`$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow '
              "`@odata.nextLink` for the rest). For example: - one company's articles: `$filter=companyId eq 1042`; - front-page articles: "
@@ -607,7 +607,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_article_article_id',
   'method': 'GET',
   'path': '/v2/article/{articleId}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Get an article. Returns one knowledge base article by id. The article is returned as is, not wrapped in the standard '
              'response envelope. Deleted articles are not found. To list or search articles, use `GET /v2/odata/article`.',
   'params': [{'py': 'article_id',
@@ -943,7 +943,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_assessment',
   'method': 'GET',
   'path': '/v2/odata/assessment',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List assessments. Lists the assessments of the partner's companies, with scores. Supports `$filter`, `$select`, `$orderby`, "
              '`$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow '
              '`@odata.nextLink` for the rest). One set holds every kind of assessment, told apart by `type`: - `10` templates, for example '
@@ -2102,7 +2102,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_catalog',
   'method': 'GET',
   'path': '/v2/odata/catalog',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List catalog items. Lists the service catalog items and question templates of the partner's companies, with their settings "
              'flattened onto each row and their `tags` and `groups` as comma-separated text. Questions are not included; list them with '
              '`GET /v2/odata/catalogquestion?$filter=companyCatalogId eq {id}` or read one item with `GET /v2/catalog/{id}`. Supports '
@@ -2477,7 +2477,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_company',
   'method': 'GET',
   'path': '/v2/odata/company',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List companies. Lists the partner's companies: its own company and its client companies. Supports `$filter`, `$select`, "
              '`$orderby`, `$expand` (`articles`, `endpoints`), `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page '
              "holds at most 200 rows; follow `@odata.nextLink` for the rest). For example `$filter=contains(name, 'Contoso')`, "
@@ -2658,7 +2658,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_company_group_company',
   'method': 'GET',
   'path': '/v2/odata/companygroupcompany',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'List company group memberships. Lists which client companies belong to which company groups, one row per group and company. '
              'Supports `$filter`, `$select`, `$orderby`, `$expand` (`company`, `companyGroup`), `$top`, `$skip` and `$count`, with the '
              "standard v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example: - a group's "
@@ -3444,7 +3444,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_course_lesson',
   'method': 'GET',
   'path': '/v2/odata/courselesson',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List course lessons. Lists the lessons of the tenant's training courses, with their course name and company. Supports "
              '`$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow '
              "`@odata.nextLink` for the rest). For example: - a course's lessons in order: `$filter=courseId eq 215&$orderby=order`; - one "
@@ -3650,7 +3650,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_course',
   'method': 'GET',
   'path': '/v2/odata/course',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List courses. Lists the tenant's training courses with their enrollment and completion counts. Supports `$filter`, "
              '`$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow '
              "`@odata.nextLink` for the rest). For example: - one company's courses: `$filter=companyId eq 1042`; - one company's Bigger "
@@ -3742,7 +3742,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_course_id',
   'method': 'GET',
   'path': '/v2/course/{id}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Get a course. Returns one course in a standard response envelope: its details, the user groups it is assigned to (`groups`), '
              'its `settings` (`passScore`, `externalCourseUrl`, `courseImageUrl`, `prerequisites`), the number of open enrollments '
              '(`enrollmentCount`) and the number of completed enrollments (`completionCount`). The short description is returned as '
@@ -4228,7 +4228,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_domain',
   'method': 'GET',
   'path': '/v2/odata/domain',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List company domains. Lists the internet domains recorded for the partner's companies, whether entered by hand or synced "
              'from Microsoft 365. Supports `$filter`, `$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and `$count`, with the '
              'standard v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example: - one '
@@ -4427,7 +4427,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_endpoint_application',
   'method': 'GET',
   'path': '/v2/odata/endpointapplication',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List endpoint applications. Lists the installed applications recorded on the partner's endpoints; applications on deleted "
              'endpoints are not listed. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 '
              "paging limit (follow `@odata.nextLink` for the rest). For example, one endpoint's applications: `$filter=endpointId eq "
@@ -4702,7 +4702,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_endpoint_serial_number_custom_propert_0ffe51',
   'method': 'GET',
   'path': '/v2/endpoint/{serialNumber}/custom-property/{customPropertyName}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Get an endpoint custom property by serial number. Returns the custom property with this name on the endpoint with this '
              'serial number. Names are matched exactly. To list custom properties, use `GET /v2/odata/endpointcustomproperty`.',
   'params': [{'py': 'serial_number',
@@ -4812,7 +4812,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_endpoint_machine_name_manufacturer_cu_f705f0',
   'method': 'GET',
   'path': '/v2/endpoint/{machineName}/{manufacturer}/custom-property/{customPropertyName}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Get an endpoint custom property by machine name and manufacturer. Returns the custom property with this name on the endpoint '
              'with this machine name and manufacturer. Names are matched exactly. Note the segment order: machine name first, then '
              'manufacturer. To list custom properties, use `GET /v2/odata/endpointcustomproperty`.',
@@ -4982,7 +4982,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_endpoint',
   'method': 'GET',
   'path': '/v2/odata/endpoint',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List endpoints. Lists the endpoints (managed devices) of the partner's companies. Supports `$filter`, `$select`, `$orderby`, "
              '`$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For '
              "example, one company's servers: `$filter=companyId eq 42 and isServer eq true`. Related data (graphics cards, local user "
@@ -5074,7 +5074,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_endpoint_serial_number',
   'method': 'GET',
   'path': '/v2/endpoint/{serialNumber}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Get an endpoint by serial number. Returns the first endpoint with this serial number, with its custom properties '
              '(`customProperties`), graphics cards, local user accounts, audit policies, battery and Microsoft Defender status. To list or '
              'search endpoints, use `GET /v2/odata/endpoint`.',
@@ -5153,7 +5153,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_endpoint_machine_name_manufacturer',
   'method': 'GET',
   'path': '/v2/endpoint/{machineName}/{manufacturer}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Get an endpoint by machine name and manufacturer. Returns the first endpoint with this machine name and manufacturer, with '
              'its custom properties (`customProperties`) and graphics cards. Note the segment order: machine name first, then manufacturer '
              '(the update and delete routes take the manufacturer first). When no endpoint matches, the response is still `200` with '
@@ -5287,7 +5287,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_endpoint_id_endpoint_id',
   'method': 'GET',
   'path': '/v2/endpoint/id/{endpointId}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "Get an endpoint by id. Returns the stored endpoint record with this id, including its custom properties. The record's shape "
              'follows the stored endpoint and differs from the endpoint returned by `GET /v2/endpoint/{serialNumber}`.',
   'params': [{'py': 'endpoint_id',
@@ -6938,7 +6938,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_media',
   'method': 'GET',
   'path': '/v2/odata/media',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List media items. Lists the files in the partner's media library (details only, not the file content). Supports `$filter`, "
              '`$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; '
              "follow `@odata.nextLink` for the rest). For example `$filter=startswith(contentType, 'image/')` or `$orderby=dateCreated "
@@ -7030,7 +7030,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_media_id',
   'method': 'GET',
   'path': '/v2/media/{id}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Get a media item. Returns the details of one media library item by id, wrapped in the standard response envelope. The file '
              'content is not returned. Deleted items are not found. To list or search media, use `GET /v2/odata/media`.',
   'params': [{'py': 'id',
@@ -7983,7 +7983,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_product',
   'method': 'GET',
   'path': '/v2/odata/product',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List products. Lists the planner (technology roadmap) items of the partner's companies: products and projects that are "
              'installed, proposed or scheduled for a company, with their status, priority, pricing and time estimates. Tags are not '
              'included; read one item with `GET /v2/product/{id}` for its tags. Supports `$filter` (for example `companyId eq 42 and '
@@ -8075,7 +8075,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_product_id',
   'method': 'GET',
   'path': '/v2/product/{id}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "Get a product. Returns one planner (technology roadmap) item of any of the partner's companies, with its status, priority, "
              'schedule, pricing, time estimates and tags. Deleted items are not found. To list or search items, use `GET '
              '/v2/odata/product`.',
@@ -8173,7 +8173,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_quickstart',
   'method': 'GET',
   'path': '/v2/odata/quickstart',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List quickstarts. Lists the quickstarts of the partner's companies. Supports `$filter`, `$select`, `$orderby`, "
              '`$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow '
              "`@odata.nextLink` for the rest). For example `$filter=companyId eq 1042` or `$filter=category eq 'Email'`. Deleted "
@@ -8265,7 +8265,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_quickstart_quickstart_id',
   'method': 'GET',
   'path': '/v2/quickstart/{quickstartId}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Get a quickstart. Returns one quickstart by id. The quickstart is returned as is, not wrapped in the standard response '
              'envelope. Deleted quickstarts are not found. To list or search quickstarts, use `GET /v2/odata/quickstart`.',
   'params': [{'py': 'quickstart_id',
@@ -8617,7 +8617,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_service_install',
   'method': 'GET',
   'path': '/v2/odata/serviceinstall',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List service installs. Lists which services are installed on which endpoints, with each install's status, startup type and "
              'version. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per '
              'page; follow `@odata.nextLink` for the rest). For example: - the services on an endpoint: `$filter=endpointId eq 5531`; - '

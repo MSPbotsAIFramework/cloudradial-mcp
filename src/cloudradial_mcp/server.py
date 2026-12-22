@@ -82,7 +82,7 @@ def create_mcp_server(settings: Settings, check_grant=None) -> FastMCP:
     """Build the FastMCP server instance and register all CloudRadial tools.
 
     check_grant(tool_name) -> bool is the single grant gate for the spec-generated tools
-    (all off by default: without it none of them is registered).
+    (only ordinary reads are registered, shipped switched off behind tools/explicit.py; without it none is registered).
     """
     # DNS-rebinding protection is a browser-oriented safeguard that rejects
     # non-localhost Host headers with 421. Disable it so the server works

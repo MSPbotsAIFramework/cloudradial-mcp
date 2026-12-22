@@ -125,7 +125,7 @@ def _args(op):
 
 _GRANT = {"fn": lambda n: True}
 _APP = FastMCP("t")
-G.register(_APP, FACTORY, check_grant=lambda n: _GRANT["fn"](n))
+G.register(_APP, FACTORY, check_grant=lambda n: _GRANT["fn"](n), served=("read", "restricted_read", "write", "high_risk"))
 
 
 def _app(grant=lambda n: True):
@@ -247,7 +247,29 @@ async def test_error_envelope(name):
                 return_value=httpx.Response(status, json={"message": "boom"}))
             data = json.loads(_text(await app.call_tool(name, _args(op))))
         assert data["error"]["code"] == code and data["error"]["http_status"] == status
-        assert data["error"]["retryable"] is (status != 404 and op["method"] == "GET" and op["cls"] not in ("write", "high_risk"))
+        assert data["error"]["retryable"] is (status != 404 and (op["method"] == "GET" or False) and op["cls"] not in ("write", "high_risk"))
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("exc_cls", [httpx.ConnectError, httpx.ReadTimeout])
+async def test_network_error_returns_envelope(monkeypatch, exc_cls):
+    """Network errors / timeouts never surface as a bare ToolError: upstream_error envelope, writes never retryable."""
+    app = _app()
+
+    async def boom(client, request, **kw):
+        raise exc_cls("boom", request=request)
+
+    monkeypatch.setattr(httpx.AsyncClient, "send", boom)
+    seen = set()
+    for op in OPS:
+        write = op["cls"] in ("write", "high_risk")
+        if write in seen or (write is False and op["method"] != "GET" and not False):
+            continue
+        seen.add(write)
+        data = json.loads(_text(await app.call_tool(op["name"], _args(op))))
+        assert data["error"]["code"] == "upstream_error"
+        assert data["error"]["retryable"] is (not write)
+    assert seen == {True, False}
 
 
 @pytest.mark.asyncio
