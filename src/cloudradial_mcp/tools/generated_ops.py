@@ -2194,7 +2194,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_catalog_id',
   'method': 'GET',
   'path': '/v2/catalog/{id}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "Get a catalog item. Returns one service catalog item (or question template) of any of the partner's companies, with its "
              'routing, notification and approval settings, its tags, its audience (`roleIds`: the roles that see it, empty for every '
              'role), its legacy user groups (`groups`, deprecated) and its questions in display order. When the item was published from a '
@@ -5735,7 +5735,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_flexible_asset_field',
   'method': 'GET',
   'path': '/v2/odata/flexibleassetfield',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List flexible asset fields. Lists the fields of the partner's flexible asset types; deleted fields are not listed. Supports "
              '`$filter`, `$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow '
              "`@odata.nextLink` for the rest). With `$expand=type`, fields of deleted types are not listed. For example, one type's fields "
@@ -6125,7 +6125,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_flexible_asset_type',
   'method': 'GET',
   'path': '/v2/odata/flexibleassettype',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List flexible asset types. Lists the partner's flexible asset types; deleted types are not listed. Supports `$filter`, "
              '`$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` '
              "for the rest). Use `$expand=fields` to include each type's fields. To create or change a type, use "
@@ -6301,7 +6301,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_compatibility_flexible_assets',
   'method': 'GET',
   'path': '/compatibility/flexible_assets',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'List flexible assets (IT Glue format). Lists the flexible assets of one type, a page at a time, in IT Glue JSON:API format. '
              '`filter[flexible-asset-type-id]` is required; narrow further with `filter[organization-id]` and `filter[name]` (the name '
              'contains the text). Sort with `sort` by `id`, `name`, `created_at` or `updated_at` (prefix `-` for descending); the default '
@@ -6396,7 +6396,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_compatibility_flexible_assets_id',
   'method': 'GET',
   'path': '/compatibility/flexible_assets/{id}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Get a flexible asset (IT Glue format). Returns one flexible asset by id in IT Glue JSON:API format, with its type and '
              'organization in `relationships`.',
   'params': [{'py': 'id',
@@ -6476,7 +6476,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_flexible_asset',
   'method': 'GET',
   'path': '/v2/odata/flexibleasset',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "List flexible assets. Lists the flexible assets of the partner's companies; deleted assets are not listed. Supports "
              '`$filter`, `$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow '
              "`@odata.nextLink` for the rest). With `$expand=type`, assets of deleted types are not listed. For example, one company's "
@@ -6568,7 +6568,7 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_flexible_asset_id',
   'method': 'GET',
   'path': '/v2/flexible-asset/{id}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "Get a flexible asset. Returns one flexible asset by id, with its trait values in `traits` keyed by the field's name key. To "
              'list or search flexible assets, use `GET /v2/odata/flexibleasset`.',
   'params': [{'py': 'id',
