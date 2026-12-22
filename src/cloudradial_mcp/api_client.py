@@ -123,10 +123,15 @@ class CloudRadialClient:
         path: str,
         params: dict | None = None,
         json_body: Any = None,
+        extra_headers: dict[str, str] | None = None,
+        retry_5xx: bool = True,
     ) -> Any:
         client = _get_http_client()
         target = f"{self._base_url}{path}"
         headers = self._headers()
+        for k, v in (extra_headers or {}).items():  # spec-declared headers / body content type; never auth
+            if k.lower() not in ("authorization", "accept", "content-length", "host"):
+                headers[k] = v
         params = self._clean_params(params)
 
         last_exc: Exception | None = None
@@ -142,12 +147,12 @@ class CloudRadialClient:
                 )
             except httpx.RequestError as e:
                 last_exc = e
-                if attempt < _MAX_RETRIES:
+                if attempt < _MAX_RETRIES and retry_5xx:
                     await asyncio.sleep(min(2**attempt, _MAX_BACKOFF_SECONDS))
                     continue
                 raise CloudRadialError(0, f"Could not reach {target!r}: {e or type(e).__name__}") from e
 
-            if resp.status_code in _RETRYABLE_STATUS and attempt < _MAX_RETRIES:
+            if resp.status_code in _RETRYABLE_STATUS and attempt < _MAX_RETRIES and (retry_5xx or resp.status_code == 429):
                 await asyncio.sleep(self._retry_delay(resp, attempt))
                 continue
 
@@ -171,3 +176,29 @@ class CloudRadialClient:
 
     async def delete(self, path: str, params: dict | None = None, json_body: Any = None) -> Any:
         return await self.request("DELETE", path, params=params, json_body=json_body)
+
+
+class SpecClient:
+    """Adapter the spec-generated tools (tools/generated.py) call: ``request(method, path, params=, json_body=, headers=)``.
+
+    Reads retry on 429/5xx as before; anything that can change state (non-GET, or a GET flagged
+    side_effect) retries on 429 only. Credentials stay in CloudRadialClient.
+    """
+
+    def __init__(self, client: CloudRadialClient):
+        self._client = client
+
+    async def request(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: dict | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        side_effect: bool = False,
+    ) -> Any:
+        write = method.upper() != "GET" or side_effect
+        return await self._client.request(
+            method, path, params=params, json_body=json_body, extra_headers=headers, retry_5xx=not write
+        )

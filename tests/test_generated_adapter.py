@@ -1,0 +1,100 @@
+"""Adapter/registration tests for the spec-generated CloudRadial tools (SpecClient, grant gate in create_mcp_server)."""
+import json
+
+import httpx
+import pytest
+
+from cloudradial_mcp import api_client
+from cloudradial_mcp.api_client import CloudRadialClient, CloudRadialError, SpecClient
+from cloudradial_mcp.config import Settings
+from cloudradial_mcp.server import create_mcp_server
+from cloudradial_mcp.tools.generated_ops import OPS
+
+
+def _install(monkeypatch, handler):
+    monkeypatch.setattr(api_client, "_http_client", httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+
+    async def nosleep(_):
+        return None
+
+    monkeypatch.setattr(api_client.asyncio, "sleep", nosleep)
+    return SpecClient(CloudRadialClient("pub", "priv"))
+
+
+@pytest.mark.asyncio
+async def test_spec_client_basic_auth_json_body_and_patch_content_type(monkeypatch):
+    seen = {}
+
+    def handler(req):
+        seen["req"] = req
+        return httpx.Response(200, json={"ok": 1})
+
+    sc = _install(monkeypatch, handler)
+    await sc.request("PATCH", "/v2/courseenrollment/5", json_body=[{"op": "replace"}],
+                     headers={"Content-Type": "application/json-patch+json", "Authorization": "evil"})
+    r = seen["req"]
+    assert r.method == "PATCH" and r.url.path == "/v2/courseenrollment/5"
+    assert r.headers["Content-Type"] == "application/json-patch+json"
+    assert r.headers["Authorization"].startswith("Basic ") and "evil" not in r.headers["Authorization"]
+    assert json.loads(r.content) == [{"op": "replace"}]
+
+
+@pytest.mark.asyncio
+async def test_writes_retry_only_on_429_reads_retry_5xx(monkeypatch):
+    calls = {"n": 0}
+
+    def h500(req):
+        calls["n"] += 1
+        return httpx.Response(503, json={"message": "down"})
+
+    sc = _install(monkeypatch, h500)
+    with pytest.raises(CloudRadialError):
+        await sc.request("POST", "/v2/company", json_body={})
+    assert calls["n"] == 1
+    calls["n"] = 0
+    with pytest.raises(CloudRadialError):
+        await sc.request("GET", "/v2/company/1")
+    assert calls["n"] == 4  # 1 + 3 retries
+    calls["n"] = 0
+    with pytest.raises(CloudRadialError):  # GET typed side effect behaves as a write
+        await sc.request("GET", "/v2/x", side_effect=True)
+    assert calls["n"] == 1
+
+    def h429(req):
+        calls["n"] += 1
+        return httpx.Response(429, headers={"Retry-After": "0"}, json={})
+
+    calls["n"] = 0
+    sc = _install(monkeypatch, h429)
+    with pytest.raises(CloudRadialError):
+        await sc.request("DELETE", "/v2/company/1")
+    assert calls["n"] == 4
+
+
+@pytest.mark.asyncio
+async def test_write_error_envelope_not_retryable(monkeypatch):
+    from cloudradial_mcp.tools import generated as G
+
+    op = next(o for o in OPS if o["method"] == "POST" and o["cls"] == "write")
+    mcp_calls = []
+
+    class Boom:
+        async def request(self, *a, **k):
+            raise CloudRadialError(503, "down")
+
+    fn = G._build_fn(op, lambda: Boom(), lambda n: True)
+    kw = {p["py"]: ("1" if p["type"] != "integer" else 1) for p in op["params"] if p["req"]}
+    if op["body"] and op["body"]["req"]:
+        kw["body"] = {}
+    out = json.loads(await fn(confirm=True, **kw))
+    assert out["error"]["retryable"] is False
+
+
+@pytest.mark.asyncio
+async def test_server_registers_generated_tools_only_behind_grant():
+    s = Settings()
+    names = {t.name for t in await create_mcp_server(s).list_tools()}
+    assert not any(o["name"] in names for o in OPS)
+    gated = {t.name: t for t in await create_mcp_server(s, check_grant=lambda n: True).list_tools()}
+    assert all(o["name"] in gated and gated[o["name"]].meta["requiresExplicitGrant"] is True for o in OPS)
+    assert "cloudradial_get_companies" in names
