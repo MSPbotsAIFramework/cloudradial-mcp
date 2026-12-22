@@ -98,3 +98,44 @@ async def test_server_registers_generated_tools_only_behind_grant():
     gated = {t.name: t for t in await create_mcp_server(s, check_grant=lambda n: True).list_tools()}
     assert all(o["name"] in gated and gated[o["name"]].meta["requiresExplicitGrant"] is True for o in OPS)
     assert "cloudradial_get_companies" in names
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("exc", [httpx.ConnectError("refused"), httpx.ReadTimeout("slow"), httpx.ConnectTimeout("t/o")])
+async def test_network_error_read_retried_write_not(monkeypatch, exc):
+    calls = {"n": 0}
+
+    def boom(req):
+        calls["n"] += 1
+        raise exc
+
+    sc = _install(monkeypatch, boom)
+    with pytest.raises(CloudRadialError) as e:
+        await sc.request("GET", "/v2/company/1")
+    assert e.value.status_code == 0 and calls["n"] == 4  # 1 + 3 retries
+    calls["n"] = 0
+    with pytest.raises(CloudRadialError) as e:
+        await sc.request("POST", "/v2/company", json_body={})
+    assert e.value.status_code == 0 and calls["n"] == 1  # a write is never replayed after a network failure
+    calls["n"] = 0
+    with pytest.raises(CloudRadialError):
+        await sc.request("GET", "/v2/x", side_effect=True)
+    assert calls["n"] == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("exc", [httpx.ConnectError("refused"), httpx.ReadTimeout("slow")])
+async def test_generated_tool_network_error_envelope(monkeypatch, exc):
+    """End to end through a generated tool: a network failure/timeout returns an upstream_error envelope; only reads are retryable."""
+    from cloudradial_mcp.tools import generated as G
+
+    sc = _install(monkeypatch, lambda req: (_ for _ in ()).throw(exc))
+    for cls_set, confirm in ((("read", "restricted_read"), False), (("write", "high_risk"), True)):
+        op = next(o for o in OPS if o["method"] == ("GET" if not confirm else "POST") and o["cls"] in cls_set)
+        fn = G._build_fn(op, lambda: sc, lambda n: True)
+        kw = {p["py"]: ("1" if p["type"] != "integer" else 1) for p in op["params"] if p["req"]}
+        if op["body"] and op["body"]["req"]:
+            kw["body"] = {}
+        out = json.loads(await fn(confirm=True, **kw) if confirm else await fn(**kw))
+        assert out["error"]["code"] == "upstream_error"
+        assert out["error"]["retryable"] is (not confirm)

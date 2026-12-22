@@ -214,7 +214,7 @@ def _build_fn(op, client_factory, check_grant, guard=None):
             msg = str(exc)
             if is_write:
                 msg = "Could not confirm the change. Verify before retrying."
-            return error_envelope(code, msg, (not is_write) and (st == 429 or st >= 500), st)
+            return error_envelope(code, msg, (not is_write) and (st in (0, 429) or st >= 500), st)
         if data is None:
             return json.dumps({"ok": True})
         return render(data)
