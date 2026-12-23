@@ -43,7 +43,7 @@ async def failure(client, write):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("write", WRITES)
-@pytest.mark.parametrize("outcome", [500, 502, 503, 504, 408, *SENT])
+@pytest.mark.parametrize("outcome", [302, 307, 500, 502, 503, 504, 408, *SENT])
 async def test_unclear_write_is_sent_once_and_says_so(upstream, outcome, write):
     error = await failure(upstream(outcome), write)
     assert len(upstream.seen) == 1

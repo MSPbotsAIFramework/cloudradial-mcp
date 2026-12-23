@@ -179,6 +179,8 @@ class CloudRadialClient:
                 await asyncio.sleep(self._retry_delay(resp, attempt))
                 continue
 
+            if write and 300 <= resp.status_code < 400:  # an unfollowed redirect is no confirmation
+                raise _write_error(resp.status_code)
             try:
                 self._raise_for_status(resp)
             except CloudRadialError as e:
