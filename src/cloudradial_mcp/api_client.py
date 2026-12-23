@@ -74,7 +74,7 @@ def _write_error(status_code: int, *, sent: bool = True, detail: str = "") -> Cl
     if detail:
         what += f" ({detail[:300]})"
     return CloudRadialError(
-        status_code,
+        status_code if status_code >= 500 else 0,  # never filed as a bad argument
         f"Result unknown: {what}. The change may already have been carried out. "
         "Check in CloudRadial first; do not run it again before that.",
         write=True,
@@ -165,6 +165,7 @@ class CloudRadialClient:
                     params=params,
                     json=json_body,
                     auth=self._auth,
+                    follow_redirects=not write,  # following one would send the change again
                 )
             except httpx.RequestError as e:
                 last_exc = e

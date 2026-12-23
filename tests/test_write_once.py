@@ -24,10 +24,10 @@ def upstream(monkeypatch):
         def handler(request):
             seen.append(request)
             if isinstance(outcome, int):
-                return httpx.Response(outcome, json={"message": "vendor says no"}, headers={"Retry-After": "1"})
+                return httpx.Response(outcome, json={"message": "vendor says no"}, headers={"Retry-After": "1", "Location": "https://y.test/moved"})
             raise outcome("boom", request=request)
 
-        http = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+        http = httpx.AsyncClient(transport=httpx.MockTransport(handler), follow_redirects=True)  # as in the module
         monkeypatch.setattr(api, "_get_http_client", lambda: http)
         return api.CloudRadialClient("pub", "priv", "https://cr.test")
 
@@ -43,7 +43,7 @@ async def failure(client, write):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("write", WRITES)
-@pytest.mark.parametrize("outcome", [302, 307, 500, 502, 503, 504, 408, *SENT])
+@pytest.mark.parametrize("outcome", [301, 302, 303, 307, 308, 500, 502, 503, 504, 408, *SENT])
 async def test_unclear_write_is_sent_once_and_says_so(upstream, outcome, write):
     error = await failure(upstream(outcome), write)
     assert len(upstream.seen) == 1
