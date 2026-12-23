@@ -10134,10 +10134,10 @@ UNTESTED = True
 # $filter / $orderby / $select / $expand / sort / include may name (see server._query_guard): money, custom fields,
 # links, free-form content, personal contact data and secrets.
 DROP_PATTERN = (
-    r"^(?!.*(cost[_\s.-]?cent(re|er)|exchange[_\s.-]?rate|tax[_\s.-]?rates?)).*("
+    r"^(?!(?:cost[_\s.-]?cent(?:re|er)s?|exchange[_\s.-]?rates?|tax[_\s.-]?rates?)(?:[_\s.-]?id)?$).*("
     r"pric(e|ing)|cost|^rates?$|(hourly|billing|charge|default|travel|overtime|unit)[_\s.-]?rates?|rate[_\s.-]?cards?|mark[_\s.-]?up|margin|revenue|budget|profit|salary"
     r"|custom[_\s.-]?(field|propert|column|data)"
-    r"|url$|uri$|link$|links$|href|^published[_\s.-]?id$|report[_\s.-]?access"
+    r"|ur[il]s?\d*(?:$|[_\s.-]|(?-i:[A-Z]))|links?\d*(?:$|[_\s.-]|(?-i:[A-Z]))|href|sso[_\s.-]?keys?|^published[_\s.-]?id$|report[_\s.-]?access"
     r"|password|passwd|passphrase|secret|token|api[_\s.-]?key|private[_\s.-]?key|credential|certificate|signature"
     r"|e[_\s.-]?mail|phone|mobile|user[_\s.-]?name|^login$|log(on|in)[_\s.-]?name|external[_\s.-]?link|cookie|logged[_\s.-]?(on|in)[_\s.-]?user"
     r"|^(body|html|content|comment|comments|notes?|text[_\s.-]?value|explanation|remediation|payload|script|command|trace|logs?)$"

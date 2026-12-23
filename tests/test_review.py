@@ -396,3 +396,54 @@ def test_empty_delete_204_and_filled_writes_stay_ok(monkeypatch):
     client = api.CloudRadialClient("p", "q", "https://cr.test")
     assert asyncio.run(client.request("DELETE", "/x")) is None
     assert asyncio.run(client.request("POST", "/x")) == {"id": 1}
+
+
+@pytest.mark.parametrize("key", ["urls", "urlPath", "logoURL2", "ExternalUrls", "uris", "uri_list", "profileLinks", "linkType", "ssoKey", "sso_key", "SSO-Key"])
+def test_link_variants_and_sso_key_never_come_back(key):
+    from cloudradial_mcp.tools import generated_review as R
+
+    out = json.loads(R.shape({"params": []}, {}, {"id": 1, key: "x", "nested": [{key: "y", "name": "n"}]}))
+    assert out == {"id": 1, "nested": [{"name": "n"}]}
+
+
+@pytest.mark.parametrize("key", ["curly", "urinary", "linked", "security", "currency"])
+def test_words_that_only_contain_a_link_stem_stay(key):
+    assert key in json.loads(G.render({key: 1}))
+
+
+@pytest.mark.parametrize("key", ["costcenterPassword", "cost_centre_token", "exchangeRateSecret", "taxRateEmail", "costCenterUnitCost"])
+def test_keep_list_applies_to_exact_names_only(key):
+    assert key not in json.loads(G.render({key: 1}))
+
+
+@pytest.mark.parametrize("value", ["ssoKey eq 'a'", "sso_key ne null", "urlPath eq 'a'", "logoURL2 eq 'a'", "costcenterPassword eq 'a'"])
+def test_guard_refuses_the_new_names(rpc, value):
+    out = rpc("tools/call", {"name": QUERY_TOOL, "arguments": {"filter": value}}, OPEN)
+    assert "not available" in _text(out)
+    assert not rpc.sent
+
+
+@pytest.mark.parametrize("value", ["pass​word eq 'a'", "pass‌word eq 'a'", "﻿password eq 'a'", "to‍ken eq 'a'"])
+def test_guard_ignores_zero_width_characters(rpc, value):
+    out = rpc("tools/call", {"name": QUERY_TOOL, "arguments": {"filter": value}}, OPEN)
+    assert "not available" in _text(out)
+    assert not rpc.sent
+
+
+def test_zero_width_characters_do_not_hide_a_key_in_a_reply():
+    from cloudradial_mcp.tools import generated_review as R
+
+    op = {"params": []}
+    data = {"data": [{"id": 1, "pass​word": "x", "api﻿Key": "y", "name": "n", "n": [{"to‍ken": "z", "ok": 1}]}], "to​ken": "t"}
+    out = json.loads(R.shape(op, {}, data))
+    assert out == {"data": [{"id": 1, "name": "n", "n": [{"ok": 1}]}]}
+
+
+def test_page_number_hint_points_past_the_rows_already_shown():
+    from cloudradial_mcp.tools import generated_review as R
+
+    op = {"params": [{"wire": "page[size]", "py": "page_size"}, {"wire": "page[number]", "py": "page_number"}]}
+    hint = R._hint(op, {"page_size": 50, "page_number": 1}, 25, 50, None)
+    assert "page[size]=25" in hint and "page[number]=2" in hint
+    hint = R._hint(op, {"page_size": 50, "page_number": 3}, 25, 50, None)
+    assert "page[size]=25" in hint and "page[number]=6" in hint

@@ -40,7 +40,9 @@ async def _query_guard(op, kw, client):
             continue
         if p["wire"] == "$select" and "*" in v:
             return error_envelope("invalid_argument", "$select=* is not available through this tool: name the fields you need")
-        words = _WORDS.findall(_LITERAL.sub("", v))
+        from .tools.generated_review import clean
+
+        words = _WORDS.findall(_LITERAL.sub("", clean(v)))
         for name in [*words, *(f"{a} {b}" for a, b in zip(words, words[1:]))]:  # "Custom Field" is two words
             flat = name.replace("-", "_")  # "E-mail" is read as e_mail, like a response key
             if any(DROP_PATTERN.search(x) for x in (name, flat, _CAMEL.sub("_", flat), flat.lower(), flat.replace("_", ""))):

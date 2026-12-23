@@ -93,7 +93,7 @@ def _hint(op, kw, shown, total, size):
         number = _int(kw.get(wires.get("page[number]", ""))) or 1
         d = max((x for x in range(1, min(shown, size) + 1) if size % x == 0), default=1)
         return (f"Showing {shown} of {total} rows of this page. For the rest repeat with page[size]={d} and "
-                f"page[number]={(number - 1) * size // d + 1}, then raise page[number].")
+                f"page[number]={(number - 1) * size // d + shown // d + 1}, then raise page[number].")
     return f"Showing {shown} of {total} rows; this tool cannot page, narrow the request."
 
 
@@ -105,11 +105,19 @@ _NAME_KEYS = frozenset((
 ))
 
 
+_ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
+
+
+def clean(text):
+    """Drop zero-width characters, which are invisible but split or hide a name."""
+    return _ZERO_WIDTH.sub("", text)
+
+
 def _withheld(text):
     """Whether a name (any case or separator style) is one the response filter withholds."""
     from . import generated as g
 
-    t = text.strip()
+    t = clean(text).strip()
     flat = re.sub(r"[\s.-]+", "_", t)
     snake = _CAMEL.sub("_", flat).lower()
     return any(g.DROP_PATTERN.search(x) for x in (t, t.lower(), flat, snake, snake.replace("_", ""), snake.replace("_", " ")))
@@ -118,7 +126,7 @@ def _withheld(text):
 def _key_ok(k):
     from . import generated as g
 
-    key = str(k).lower()
+    key = clean(str(k)).lower()
     return not (key in g.DROP_FIELDS or key.startswith("@odata.") or _withheld(str(k)))
 
 
@@ -128,14 +136,18 @@ def _pairs(o):
         return [_pairs(v) for v in o]
     if not isinstance(o, dict):
         return o
-    hide = any(re.sub(r"[_\s.-]", "", str(k).lower()) in _NAME_KEYS and isinstance(v, str) and len(v) <= 200 and _withheld(v)
+    hide = any(re.sub(r"[_\s.-]", "", clean(str(k)).lower()) in _NAME_KEYS and isinstance(v, str) and len(v) <= 200 and _withheld(v)
                for k, v in o.items())
     out = {}
     for k, v in o.items():
+        if isinstance(k, str):
+            k = clean(k)
         if hide:
             norm = re.sub(r"[_\s.-]", "", str(k).lower())
             if norm in _NAME_KEYS or (norm.endswith("id") and isinstance(v, int) and not isinstance(v, bool)):
                 out[k] = v
+            continue
+        if isinstance(k, str) and _withheld(k):
             continue
         out[k] = _pairs(v)
     return out
