@@ -10232,10 +10232,17 @@ DROP_PATTERN = (
     r"|ip[_\s.-]?address(?:es)?|^ip$|(?:last|internal|external|client|remote|source|public|local|user)[_\s.-]?ip(?:[_\s.-]?v?[46])?$|mac[_\s.-]?address"
     r"|response[_\s.-]?excerpt|^request$|remediation[_\s.-]?info|evaluation[_\s.-]?info"
     r"|screen[_\s.-]?connect|remote|(^|[_\s.-])(rdp|vnc)($|[_\s.-])|team[_\s.-]?viewer"
-    r"|street[_\s.-]?address|postal[_\s.-]?code|^(latitude|longitude)$)"
+    r"|street[_\s.-]?address|postal[_\s.-]?code|^(latitude|longitude)$"
+    r"|product[_\s.-]?keys?)"
 )
+EXCLUDED = {
+    n: "Dropped on QA return: the endpoint response carries the OS product key; not registered."
+    for n in ("cloudradial_v2_odata_endpoint", "cloudradial_get_v2_endpoint_serial_number",
+              "cloudradial_get_v2_endpoint_machine_name_manufacturer", "cloudradial_get_v2_endpoint_id_endpoint_id")
+}
 
 
 from .generated_review import apply as _apply_review  # noqa: E402
 
 _apply_review(OPS)
+EMPTY_WRITE_UNKNOWN = False  # api_client already rejects an empty/null 200-202; a real 204 is the only bare success

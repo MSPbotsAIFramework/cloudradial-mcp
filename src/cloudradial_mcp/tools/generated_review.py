@@ -107,7 +107,7 @@ def _hint(op, kw, shown, total, size):
         d = max((x for x in range(1, min(shown, size) + 1) if size % x == 0), default=1)
         return (f"Showing {shown} of {total} rows of this page. For the rest repeat with pageSize={d} and "
                 f"page={(number - 1) * size // d + shown // d + 1}, then raise page.")
-    return f"Showing {shown} of {total} rows; this tool cannot page, narrow the request."
+    return f"Showing {shown} of {total} rows; this tool has no paging parameters, narrow the request."
 
 
 _CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
@@ -170,6 +170,8 @@ def shape(op, kw, data):
     """Cut a list reply to what fits and say how to get the rest; None leaves the reply to the default renderer."""
     from . import generated as g
 
+    if op.get("name") in g.SECRET_TOOLS:  # plaintext tools: the default renderer keeps the secret whole
+        return None
     data = _pairs(data)
     text = _shape(op, kw, data, g)
     return g.render(data) if text is None else text

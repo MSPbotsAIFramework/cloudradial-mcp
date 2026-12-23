@@ -10,7 +10,9 @@ from cloudradial_mcp.__main__ import _build_http_app
 from cloudradial_mcp.config import Settings
 from cloudradial_mcp.server import create_mcp_server
 from cloudradial_mcp.tools import explicit, generated as G
-from cloudradial_mcp.tools.generated_ops import OPS
+from cloudradial_mcp.tools.generated_ops import EXCLUDED, OPS as _ALL_OPS
+
+OPS = [o for o in _ALL_OPS if o["name"] not in EXCLUDED]
 
 OPEN = {explicit.HEADER: "1"}
 CREDS = {"X-CloudRadial-Public-Key": "pub", "X-CloudRadial-Private-Key": "priv"}
@@ -506,3 +508,17 @@ def test_truncation_hint_matches_the_paging_style(name, kw, expect):
     op = _op(name)
     out = shape(op, kw, [{"id": i} for i in range(120)])
     assert expect in json.loads(out)["next"]
+
+
+def test_endpoint_tools_with_the_os_product_key_are_not_registered(rpc):
+    gone = {"cloudradial_v2_odata_endpoint", "cloudradial_get_v2_endpoint_serial_number",
+            "cloudradial_get_v2_endpoint_machine_name_manufacturer", "cloudradial_get_v2_endpoint_id_endpoint_id"}
+    assert gone <= set(G.EXCLUDED)
+    assert not gone & {t["name"] for t in rpc("tools/list", headers=OPEN)["tools"]}
+    out = rpc("tools/call", {"name": "cloudradial_v2_odata_endpoint", "arguments": {}}, headers=OPEN)
+    assert out["isError"] and not rpc.sent
+
+
+def test_product_key_is_withheld_and_cannot_be_filtered_on():
+    assert G.DROP_PATTERN.search("productKey") and G.DROP_PATTERN.search("product_key")
+    assert not G.DROP_PATTERN.search("productVersion")

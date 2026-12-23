@@ -208,13 +208,15 @@ class CloudRadialClient:
                     ) from e
                 e.write = write
                 raise
-            if write and resp.status_code == 200:
-                if not resp.content:  # 204 is a normal answer; an empty 200 on create/update/delete is not
-                    raise _write_error(200, detail="empty reply")
+            if write and resp.status_code in (200, 201, 202):  # only a 204 is a bare success
+                if not resp.content:
+                    raise _write_error(resp.status_code, detail="empty reply")
                 try:
-                    resp.json()
+                    body = resp.json()
                 except ValueError:  # not JSON (would surface as raw_response): not a confirmation either
-                    raise _write_error(200, detail="reply was not JSON") from None
+                    raise _write_error(resp.status_code, detail="reply was not JSON") from None
+                if body is None:
+                    raise _write_error(resp.status_code, detail="empty reply")
             return self._parse_body(resp)
 
         # Unreachable in practice (loop always returns or raises above), but

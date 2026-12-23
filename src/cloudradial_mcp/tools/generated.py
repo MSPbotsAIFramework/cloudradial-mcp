@@ -77,7 +77,7 @@ NOT_IDEMPOTENT = frozenset(_hook("NOT_IDEMPOTENT", ()))
 WRITE_KWARGS = dict(_hook("WRITE_KWARGS", {}))
 READ_POST_KWARGS = dict(_hook("READ_POST_KWARGS", {}))
 # optional: True when the client reports a real 204 as a non-empty answer, so an empty answer to a change confirms nothing
-EMPTY_WRITE_UNKNOWN = bool(_hook("EMPTY_WRITE_UNKNOWN", False))
+EMPTY_WRITE_UNKNOWN = bool(_hook("EMPTY_WRITE_UNKNOWN", True))
 # optional callables: describe(op) replaces the summary of change tools; param_desc(op, p) replaces a parameter description there
 _describe = _hook("describe")
 _param_desc = _hook("param_desc")
@@ -489,15 +489,17 @@ def _build_fn(op, client_factory, check_grant, guard=None, shape=None):
             return error_envelope("upstream_error", "The vendor answered without the id of the record. " + UNKNOWN, False)
         if is_write and isinstance(data, dict) and set(data) == {"raw_response"}:  # a 200 that is not JSON confirms nothing
             return error_envelope("upstream_error", "The vendor answered with something that is not JSON. " + UNKNOWN, False)
+        if is_write and data == {"no_content": True}:  # contract: the client returns this marker only for a real 204
+            return json.dumps({"ok": True})
         if data is None:
-            if is_write:
+            if is_write:  # None = an empty 200/201/202 (a real 204 comes back as the marker): the change may have run
                 if EMPTY_WRITE_UNKNOWN:  # an empty answer is no confirmation for this vendor
                     return error_envelope("upstream_error", UNKNOWN, False)
                 return json.dumps({"ok": True})
             return json.dumps({"empty": True, "note": "The vendor answered without any content."})
         if op["cls"] == "restricted_read" and FILE_BODY_KEYS:
             data = _no_file_bodies(data)
-        text = shape(op, kw, data) if shape is not None and op["name"] not in SECRET_TOOLS else None  # vendor-specific paging
+        text = shape(op, kw, data) if shape is not None else None  # vendor-specific paging
         return render(data, frozenset(p["py"] for p in op["params"]), strict=not (DROP_STRICT_ONLY and op["cls"] == "read") and op["name"] not in SECRET_TOOLS,
                       cap=op["name"] not in SECRET_TOOLS) if text is None else text
 

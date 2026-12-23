@@ -16,7 +16,9 @@ except ImportError:  # standalone fastmcp>=2 (async registry accessors)
     _V1 = False
 
 from cloudradial_mcp.tools import generated as G
-from cloudradial_mcp.tools.generated_ops import OPS
+from cloudradial_mcp.tools.generated_ops import EXCLUDED, OPS as _ALL_OPS
+
+OPS = [o for o in _ALL_OPS if o["name"] not in EXCLUDED]
 from cloudradial_mcp.api_client import CloudRadialClient, SpecClient
 
 class _Calls(list):

@@ -9,7 +9,9 @@ from cloudradial_mcp.api_client import CloudRadialClient, CloudRadialError, Spec
 from cloudradial_mcp.config import Settings
 from cloudradial_mcp.server import create_mcp_server
 from cloudradial_mcp.tools import generated as G
-from cloudradial_mcp.tools.generated_ops import OPS
+from cloudradial_mcp.tools.generated_ops import EXCLUDED, OPS as _ALL_OPS
+
+OPS = [o for o in _ALL_OPS if o["name"] not in EXCLUDED]
 
 
 def _install(monkeypatch, handler):
