@@ -61,6 +61,11 @@ class CloudRadialError(Exception):
         self.write = write
         super().__init__(f"CloudRadial API error {status_code}: {message}")
 
+    @property
+    def _code(self) -> str | None:
+        """For a failed change, tells tools/generated.py to return to_envelope() as is (wording and retryable kept)."""
+        return _classify(self.status_code)[0] if self.write else None
+
     def to_envelope(self) -> str:
         code, retryable = _classify(self.status_code)
         if self.status_code == 429:  # rate limited: the change was not carried out, so it can be sent again
@@ -203,8 +208,13 @@ class CloudRadialClient:
                     ) from e
                 e.write = write
                 raise
-            if write and method.upper() in ("POST", "PUT", "PATCH") and resp.status_code == 200 and not resp.content:
-                raise _write_error(200, detail="empty reply")  # a DELETE 204 is a normal answer; an empty create/update is not
+            if write and resp.status_code == 200:
+                if not resp.content:  # 204 is a normal answer; an empty 200 on create/update/delete is not
+                    raise _write_error(200, detail="empty reply")
+                try:
+                    resp.json()
+                except ValueError:  # not JSON (would surface as raw_response): not a confirmation either
+                    raise _write_error(200, detail="reply was not JSON") from None
             return self._parse_body(resp)
 
         # Unreachable in practice (loop always returns or raises above), but

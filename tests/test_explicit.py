@@ -59,8 +59,11 @@ def tools(result):
     return {t["name"]: t for t in result["tools"]}
 
 
-def _served(cls):
-    return [op["name"] for op in OPS if op["cls"] == cls]
+ALL = ("read", "restricted_read", "write", "high_risk")
+
+
+def _served(*classes):
+    return [op["name"] for op in OPS if op["cls"] in (classes or ALL)]
 
 
 def test_listed_only_with_the_header(rpc):
@@ -69,7 +72,9 @@ def test_listed_only_with_the_header(rpc):
     original = {t.name for t in asyncio.run(create_mcp_server(Settings()).list_tools())}
     assert set(plain) == original  # without the header: exactly the tools there were before
     new = set(opened) - set(plain)
-    assert new == set(_served("read")) and new
+    assert new == set(_served()) and new
+    assert {o["cls"] for o in OPS if o["name"] in new} == set(ALL)
+    assert not any("confirm" in opened[n]["inputSchema"].get("properties", {}) for n in new)
     assert all(opened[n]["_meta"][explicit.MARK] is True for n in new)
     assert {n: opened[n] for n in plain} == plain
     assert set(tools(rpc("tools/list"))) == set(plain)
@@ -89,14 +94,25 @@ def test_a_new_tool_runs_with_the_header(rpc):
     assert len(rpc.sent) == 1
 
 
-@pytest.mark.parametrize("cls", ["write", "high_risk", "restricted_read"])
-def test_the_header_does_not_open_writes_or_restricted_reads(rpc, cls):
+@pytest.mark.parametrize("cls", ["read", "restricted_read", "write", "high_risk"])
+def test_every_class_is_refused_without_the_header_and_runs_with_it(rpc, cls):
     names = _served(cls)
     assert names
-    assert not set(names) & set(tools(rpc("tools/list", headers=OPEN)))
-    for name in names:
-        assert rpc("tools/call", {"name": name, "arguments": {"confirm": True}}, OPEN)["isError"]
-    assert not rpc.sent
+    plain = set(tools(rpc("tools/list")))
+    assert not set(names) & plain
+    assert set(names) <= set(tools(rpc("tools/list", headers=OPEN)))
+    for name in names[:15]:
+        refused = rpc("tools/call", {"name": name, "arguments": {}})
+        assert refused["isError"] and "Unknown tool" in refused["content"][0]["text"]
+    assert not rpc.sent  # nothing went to the vendor
+
+
+def test_a_change_tool_runs_with_the_header_alone(rpc):
+    op = next(o for o in OPS if o["cls"] in ("write", "high_risk") and o["method"] == "DELETE"
+              and all(p["loc"] == "path" for p in o["params"] if p["req"]) and not (o["body"] and o["body"]["req"]))
+    args = {p["py"]: 1 for p in op["params"] if p["req"]}
+    result = rpc("tools/call", {"name": op["name"], "arguments": args}, OPEN)
+    assert len(rpc.sent) == 1 and rpc.sent[0].method == "DELETE", result
 
 
 def test_production_entry_passes_the_gate(monkeypatch):

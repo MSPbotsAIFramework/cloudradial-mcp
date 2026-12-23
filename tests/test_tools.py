@@ -140,3 +140,63 @@ async def test_destructive_tools_require_confirm_true():
         envelope = json.loads(text)
         assert envelope["error"]["code"] == "invalid_argument", f"{name}: {envelope}"
         assert envelope["error"]["retryable"] is False
+
+
+# --- hand-written write tools: same wording/flags as api_client ---
+import json as _json  # noqa: E402
+
+import httpx  # noqa: E402
+
+from cloudradial_mcp import api_client as _api  # noqa: E402
+
+_CALLS = [
+    ("cloudradial_create_article", {"subject": "s", "body": "b", "category": "c", "company_id": 1, "groups": "g"}),
+    ("cloudradial_delete_article", {"company_id": 1, "id": 2, "confirm": True}),
+    ("cloudradial_create_feedback", {"feedback": {"companyId": 1}}),
+    ("cloudradial_delete_feedback", {"id": 2, "confirm": True}),
+    ("cloudradial_create_archive", {"archive": {"name": "n"}}),
+    ("cloudradial_delete_archive", {"archive_id": 2, "confirm": True}),
+    ("cloudradial_create_archive_item", {"archive_id": 2, "item": {"fileName": "f"}}),
+    ("cloudradial_delete_archive_item", {"archive_id": 2, "item_id": 3, "confirm": True}),
+    ("cloudradial_set_token", {"token": "t", "value": "v"}),
+    ("cloudradial_delete_token", {"token": "t", "confirm": True}),
+]
+_OUTCOMES = {
+    "500": lambda: httpx.Response(500, text="boom"),
+    "408": lambda: httpx.Response(408),
+    "302": lambda: httpx.Response(302, headers={"Location": "https://y.test/"}),
+    "empty200": lambda: httpx.Response(200),
+    "html200": lambda: httpx.Response(200, text="<html/>"),
+    "429": lambda: httpx.Response(429, json={"message": "slow"}),
+    "422": lambda: httpx.Response(422, json={"message": "vendor says no"}),
+}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("outcome", list(_OUTCOMES))
+@pytest.mark.parametrize("name,args", _CALLS)
+async def test_write_tools_report_unknown_429_and_4xx(monkeypatch, name, args, outcome):
+    from cloudradial_mcp.tools import article, archive, feedback, token  # noqa: F401
+    from mcp.server.fastmcp import FastMCP
+
+    seen = []
+
+    def handler(request):
+        seen.append(request)
+        return _OUTCOMES[outcome]()
+
+    monkeypatch.setattr(_api, "_get_http_client", lambda: httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    mcp = FastMCP("t")
+    factory = lambda: _api.CloudRadialClient("pub", "priv", "https://cr.test")  # noqa: E731
+    for mod in (article, archive, feedback, token):
+        mod.register(mcp, factory)
+    tool = mcp._tool_manager.get_tool(name)
+    out = await tool.fn(**args)
+    err = _json.loads(out)["error"]
+    assert len(seen) == 1
+    if outcome == "429":
+        assert err["retryable"] is True and err["message"].startswith("Not executed")
+    elif outcome == "422":
+        assert err["retryable"] is False and "vendor says no" in err["message"]
+    else:
+        assert err["retryable"] is False and "may already have been carried out" in err["message"]

@@ -19,7 +19,9 @@ _gateway_creds_var: contextvars.ContextVar[tuple[str, str] | None] = contextvars
 )
 
 
-_QUERY_PARAMS = {"$filter", "$orderby", "$select", "$expand", "sort", "include"}
+_QUERY_PARAMS = {"$filter", "$orderby", "$select", "$expand", "sort", "include", "order"}
+# Free-text matches against fields the replies withhold (emails, user names): they would reveal them by yes/no answers.
+_MATCH_PARAMS = {"search", "identity"}
 _LITERAL = re.compile(r"'(?:[^']|'')*'|\"[^\"]*\"")
 _CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
 _WORDS = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*")
@@ -36,6 +38,8 @@ async def _query_guard(op, kw, client):
 
     for p in op["params"]:
         v = kw.get(p["py"])
+        if p["wire"] in _MATCH_PARAMS and v not in (None, ""):
+            return error_envelope("invalid_argument", f"{p['wire']} matches fields that are not available through this tool, so it is not accepted; nothing was requested.")
         if p["wire"] not in _QUERY_PARAMS or not isinstance(v, str):
             continue
         if p["wire"] == "$select" and "*" in v:
@@ -114,7 +118,8 @@ def create_mcp_server(settings: Settings, check_grant=None) -> FastMCP:
     """Build the FastMCP server instance and register all CloudRadial tools.
 
     check_grant(tool_name) -> bool is the single grant gate for the spec-generated tools
-    (only ordinary reads are registered, shipped switched off behind tools/explicit.py; without it none is registered).
+    (reads, restricted reads, writes and high-risk operations, all shipped switched off behind tools/explicit.py;
+    without it none is registered). The spec-generated change tools have no confirm parameter.
     """
     # DNS-rebinding protection is a browser-oriented safeguard that rejects
     # non-localhost Host headers with 421. Disable it so the server works
@@ -143,7 +148,8 @@ def create_mcp_server(settings: Settings, check_grant=None) -> FastMCP:
             "authentication despite the name). Typical flow: "
             "cloudradial_get_companies to find a company_id, then scope "
             "articles/feedback/tokens to it. All delete tools are destructive "
-            "and require confirm=true."
+            "and require confirm=true (the cloudradial_v1/v2 spec-generated tools, "
+            "available only to requests that opt in, take no confirm parameter)."
         ),
         transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
         stateless_http=True,

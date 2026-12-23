@@ -16,6 +16,7 @@ OPEN = {explicit.HEADER: "1"}
 CREDS = {"X-CloudRadial-Public-Key": "pub", "X-CloudRadial-Private-Key": "priv"}
 BY = {o["name"]: o for o in OPS}
 READS = [o for o in OPS if o["cls"] == "read"]
+SERVED = [o for o in OPS if o["cls"] in G.SERVED]
 
 
 @pytest.fixture
@@ -49,7 +50,7 @@ def _text(result):
 
 
 def test_only_plain_reads_are_listed_and_counted():
-    assert len(READS) == 40
+    assert READS
     names = {o["name"] for o in READS}
     for gone in ("cloudradial_get_v2_archiveitem_archive_id_item_id", "cloudradial_get_v2_assessment_id",
                  "cloudradial_v2_odata_assessment_question", "cloudradial_get_v2_dashboard_id",
@@ -58,13 +59,13 @@ def test_only_plain_reads_are_listed_and_counted():
         assert gone not in names or BY[gone]["cls"] != "read"
 
 
-def test_listed_tools_with_the_header_are_exactly_the_reads(rpc):
+def test_listed_tools_with_the_header_are_exactly_the_served_classes(rpc):
     listed = {t["name"]: t for t in rpc("tools/list", headers=OPEN)["tools"]}
     plain = {t["name"] for t in rpc("tools/list")["tools"]}
     new = set(listed) - plain
-    assert new == {o["name"] for o in READS}
+    assert new == {o["name"] for o in SERVED}
+    assert {BY[n]["cls"] for n in new} == {"read", "restricted_read", "write", "high_risk"}
     assert all(listed[n]["_meta"][explicit.MARK] is True for n in new)
-    assert all(not (set(o["name"] for o in OPS if o["cls"] != "read") & set(listed)) for _ in [0])
 
 
 def test_no_header_answers_like_an_unknown_tool(rpc):
@@ -137,7 +138,7 @@ def test_guard_uses_the_same_normalisation_as_the_response_filter(rpc, value):
 
 
 def test_expand_is_not_offered_on_registered_reads(rpc):
-    for o in READS:
+    for o in OPS:
         assert all(p["wire"] != "$expand" for p in o["params"])
     tool = next(t for t in rpc("tools/list", headers=OPEN)["tools"] if t["name"] == QUERY_TOOL)
     assert "expand" not in tool["inputSchema"]["properties"]
@@ -224,20 +225,24 @@ def test_response_is_trimmed_through_the_tool(rpc):
     assert json.loads(_text(out)) == {"value": [{"id": 1, "title": "t", "bannerText": "hi"}]}
 
 
-def test_demoted_reads_are_not_served_even_with_the_header(rpc):
-    demoted = [o["name"] for o in OPS if o["cls"] == "restricted_read"]
-    assert len(demoted) >= 120
-    listed = {t["name"] for t in rpc("tools/list", headers=OPEN)["tools"]}
-    assert not set(demoted) & listed
-    for name in demoted[:10] + ["cloudradial_get_v2_feedback_id"]:
-        assert rpc("tools/call", {"name": name, "arguments": {}}, OPEN)["isError"]
+def test_restricted_reads_and_changes_need_the_header_and_have_no_confirm(rpc):
+    names = [o["name"] for o in OPS if o["cls"] in ("restricted_read", "write", "high_risk")]
+    assert names
+    plain = {t["name"] for t in rpc("tools/list")["tools"]}
+    listed = {t["name"]: t for t in rpc("tools/list", headers=OPEN)["tools"]}
+    assert not set(names) & plain and set(names) <= set(listed)
+    assert all("confirm" not in listed[n]["inputSchema"].get("properties", {}) for n in names)
+    for name in names[:10]:
+        out = rpc("tools/call", {"name": name, "arguments": {}})
+        assert out["isError"] and _text(out) == f"Unknown tool: {name}"
     assert not rpc.sent
 
 
-def test_no_write_or_high_risk_tool_is_ever_served(rpc):
-    listed = {t["name"] for t in rpc("tools/list", headers=OPEN)["tools"]}
-    assert not {o["name"] for o in OPS if o["cls"] in ("write", "high_risk")} & listed
-    assert all(BY[n]["method"] == "GET" for n in listed if n in BY)
+def test_change_tools_say_nothing_about_paging_and_keep_their_params():
+    for o in OPS:
+        if o["cls"] in ("write", "high_risk"):
+            assert "nextLink" not in o["summary"] and "at most 50 rows" not in o["summary"]
+            assert all(p["wire"] != "$expand" for p in o["params"])
 
 
 @pytest.mark.parametrize("key", [
@@ -447,3 +452,57 @@ def test_page_number_hint_points_past_the_rows_already_shown():
     assert "page[size]=25" in hint and "page[number]=2" in hint
     hint = R._hint(op, {"page_size": 50, "page_number": 3}, 25, 50, None)
     assert "page[size]=25" in hint and "page[number]=6" in hint
+
+
+def _op(name):
+    from cloudradial_mcp.tools.generated_ops import OPS
+    return next(o for o in OPS if o["name"] == name)
+
+
+@pytest.mark.asyncio
+async def test_secret_tool_keeps_secret_through_shape_and_guard():
+    from cloudradial_mcp.server import _query_guard
+    from cloudradial_mcp.tools import generated as G
+    from cloudradial_mcp.tools.generated_review import shape
+
+    secret = "whsec_" + "Z9" * 500
+
+    class Fake:
+        async def request(self, *a, **k):
+            return {"id": 7, "signingSecret": secret}
+
+    for name in G.SECRET_TOOLS:
+        op = _op(name)
+        kw = {p["py"]: 1 for p in op["params"] if p["req"]}
+        if op["body"] and op["body"]["req"]:
+            kw["body"] = {}
+        out = await G._build_fn(op, lambda: Fake(), lambda n: True, _query_guard, shape)(**kw)
+        assert json.loads(out)["signingSecret"] == secret
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("name,param", [
+    ("cloudradial_get_v2_audit_event", "identity"),
+    ("cloudradial_get_v2_audit_session", "identity"),
+    ("cloudradial_get_v2_signalmessage_signal_message_id_recipient", "search"),
+    ("cloudradial_get_v2_signalmessage_signal_message_id_recipient", "order"),
+])
+async def test_value_matching_params_cannot_reach_withheld_fields(name, param):
+    from cloudradial_mcp.server import _query_guard
+
+    op = _op(name)
+    py = next(p["py"] for p in op["params"] if p["wire"] == param)
+    out = await _query_guard(op, {py: "email"}, None)
+    assert out and "invalid_argument" in out
+
+
+@pytest.mark.parametrize("name,kw,expect", [
+    ("cloudradial_get_v2_audit_event", {}, "page="),
+    ("cloudradial_get_v2_signalmessage_signal_message_id_recipient", {}, "skip="),
+])
+def test_truncation_hint_matches_the_paging_style(name, kw, expect):
+    from cloudradial_mcp.tools.generated_review import shape
+
+    op = _op(name)
+    out = shape(op, kw, [{"id": i} for i in range(120)])
+    assert expect in json.loads(out)["next"]

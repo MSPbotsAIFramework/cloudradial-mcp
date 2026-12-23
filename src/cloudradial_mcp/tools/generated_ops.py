@@ -4,10 +4,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/archivefolder',
   'cls': 'read',
-  'summary': "List archive folders. Lists the report archive folders of the partner's companies. Supports `$filter`, `$orderby`, `$top`, "
-             '`$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 folders; follow `@odata.nextLink` for the '
-             "rest). For example `$filter=companyId eq 42 and isError eq true`. - Deleted folders and the partner's default folders are "
-             'not listed (…',
+  'summary': "List archive folders. Lists the report archive folders of the partner's companies. Supports `$filter`, `$orderby`, "
+             '`$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 folders; follow '
+             '`@odata.nextLink` for the rest). For example `$filter=companyId eq 42 and isError eq true`. - Deleted folders and '
+             "the partner's default folders are not listed (…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -77,10 +77,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/archivefolder/$count',
   'cls': 'read',
-  'summary': "Count archive folders. Lists the report archive folders of the partner's companies. Supports `$filter`, `$orderby`, `$top`, "
-             '`$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 folders; follow `@odata.nextLink` for the '
-             "rest). For example `$filter=companyId eq 42 and isError eq true`. - Deleted folders and the partner's default folders are "
-             'not listed (…',
+  'summary': "Count archive folders. Lists the report archive folders of the partner's companies. Supports `$filter`, "
+             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 folders; '
+             'follow `@odata.nextLink` for the rest). For example `$filter=companyId eq 42 and isError eq true`. - Deleted '
+             "folders and the partner's default folders are not listed (…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -96,8 +96,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/archivefolder/{id}',
   'cls': 'read',
-  'summary': 'Get an archive folder. Returns one company archive folder with its derived inbound email address. Webhook URLs are never '
-             'returned; each is reported only as `...Configured`. Deleted folders and partner default folders (see `GET '
+  'summary': 'Get an archive folder. Returns one company archive folder with its derived inbound email address. Webhook URLs are '
+             'never returned; each is reported only as `...Configured`. Deleted folders and partner default folders (see `GET '
              '/v2/archivefolder/default/{id}`) are not found here. To list or search folders, use `GET /v2/odata/archivefolder`.',
   'params': [{'py': 'id',
               'wire': 'id',
@@ -123,10 +123,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/archivefolder/{id}',
   'cls': 'write',
-  'summary': "Update an archive folder. Replaces the folder's settings, with the same validation as the portal. Every field is replaced "
-             'except the webhook URLs: an omitted or `null` webhook keeps its current value, `""` clears it. - A rename must not clash '
-             "with another non-deleted folder of the company or a partner default folder. - `companyId` must be the folder's company; "
-             'folders cannot move be…',
+  'summary': "Update an archive folder. Replaces the folder's settings, with the same validation as the portal. Every field is "
+             'replaced except the webhook URLs: an omitted or `null` webhook keeps its current value, `""` clears it. - A rename '
+             'must not clash with another non-deleted folder of the company or a partner default folder. - `companyId` must be '
+             "the folder's company; folders cannot move be…",
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -138,10 +138,11 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The folder id.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: alertKeywords, alwaysSendAlert, category, companyId*, emailNoticeList, estimatedTime, '
-                   'flowPartnerWebhook, isSendOnEveryError, isSendToPsa, isShowMessage, jsonPartnerWebhook, name*, partnerEmailList, '
-                   'psaBoard, psaCategory, psaItem, psaPriority, psaSource, psaStatus, psaSubType, psaType, requiredKeywords, '
-                   'retainForDays, slackPartnerWebhook, slackWebhook, teamsPartnerWebhook, teamsWebhook, warnOnPastDays (* = required)',
+           'desc': 'JSON object with fields: alertKeywords, alwaysSendAlert, category, companyId*, emailNoticeList, '
+                   'estimatedTime, flowPartnerWebhook, isSendOnEveryError, isSendToPsa, isShowMessage, jsonPartnerWebhook, '
+                   'name*, partnerEmailList, psaBoard, psaCategory, psaItem, psaPriority, psaSource, psaStatus, psaSubType, '
+                   'psaType, requiredKeywords, retainForDays, slackPartnerWebhook, slackWebhook, teamsPartnerWebhook, '
+                   'teamsWebhook, warnOnPastDays (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_archivefolder_id',
@@ -149,9 +150,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/archivefolder/{id}',
   'cls': 'write',
   'summary': "Patch an archive folder. Applies a JSON Patch document to the folder's settings (the fields of the `PUT "
-             '/v2/archivefolder/{id}` body), for example `[{ "op": "replace", "path": "/alertKeywords", "value": "failed,error" }]`. The '
-             'same validation applies as on update. Webhook URLs read as `null` in the patch (they are never readable): `replace` one with '
-             'a URL to set it or with `""` to…',
+             '/v2/archivefolder/{id}` body), for example `[{ "op": "replace", "path": "/alertKeywords", "value": "failed,error" '
+             '}]`. The same validation applies as on update. Webhook URLs read as `null` in the patch (they are never readable): '
+             '`replace` one with a URL to set it or with `""` to…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -167,9 +168,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/archivefolder/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete an archive folder. Soft-deletes a company archive folder, as deleting it in the portal does. It is no longer listed '
-             'or returned, and reports emailed to its address are no longer stored. Partner default folders are deleted at `DELETE '
-             '/v2/archivefolder/default/{id}`.',
+  'summary': 'Delete an archive folder. Soft-deletes a company archive folder, as deleting it in the portal does. It is no '
+             'longer listed or returned, and reports emailed to its address are no longer stored. Partner default folders are '
+             'deleted at `DELETE /v2/archivefolder/default/{id}`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -194,26 +195,27 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/archivefolder',
   'cls': 'write',
-  'summary': 'Create an archive folder. Creates a report archive folder for a company, with the same validation and setup as creating it '
-             'in the portal: - The name must not match another non-deleted folder of the company or a partner default folder '
-             '(case-insensitive). - The folder gets its inbound email address; it is derived from the folder id and cannot be set. - When '
-             '`warnOnPastDays` is above 0…',
+  'summary': 'Create an archive folder. Creates a report archive folder for a company, with the same validation and setup as '
+             'creating it in the portal: - The name must not match another non-deleted folder of the company or a partner '
+             'default folder (case-insensitive). - The folder gets its inbound email address; it is derived from the folder id '
+             'and cannot be set. - When `warnOnPastDays` is above 0…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: alertKeywords, alwaysSendAlert, category, companyId*, emailNoticeList, estimatedTime, '
-                   'flowPartnerWebhook, isSendOnEveryError, isSendToPsa, isShowMessage, jsonPartnerWebhook, name*, partnerEmailList, '
-                   'psaBoard, psaCategory, psaItem, psaPriority, psaSource, psaStatus, psaSubType, psaType, requiredKeywords, '
-                   'retainForDays, slackPartnerWebhook, slackWebhook, teamsPartnerWebhook, teamsWebhook, warnOnPastDays (* = required)',
+           'desc': 'JSON object with fields: alertKeywords, alwaysSendAlert, category, companyId*, emailNoticeList, '
+                   'estimatedTime, flowPartnerWebhook, isSendOnEveryError, isSendToPsa, isShowMessage, jsonPartnerWebhook, '
+                   'name*, partnerEmailList, psaBoard, psaCategory, psaItem, psaPriority, psaSource, psaStatus, psaSubType, '
+                   'psaType, requiredKeywords, retainForDays, slackPartnerWebhook, slackWebhook, teamsPartnerWebhook, '
+                   'teamsWebhook, warnOnPastDays (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_get_v2_archivefolder_default',
   'method': 'GET',
   'path': '/v2/archivefolder/default',
   'cls': 'read',
-  'summary': "List partner default archive folders. Lists the partner's default archive folders: templates held on the partner's own "
-             'company and copied into every company. Deleted default folders are not listed. Webhook URLs are reported only as '
-             '`...Configured`. Default folders have no inbound email address.',
+  'summary': "List partner default archive folders. Lists the partner's default archive folders: templates held on the partner's "
+             'own company and copied into every company. Deleted default folders are not listed. Webhook URLs are reported only '
+             'as `...Configured`. Default folders have no inbound email address.',
   'params': [],
   'body': None,
   'oid': ''},
@@ -221,25 +223,26 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/archivefolder/default',
   'cls': 'write',
-  'summary': 'Create a partner default archive folder. Creates a default archive folder and copies it into every non-deleted company of '
-             'the partner, as saving a default folder in the portal does: - The name must not match any non-deleted archive folder in the '
-             'tenant (case-insensitive). - Each company gets a folder with the same name and settings; a company that already has a folder '
-             'with that name has it updated…',
+  'summary': 'Create a partner default archive folder. Creates a default archive folder and copies it into every non-deleted '
+             'company of the partner, as saving a default folder in the portal does: - The name must not match any non-deleted '
+             'archive folder in the tenant (case-insensitive). - Each company gets a folder with the same name and settings; a '
+             'company that already has a folder with that name has it updated…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: alertKeywords, alwaysSendAlert, category, emailNoticeList, estimatedTime, flowPartnerWebhook, '
-                   'isSendOnEveryError, isSendToPsa, isShowMessage, jsonPartnerWebhook, name*, partnerEmailList, psaBoard, psaCategory, '
-                   'psaItem, psaPriority, psaSource, psaStatus, psaSubType, psaType, requiredKeywords, retainForDays, slackPartnerWebhook, '
-                   'slackWebhook, teamsPartnerWebhook, teamsWebhook, warnOnPastDays (* = required)',
+           'desc': 'JSON object with fields: alertKeywords, alwaysSendAlert, category, emailNoticeList, estimatedTime, '
+                   'flowPartnerWebhook, isSendOnEveryError, isSendToPsa, isShowMessage, jsonPartnerWebhook, name*, '
+                   'partnerEmailList, psaBoard, psaCategory, psaItem, psaPriority, psaSource, psaStatus, psaSubType, psaType, '
+                   'requiredKeywords, retainForDays, slackPartnerWebhook, slackWebhook, teamsPartnerWebhook, teamsWebhook, '
+                   'warnOnPastDays (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_get_v2_archivefolder_default_id',
   'method': 'GET',
   'path': '/v2/archivefolder/default/{id}',
   'cls': 'read',
-  'summary': "Get a partner default archive folder. Returns one of the partner's default archive folders. Webhook URLs are reported only "
-             'as `...Configured`.',
+  'summary': "Get a partner default archive folder. Returns one of the partner's default archive folders. Webhook URLs are "
+             'reported only as `...Configured`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -255,10 +258,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/archivefolder/default/{id}',
   'cls': 'write',
-  'summary': "Update a partner default archive folder. Replaces a default folder's settings and copies them to every non-deleted company "
-             "of the partner, as the portal does: each company's folder with the default folder's previous name is updated (renamed if the "
-             'name changed), and a company without one gets it. Every field is replaced except the webhook URLs: an omitted or `null` '
-             'webhook keeps its current value,…',
+  'summary': "Update a partner default archive folder. Replaces a default folder's settings and copies them to every non-deleted "
+             "company of the partner, as the portal does: each company's folder with the default folder's previous name is "
+             'updated (renamed if the name changed), and a company without one gets it. Every field is replaced except the '
+             'webhook URLs: an omitted or `null` webhook keeps its current value,…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -270,20 +273,21 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The default folder id.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: alertKeywords, alwaysSendAlert, category, emailNoticeList, estimatedTime, flowPartnerWebhook, '
-                   'isSendOnEveryError, isSendToPsa, isShowMessage, jsonPartnerWebhook, name*, partnerEmailList, psaBoard, psaCategory, '
-                   'psaItem, psaPriority, psaSource, psaStatus, psaSubType, psaType, requiredKeywords, retainForDays, slackPartnerWebhook, '
-                   'slackWebhook, teamsPartnerWebhook, teamsWebhook, warnOnPastDays (* = required)',
+           'desc': 'JSON object with fields: alertKeywords, alwaysSendAlert, category, emailNoticeList, estimatedTime, '
+                   'flowPartnerWebhook, isSendOnEveryError, isSendToPsa, isShowMessage, jsonPartnerWebhook, name*, '
+                   'partnerEmailList, psaBoard, psaCategory, psaItem, psaPriority, psaSource, psaStatus, psaSubType, psaType, '
+                   'requiredKeywords, retainForDays, slackPartnerWebhook, slackWebhook, teamsPartnerWebhook, teamsWebhook, '
+                   'warnOnPastDays (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_delete_v2_archivefolder_default_id',
   'method': 'DELETE',
   'path': '/v2/archivefolder/default/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a partner default archive folder. Deletes a default folder exactly as the portal does: the default folder and, in '
-             'every non-deleted company of the partner, each non-deleted archive folder with the same name (case-insensitive) are '
-             'soft-deleted, whether or not they were created from the default folder. Their items are kept but no longer listed. No job is '
-             'started.',
+  'summary': 'Delete a partner default archive folder. Deletes a default folder exactly as the portal does: the default folder '
+             'and, in every non-deleted company of the partner, each non-deleted archive folder with the same name '
+             '(case-insensitive) are soft-deleted, whether or not they were created from the default folder. Their items are '
+             'kept but no longer listed. No job is started.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -299,10 +303,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/archiveitem',
   'cls': 'restricted_read',
-  'summary': "List archive items. Lists the reports stored in the tenant's archive folders. Supports `$filter`, `$select`, `$orderby`, "
-             '`$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow `@odata.nextLink` for the rest). For '
-             "example: - a folder's items, newest first: `$filter=companyReportFolderId eq 17&$orderby=dateUploaded desc`; - error items "
-             'for a compan…',
+  'summary': "List archive items. Lists the reports stored in the tenant's archive folders. Supports `$filter`, `$select`, "
+             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow '
+             "`@odata.nextLink` for the rest). For example: - a folder's items, newest first: `$filter=companyReportFolderId eq "
+             '17&$orderby=dateUploaded desc`; - error items for a compan…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -372,10 +376,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/archiveitem/$count',
   'cls': 'restricted_read',
-  'summary': "Count archive items. Lists the reports stored in the tenant's archive folders. Supports `$filter`, `$select`, `$orderby`, "
-             '`$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow `@odata.nextLink` for the rest). For '
-             "example: - a folder's items, newest first: `$filter=companyReportFolderId eq 17&$orderby=dateUploaded desc`; - error items "
-             'for a compan…',
+  'summary': "Count archive items. Lists the reports stored in the tenant's archive folders. Supports `$filter`, `$select`, "
+             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow '
+             "`@odata.nextLink` for the rest). For example: - a folder's items, newest first: `$filter=companyReportFolderId eq "
+             '17&$orderby=dateUploaded desc`; - error items for a compan…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -391,10 +395,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/archiveitem/{archiveId}/{itemId}',
   'cls': 'restricted_read',
-  'summary': 'Get an archive item. Returns one item of an archive folder with its attachments. - `companyId` is the company that owns the '
-             'folder. - Each attachment has a `downloadLink`, a read-only link to the file that expires after 24 hours. Links are '
-             'generated the same way the portal generates archive view links. Get the item again for fresh links. - A body longer than '
-             '5,000 characters (t…',
+  'summary': 'Get an archive item. Returns one item of an archive folder with its attachments. - `companyId` is the company that '
+             'owns the folder. - Each attachment has a `downloadLink`, a read-only link to the file that expires after 24 hours. '
+             'Links are generated the same way the portal generates archive view links. Get the item again for fresh links. - A '
+             'body longer than 5,000 characters (t…',
   'params': [{'py': 'archive_id',
               'wire': 'archiveId',
               'loc': 'path',
@@ -419,8 +423,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/archiveitem/{archiveId}/{itemId}',
   'cls': 'write',
-  'summary': "Update an archive item. Replaces the item's subject, text, HTML flag and error flag. Attachments are not changed, the "
-             "folder's alerts are not evaluated again and no job is started. `companyId` in the body is ignored.",
+  'summary': "Update an archive item. Replaces the item's subject, text, HTML flag and error flag. Attachments are not changed, "
+             "the folder's alerts are not evaluated again and no job is started. `companyId` in the body is ignored.",
   'params': [{'py': 'archive_id',
               'wire': 'archiveId',
               'loc': 'path',
@@ -448,8 +452,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PATCH',
   'path': '/v2/archiveitem/{archiveId}/{itemId}',
   'cls': 'write',
-  'summary': "Patch an archive item. Applies a JSON Patch document to the item's `subject`, `text`, `isHtml` and `isError`. Attachments "
-             "are not changed, the folder's alerts are not evaluated again and no job is started.",
+  'summary': "Patch an archive item. Applies a JSON Patch document to the item's `subject`, `text`, `isHtml` and `isError`. "
+             "Attachments are not changed, the folder's alerts are not evaluated again and no job is started.",
   'params': [{'py': 'archive_id',
               'wire': 'archiveId',
               'loc': 'path',
@@ -474,10 +478,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/archiveitem/{archiveId}/{itemId}',
   'cls': 'high_risk',
-  'summary': 'Delete an archive item. Deletes the item and its attachments, as deleting it in the portal does: - The item and its '
-             "attachments are soft-deleted and no longer returned. - The folder's total size is reduced by the item's size. - The folder's "
-             'error status is worked out again from the items that remain: deleting the only error item clears it, unless the folder is '
-             'set to always alert…',
+  'summary': 'Delete an archive item. Deletes the item and its attachments, as deleting it in the portal does: - The item and '
+             "its attachments are soft-deleted and no longer returned. - The folder's total size is reduced by the item's size. "
+             "- The folder's error status is worked out again from the items that remain: deleting the only error item clears "
+             'it, unless the folder is set to always alert…',
   'params': [{'py': 'archive_id',
               'wire': 'archiveId',
               'loc': 'path',
@@ -503,9 +507,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/archiveitem',
   'cls': 'write',
   'summary': 'Create an archive item. Stores a report in an archive folder from JSON (no attachment). To store files, use `POST '
-             "/v2/archiveitem/upload`. The item is handled exactly like a report emailed to the folder's inbound address: - The subject "
-             "and text are checked against the folder's keywords. A match on an alert keyword, or none of the required keywords, marks the "
-             'item as an error and t…',
+             "/v2/archiveitem/upload`. The item is handled exactly like a report emailed to the folder's inbound address: - The "
+             "subject and text are checked against the folder's keywords. A match on an alert keyword, or none of the required "
+             'keywords, marks the item as an error and t…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -516,10 +520,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/article',
   'cls': 'restricted_read',
-  'summary': "List articles. Lists the knowledge base articles of the partner's companies. Supports `$filter`, `$select`, `$orderby`, "
-             '`$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow '
-             "`@odata.nextLink` for the rest). For example: - one company's articles: `$filter=companyId eq 1042`; - front-page articles: "
-             '`$filter…',
+  'summary': "List articles. Lists the knowledge base articles of the partner's companies. Supports `$filter`, `$select`, "
+             '`$orderby`, `$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at '
+             "most 200 rows; follow `@odata.nextLink` for the rest). For example: - one company's articles: `$filter=companyId "
+             'eq 1042`; - front-page articles: `$filter…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -589,10 +593,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/article/$count',
   'cls': 'restricted_read',
-  'summary': "Count articles. Lists the knowledge base articles of the partner's companies. Supports `$filter`, `$select`, `$orderby`, "
-             '`$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow '
-             "`@odata.nextLink` for the rest). For example: - one company's articles: `$filter=companyId eq 1042`; - front-page articles: "
-             '`$filter…',
+  'summary': "Count articles. Lists the knowledge base articles of the partner's companies. Supports `$filter`, `$select`, "
+             '`$orderby`, `$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at '
+             "most 200 rows; follow `@odata.nextLink` for the rest). For example: - one company's articles: `$filter=companyId "
+             'eq 1042`; - front-page articles: `$filter…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -608,8 +612,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/article/{articleId}',
   'cls': 'restricted_read',
-  'summary': 'Get an article. Returns one knowledge base article by id. The article is returned as is, not wrapped in the standard '
-             'response envelope. Deleted articles are not found. To list or search articles, use `GET /v2/odata/article`.',
+  'summary': 'Get an article. Returns one knowledge base article by id. The article is returned as is, not wrapped in the '
+             'standard response envelope. Deleted articles are not found. To list or search articles, use `GET '
+             '/v2/odata/article`.',
   'params': [{'py': 'article_id',
               'wire': 'articleId',
               'loc': 'path',
@@ -625,9 +630,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/article/{articleId}',
   'cls': 'write',
-  'summary': 'Replace an article. Replaces every editable field of an article (`subject`, `category`, `datePublished`, `body`, `author`, '
-             '`isFavorite`, `isFrontPage`, `url`) with the values in the request; omitted optional fields are cleared. `companyId` is '
-             'required by the request model but ignored: an article cannot be moved to another company.',
+  'summary': 'Replace an article. Replaces every editable field of an article (`subject`, `category`, `datePublished`, `body`, '
+             '`author`, `isFavorite`, `isFrontPage`, `url`) with the values in the request; omitted optional fields are cleared. '
+             '`companyId` is required by the request model but ignored: an article cannot be moved to another company.',
   'params': [{'py': 'article_id',
               'wire': 'articleId',
               'loc': 'path',
@@ -639,17 +644,17 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': "The article's id (`articleId`)."}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: author, body*, category, companyId*, datePublished*, isFavorite, isFrontPage, subject*, url '
-                   '(* = required)',
+           'desc': 'JSON object with fields: author, body*, category, companyId*, datePublished*, isFavorite, isFrontPage, '
+                   'subject*, url (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_article_article_id',
   'method': 'PATCH',
   'path': '/v2/article/{articleId}',
   'cls': 'write',
-  'summary': 'Update an article. Changes some fields of an article with a JSON Patch document whose paths are fields of the article '
-             'request (for example `[{ "op": "replace", "path": "/subject", "value": "VPN setup" }]`). Fields the patch does not touch '
-             'keep their values. `companyId` cannot be changed.',
+  'summary': 'Update an article. Changes some fields of an article with a JSON Patch document whose paths are fields of the '
+             'article request (for example `[{ "op": "replace", "path": "/subject", "value": "VPN setup" }]`). Fields the patch '
+             'does not touch keep their values. `companyId` cannot be changed.',
   'params': [{'py': 'article_id',
               'wire': 'articleId',
               'loc': 'path',
@@ -665,8 +670,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/article/{articleId}',
   'cls': 'high_risk',
-  'summary': 'Delete an article. Marks an article as deleted. It disappears from the portal and from `GET /v2/odata/article`, and can no '
-             'longer be read or changed through the API.',
+  'summary': 'Delete an article. Marks an article as deleted. It disappears from the portal and from `GET /v2/odata/article`, '
+             'and can no longer be read or changed through the API.',
   'params': [{'py': 'article_id',
               'wire': 'articleId',
               'loc': 'path',
@@ -682,24 +687,25 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/article',
   'cls': 'write',
-  'summary': "Create an article. Creates a knowledge base article in a company's portal. `companyId` must be an existing company. The "
-             'article is created directly (not from a template pack), with new `viewToken` and `updateKey` values. The created article is '
-             'returned as is, not wrapped in the standard response envelope, and the `Location` header points at it.',
+  'summary': "Create an article. Creates a knowledge base article in a company's portal. `companyId` must be an existing "
+             'company. The article is created directly (not from a template pack), with new `viewToken` and `updateKey` values. '
+             'The created article is returned as is, not wrapped in the standard response envelope, and the `Location` header '
+             'points at it.',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: author, body*, category, companyId*, datePublished*, isFavorite, isFrontPage, subject*, url '
-                   '(* = required)',
+           'desc': 'JSON object with fields: author, body*, category, companyId*, datePublished*, isFavorite, isFrontPage, '
+                   'subject*, url (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_article_feedback',
   'method': 'GET',
   'path': '/v2/odata/articlefeedback',
   'cls': 'restricted_read',
-  'summary': 'List article feedback. Lists the "Was this helpful?" ratings users gave knowledge-base articles, as the portal\'s article '
-             'feedback report shows them: each with its article, company and user. Supports `$filter`, `$select`, `$orderby`, `$top`, '
-             '`$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - every rating '
-             'of an article: `…',
+  'summary': 'List article feedback. Lists the "Was this helpful?" ratings users gave knowledge-base articles, as the portal\'s '
+             'article feedback report shows them: each with its article, company and user. Supports `$filter`, `$select`, '
+             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the '
+             'rest). For example: - every rating of an article: `…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -769,10 +775,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/articlefeedback/$count',
   'cls': 'read',
-  'summary': 'Count article feedback. Lists the "Was this helpful?" ratings users gave knowledge-base articles, as the portal\'s article '
-             'feedback report shows them: each with its article, company and user. Supports `$filter`, `$select`, `$orderby`, `$top`, '
-             '`$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - every rating '
-             'of an article: `…',
+  'summary': 'Count article feedback. Lists the "Was this helpful?" ratings users gave knowledge-base articles, as the portal\'s '
+             'article feedback report shows them: each with its article, company and user. Supports `$filter`, `$select`, '
+             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the '
+             'rest). For example: - every rating of an article: `…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -804,8 +810,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/articlefeedback/{id}',
   'cls': 'write',
-  'summary': "Update an article rating. Changes a rating's answer, as the user clicking the other answer on the article does. The article, "
-             'company and user stay the same.',
+  'summary': "Update an article rating. Changes a rating's answer, as the user clicking the other answer on the article does. "
+             'The article, company and user stay the same.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -838,10 +844,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/articlefeedback',
   'cls': 'write',
-  'summary': 'Add an article rating. Records a user\'s "Was this helpful?" answer on an article, as the user clicking it on the article '
-             'does: for example ratings collected outside the portal. - `articleId` must be a non-deleted article and `userId` a '
-             "non-deleted user. - `companyId` defaults to the user's company; when given it must be one of the partner's client companies "
-             "or the partner's own c…",
+  'summary': 'Add an article rating. Records a user\'s "Was this helpful?" answer on an article, as the user clicking it on the '
+             'article does: for example ratings collected outside the portal. - `articleId` must be a non-deleted article and '
+             "`userId` a non-deleted user. - `companyId` defaults to the user's company; when given it must be one of the "
+             "partner's client companies or the partner's own c…",
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -852,10 +858,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/assessmentquestion',
   'cls': 'restricted_read',
-  'summary': "List assessment questions. Lists the questions of the partner's assessments with their current answers, across companies. "
-             'Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at '
-             'most 200 questions; follow `@odata.nextLink` for the rest). For example: - every non-compliant answer: `$filter=value eq '
-             "'NotCompliant'`; -…",
+  'summary': "List assessment questions. Lists the questions of the partner's assessments with their current answers, across "
+             'companies. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging '
+             'limit (a page holds at most 200 questions; follow `@odata.nextLink` for the rest). For example: - every '
+             "non-compliant answer: `$filter=value eq 'NotCompliant'`; -…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -925,10 +931,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/assessmentquestion/$count',
   'cls': 'restricted_read',
-  'summary': "Count assessment questions. Lists the questions of the partner's assessments with their current answers, across companies. "
-             'Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at '
-             'most 200 questions; follow `@odata.nextLink` for the rest). For example: - every non-compliant answer: `$filter=value eq '
-             "'NotCompliant'`; -…",
+  'summary': "Count assessment questions. Lists the questions of the partner's assessments with their current answers, across "
+             'companies. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging '
+             'limit (a page holds at most 200 questions; follow `@odata.nextLink` for the rest). For example: - every '
+             "non-compliant answer: `$filter=value eq 'NotCompliant'`; -…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -944,10 +950,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/assessment',
   'cls': 'restricted_read',
-  'summary': "List assessments. Lists the assessments of the partner's companies, with scores. Supports `$filter`, `$select`, `$orderby`, "
-             '`$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow '
-             '`@odata.nextLink` for the rest). One set holds every kind of assessment, told apart by `type`: - `10` templates, for example '
-             '`$filt…',
+  'summary': "List assessments. Lists the assessments of the partner's companies, with scores. Supports `$filter`, `$select`, "
+             '`$orderby`, `$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at '
+             'most 200 rows; follow `@odata.nextLink` for the rest). One set holds every kind of assessment, told apart by '
+             '`type`: - `10` templates, for example `$filt…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -1017,10 +1023,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/assessment/$count',
   'cls': 'restricted_read',
-  'summary': "Count assessments. Lists the assessments of the partner's companies, with scores. Supports `$filter`, `$select`, `$orderby`, "
-             '`$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow '
-             '`@odata.nextLink` for the rest). One set holds every kind of assessment, told apart by `type`: - `10` templates, for example '
-             '`$filt…',
+  'summary': "Count assessments. Lists the assessments of the partner's companies, with scores. Supports `$filter`, `$select`, "
+             '`$orderby`, `$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at '
+             'most 200 rows; follow `@odata.nextLink` for the rest). One set holds every kind of assessment, told apart by '
+             '`type`: - `10` templates, for example `$filt…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -1036,10 +1042,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/assessment/{id}',
   'cls': 'restricted_read',
-  'summary': 'Get an assessment with its questions. Returns one assessment of any kind (`type`: `10` template, `20` assessment, `30` run, '
-             '`50` archived) with its scores and its non-deleted questions, by category and then order. Each question has its current '
-             'answer (`value`, `textValue`), notes, flag, explanation, evaluation and remediation info, risk fields, owner and who last '
-             'updated it. - Each attachment (…',
+  'summary': 'Get an assessment with its questions. Returns one assessment of any kind (`type`: `10` template, `20` assessment, '
+             '`30` run, `50` archived) with its scores and its non-deleted questions, by category and then order. Each question '
+             'has its current answer (`value`, `textValue`), notes, flag, explanation, evaluation and remediation info, risk '
+             'fields, owner and who last updated it. - Each attachment (…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1064,10 +1070,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/assessment/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete an assessment or template. Soft-deletes an assessment (`type` `20`), template (`10`) or archived assessment (`50`), '
-             'as deleting it in the portal does. It is no longer returned or listed, and neither are its questions. - Runs (`30`) are not '
-             "deleted here (`400`): delete one with `DELETE /v2/assessment/{id}/run/{runId}`. - An assessment's runs are kept, as in the "
-             'portal, unless `include…',
+  'summary': 'Delete an assessment or template. Soft-deletes an assessment (`type` `20`), template (`10`) or archived assessment '
+             '(`50`), as deleting it in the portal does. It is no longer returned or listed, and neither are its questions. - '
+             'Runs (`30`) are not deleted here (`400`): delete one with `DELETE /v2/assessment/{id}/run/{runId}`. - An '
+             "assessment's runs are kept, as in the portal, unless `include…",
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1101,25 +1107,25 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/assessment',
   'cls': 'write',
-  'summary': 'Create an assessment or template. Creates an assessment (`type` `20`) or a template (`type` `10`) from JSON, optionally with '
-             'its first questions, as an alternative to uploading a workbook to `POST /v2/assessment/upload`. - `companyId` must be one of '
-             "the partner's client companies or the partner's own company. - Runs (`30`) and archived assessments (`50`) cannot be created "
-             'here (`400`): crea…',
+  'summary': 'Create an assessment or template. Creates an assessment (`type` `20`) or a template (`type` `10`) from JSON, '
+             'optionally with its first questions, as an alternative to uploading a workbook to `POST /v2/assessment/upload`. - '
+             "`companyId` must be one of the partner's client companies or the partner's own company. - Runs (`30`) and archived "
+             'assessments (`50`) cannot be created here (`400`): crea…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: category, companyId*, description, questions, recommendations, scheduleInterval, title*, '
-                   'type*, visibility (* = required)',
+           'desc': 'JSON object with fields: category, companyId*, description, questions, recommendations, scheduleInterval, '
+                   'title*, type*, visibility (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_get_v2_assessment_template',
   'method': 'GET',
   'path': '/v2/assessment/template',
   'cls': 'read',
-  'summary': 'List assessment templates. Lists the non-deleted assessment templates (`type` `10`), by title, without their questions. '
-             'Templates belong to a company like any assessment: published template content is copied into each company, and "save as '
-             'template" keeps the template in the company it was saved from. Use `companyId` to list one company\'s templates; get one '
-             'with its questions at `GET…',
+  'summary': 'List assessment templates. Lists the non-deleted assessment templates (`type` `10`), by title, without their '
+             'questions. Templates belong to a company like any assessment: published template content is copied into each '
+             'company, and "save as template" keeps the template in the company it was saved from. Use `companyId` to list one '
+             "company's templates; get one with its questions at `GET…",
   'params': [{'py': 'company_id',
               'wire': 'companyId',
               'loc': 'query',
@@ -1135,10 +1141,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/assessment/{id}/run',
   'cls': 'high_risk',
-  'summary': "Run an assessment. Creates a run: a point-in-time copy of the assessment, through the same assessment service the portal's "
-             '"Run" uses. - The run\'s `type` is `30` (run) and its title is `name`. It keeps the assessment\'s `updateKey`, which links '
-             "the assessment and its runs. - The conducted date is today in the partner's time zone; the next due date follows the "
-             "assessment's sche…",
+  'summary': 'Run an assessment. Creates a run: a point-in-time copy of the assessment, through the same assessment service the '
+             'portal\'s "Run" uses. - The run\'s `type` is `30` (run) and its title is `name`. It keeps the assessment\'s '
+             "`updateKey`, which links the assessment and its runs. - The conducted date is today in the partner's time zone; "
+             "the next due date follows the assessment's sche…",
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1148,16 +1154,19 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'enum': None,
               'csv': False,
               'desc': 'The assessment to run.'}],
-  'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: companyId*, name* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': False,
+           'desc': 'JSON object with fields: companyId*, name* (* = required)',
+           'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_assessment_id_question_question_id',
   'method': 'PATCH',
   'path': '/v2/assessment/{id}/question/{questionId}',
   'cls': 'write',
   'summary': "Answer an assessment question. Applies a JSON Patch document to a question's answer fields: `value`, `textValue`, "
-             '`publicNotes`, `privateNotes`, `isFlagged` and `owner`. For example `[{ "op": "replace", "path": "/value", "value": '
-             '"Compliant" }, { "op": "replace", "path": "/publicNotes", "value": "Verified" }]`. Paths not in the patch keep their value. '
-             '- `value` takes an answer by name or…',
+             '`publicNotes`, `privateNotes`, `isFlagged` and `owner`. For example `[{ "op": "replace", "path": "/value", '
+             '"value": "Compliant" }, { "op": "replace", "path": "/publicNotes", "value": "Verified" }]`. Paths not in the patch '
+             'keep their value. - `value` takes an answer by name or…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1191,10 +1200,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/assessment/{id}/question/{questionId}',
   'cls': 'high_risk',
-  'summary': 'Delete an assessment question. Soft-deletes one question of an assessment or template, as deleting it in the portal does, '
-             "and re-scores the assessment; the body returns the new scores. The question's attachments are no longer shown. - Assessments "
-             '(`type` `20`) and templates (`10`) can lose questions. Runs and archived assessments cannot (`400`), as with `PUT '
-             '/v2/assessment/{id}/questions…',
+  'summary': 'Delete an assessment question. Soft-deletes one question of an assessment or template, as deleting it in the '
+             "portal does, and re-scores the assessment; the body returns the new scores. The question's attachments are no "
+             'longer shown. - Assessments (`type` `20`) and templates (`10`) can lose questions. Runs and archived assessments '
+             'cannot (`400`), as with `PUT /v2/assessment/{id}/questions…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1228,10 +1237,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/assessment/{id}/questions',
   'cls': 'write',
-  'summary': "Add and update an assessment's questions. Adds and updates many questions in one call, matched on `updateKey`, as a JSON "
-             'alternative to the workbook upload. Built for syncing from another source, such as Microsoft Secure Score controls keyed by '
-             'control name: send the same keys again to update the same questions. - A key that matches a (non-deleted) question of the '
-             'assessment updates it; any other k…',
+  'summary': "Add and update an assessment's questions. Adds and updates many questions in one call, matched on `updateKey`, as "
+             'a JSON alternative to the workbook upload. Built for syncing from another source, such as Microsoft Secure Score '
+             'controls keyed by control name: send the same keys again to update the same questions. - A key that matches a '
+             '(non-deleted) question of the assessment updates it; any other k…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1259,10 +1268,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PATCH',
   'path': '/v2/assessment/{id}/answers',
   'cls': 'write',
-  'summary': 'Answer many assessment questions. Sets many answers of one assessment in one call, re-scoring once, instead of one `PATCH '
-             '/v2/assessment/{id}/question/{questionId}` per question. - Each entry names a question of the assessment by `questionId` or '
-             'by `updateKey` (one of them). `updateKey` takes the key as it was sent to `PUT /v2/assessment/{id}/questions`: a GUID, or '
-             'the text (such as a contr…',
+  'summary': 'Answer many assessment questions. Sets many answers of one assessment in one call, re-scoring once, instead of one '
+             '`PATCH /v2/assessment/{id}/question/{questionId}` per question. - Each entry names a question of the assessment by '
+             '`questionId` or by `updateKey` (one of them). `updateKey` takes the key as it was sent to `PUT '
+             '/v2/assessment/{id}/questions`: a GUID, or the text (such as a contr…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1287,10 +1296,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/assessment/{id}/archive',
   'cls': 'high_risk',
-  'summary': 'Archive an assessment. Archives an assessment, as archiving it in the portal does: its `type` becomes `50` (archived), so it '
-             'leaves the active assessments (`type eq 20`) and its questions can no longer be answered. Its questions, answers, '
-             'attachments and runs are kept. Restore it with `POST /v2/assessment/{id}/unarchive`. Only assessments (`type` `20`) can be '
-             'archived; archiving…',
+  'summary': 'Archive an assessment. Archives an assessment, as archiving it in the portal does: its `type` becomes `50` '
+             '(archived), so it leaves the active assessments (`type eq 20`) and its questions can no longer be answered. Its '
+             'questions, answers, attachments and runs are kept. Restore it with `POST /v2/assessment/{id}/unarchive`. Only '
+             'assessments (`type` `20`) can be archived; archiving…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1315,9 +1324,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/assessment/{id}/unarchive',
   'cls': 'high_risk',
-  'summary': 'Restore an archived assessment. Restores an archived assessment, as unarchiving it in the portal does: its `type` goes back '
-             'to `20` (assessment) and its questions can be answered again. Only archived assessments (`type` `50`) can be restored; '
-             'restoring an active assessment changes nothing.',
+  'summary': 'Restore an archived assessment. Restores an archived assessment, as unarchiving it in the portal does: its `type` '
+             'goes back to `20` (assessment) and its questions can be answered again. Only archived assessments (`type` `50`) '
+             'can be restored; restoring an active assessment changes nothing.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1342,9 +1351,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/assessment/{id}/run/{runId}',
   'cls': 'high_risk',
-  'summary': "Delete an assessment run. Soft-deletes one run of an assessment, as the portal's delete does. The assessment and its other "
-             'runs are not changed. The run must be a non-deleted run (`type` `30`) of the assessment: in the same company and with the '
-             "same `updateKey`. List an assessment's runs with `GET /v2/odata/assessment?$filter=type eq 30 and updateKey eq {updateKey}`.",
+  'summary': "Delete an assessment run. Soft-deletes one run of an assessment, as the portal's delete does. The assessment and "
+             'its other runs are not changed. The run must be a non-deleted run (`type` `30`) of the assessment: in the same '
+             "company and with the same `updateKey`. List an assessment's runs with `GET /v2/odata/assessment?$filter=type eq 30 "
+             'and updateKey eq {updateKey}`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1378,10 +1388,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/assessment/import-template',
   'cls': 'high_risk',
-  'summary': 'Import an assessment template into another assessment. Copies every non-deleted question of the template (`templateId`) into '
-             'the destination assessment (`assessmentId`), through the same assessment service the portal uses: - Each copied question '
-             "keeps its fields, including its current answer, and records the template's update key as its `templateUpdateKey`. - Every "
-             'attachment of a question is copied with its fi…',
+  'summary': 'Import an assessment template into another assessment. Copies every non-deleted question of the template '
+             '(`templateId`) into the destination assessment (`assessmentId`), through the same assessment service the portal '
+             "uses: - Each copied question keeps its fields, including its current answer, and records the template's update key "
+             'as its `templateUpdateKey`. - Every attachment of a question is copied with its fi…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -1392,10 +1402,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/audit/event',
   'cls': 'restricted_read',
-  'summary': "List audit events. Lists the partner's audit trail events, newest first, one page at a time. Each event names the action, "
-             "the entity type and id, the portal's description, the acting identity and the session's source. The raw change payload is "
-             "never listed; read `GET /v2/audit/event/{id}` for an event's field-level changes. Filters (all optional, combined with AND): "
-             '- `compan…',
+  'summary': "List audit events. Lists the partner's audit trail events, newest first, one page at a time. Each event names the "
+             "action, the entity type and id, the portal's description, the acting identity and the session's source. The raw "
+             "change payload is never listed; read `GET /v2/audit/event/{id}` for an event's field-level changes. Filters (all "
+             'optional, combined with AND): - `compan…',
   'params': [{'py': 'company_id',
               'wire': 'companyId',
               'loc': 'query',
@@ -1483,10 +1493,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/audit/event/{id}',
   'cls': 'restricted_read',
-  'summary': "Get an audit event's changes. Returns one audit event with the field-level changes the portal's audit trail detail shows: "
-             "for an update, each changed field with its old and new value; for an insert or delete, the entity's field values. Fields are "
-             'named and formatted as in the portal: enum values are humanised, fields hidden from clients are left out, and system '
-             'settings are summarised.…',
+  'summary': "Get an audit event's changes. Returns one audit event with the field-level changes the portal's audit trail detail "
+             "shows: for an update, each changed field with its old and new value; for an insert or delete, the entity's field "
+             'values. Fields are named and formatted as in the portal: enum values are humanised, fields hidden from clients are '
+             'left out, and system settings are summarised.…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1502,10 +1512,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/audit/session',
   'cls': 'restricted_read',
-  'summary': "List sessions. Lists the sessions recorded in the partner's audit trail, newest first, one page at a time: portal sign-ins, "
-             'job-server runs and public-API requests that changed data. Each session names the identity, any impersonator, the company it '
-             'was recorded against, its source, the client IP address and when it started. Filters (all optional, combined with AND): '
-             '`comp…',
+  'summary': "List sessions. Lists the sessions recorded in the partner's audit trail, newest first, one page at a time: portal "
+             'sign-ins, job-server runs and public-API requests that changed data. Each session names the identity, any '
+             'impersonator, the company it was recorded against, its source, the client IP address and when it started. Filters '
+             '(all optional, combined with AND): `comp…',
   'params': [{'py': 'company_id',
               'wire': 'companyId',
               'loc': 'query',
@@ -1523,7 +1533,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': "Only sessions of this identity: a user id, a sign-in email, or (for API sessions) the API key's user name."},
+              'desc': "Only sessions of this identity: a user id, a sign-in email, or (for API sessions) the API key's user "
+                      'name.'},
              {'py': 'source',
               'wire': 'source',
               'loc': 'query',
@@ -1575,10 +1586,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/audit/synclog/{jobName}',
   'cls': 'restricted_read',
-  'summary': "Get a sync job's log. Returns one run of a named sync job for a company, with its status, counts and log entries, as the "
-             "portal's sync status shows it. For example the PSA ticket syncs log as `SyncTicketsForCompanyJob` (per company), "
-             "`SyncTicketsForPartnerJob` (the partner-wide run, recorded against the partner's own company) and `SyncSingleTicketJob`. "
-             '`status` picks the run: -…',
+  'summary': "Get a sync job's log. Returns one run of a named sync job for a company, with its status, counts and log entries, "
+             "as the portal's sync status shows it. For example the PSA ticket syncs log as `SyncTicketsForCompanyJob` (per "
+             "company), `SyncTicketsForPartnerJob` (the partner-wide run, recorded against the partner's own company) and "
+             '`SyncSingleTicketJob`. `status` picks the run: -…',
   'params': [{'py': 'job_name',
               'wire': 'jobName',
               'loc': 'path',
@@ -1611,11 +1622,11 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_v2_odata_banner',
   'method': 'GET',
   'path': '/v2/odata/banner',
-  'cls': 'read',
-  'summary': "List banners. Lists the partner's portal banners. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, "
-             'with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - login-page banners: '
-             '`$filter=showOnLogin eq true`; - banners still to come or running on a date: `$filter=expireDate eq null or expireDate ge '
-             '2026-12-01T00:00:0…',
+  'cls': 'restricted_read',
+  'summary': "List banners. Lists the partner's portal banners. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and "
+             '`$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - login-page '
+             'banners: `$filter=showOnLogin eq true`; - banners still to come or running on a date: `$filter=expireDate eq null '
+             'or expireDate ge 2026-12-01T00:00:0…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -1685,10 +1696,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/banner/$count',
   'cls': 'read',
-  'summary': "Count banners. Lists the partner's portal banners. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, "
-             'with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - login-page banners: '
-             '`$filter=showOnLogin eq true`; - banners still to come or running on a date: `$filter=expireDate eq null or expireDate ge '
-             '2026-12-01T00:00:0…',
+  'summary': "Count banners. Lists the partner's portal banners. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and "
+             '`$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - login-page '
+             'banners: `$filter=showOnLogin eq true`; - banners still to come or running on a date: `$filter=expireDate eq null '
+             'or expireDate ge 2026-12-01T00:00:0…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -1703,10 +1714,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
  {'name': 'cloudradial_get_v2_banner_id',
   'method': 'GET',
   'path': '/v2/banner/{id}',
-  'cls': 'read',
-  'summary': "Get a banner. Returns one of the partner's portal banners: its text, link, style and placement, the pages it shows on, its "
-             'publish window, and the company groups and roles it is targeted to. The legacy user-group targeting is never returned. '
-             'Deleted banners are not found. To list or search banners, use `GET /v2/odata/Banner`.',
+  'cls': 'restricted_read',
+  'summary': "Get a banner. Returns one of the partner's portal banners: its text, link, style and placement, the pages it shows "
+             'on, its publish window, and the company groups and roles it is targeted to. The legacy user-group targeting is '
+             'never returned. Deleted banners are not found. To list or search banners, use `GET /v2/odata/Banner`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1722,10 +1733,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/banner/{id}',
   'cls': 'write',
-  'summary': "Update a banner. Replaces every field of one of the partner's banners, as saving it in the portal does, with the same rules "
-             'as on create: the expire date may not be before the publish date, company group names and role ids must exist, and `style` '
-             'and `placement` must be defined. Omitted lists and dates are cleared (use `PATCH` to change single fields). The legacy '
-             'user-group…',
+  'summary': "Update a banner. Replaces every field of one of the partner's banners, as saving it in the portal does, with the "
+             'same rules as on create: the expire date may not be before the publish date, company group names and role ids must '
+             'exist, and `style` and `placement` must be defined. Omitted lists and dates are cleared (use `PATCH` to change '
+             'single fields). The legacy user-group…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1737,18 +1748,18 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The banner id.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: companyGroups, description, expireDate, placement, publishDate, roleIds, showOnHome, '
-                   'showOnLogin, showOnReport, showOnRequest, style, title*, url (* = required)',
+           'desc': 'JSON object with fields: companyGroups, description, expireDate, placement, publishDate, roleIds, '
+                   'showOnHome, showOnLogin, showOnReport, showOnRequest, style, title*, url (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_banner_id',
   'method': 'PATCH',
   'path': '/v2/banner/{id}',
   'cls': 'write',
-  'summary': "Patch a banner. Applies a JSON Patch document to the banner's fields (the fields of the `PUT /v2/banner/{id}` body), for "
-             'example `[{ "op": "replace", "path": "/expireDate", "value": "2027-01-02" }]` or `[{ "op": "add", "path": '
-             '"/companyGroups/-", "value": "Managed" }]`. The document starts from the banner as stored, and the same rules apply as on '
-             'update. A patch that does…',
+  'summary': "Patch a banner. Applies a JSON Patch document to the banner's fields (the fields of the `PUT /v2/banner/{id}` "
+             'body), for example `[{ "op": "replace", "path": "/expireDate", "value": "2027-01-02" }]` or `[{ "op": "add", '
+             '"path": "/companyGroups/-", "value": "Managed" }]`. The document starts from the banner as stored, and the same '
+             'rules apply as on update. A patch that does…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1764,8 +1775,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/banner/{id}',
   'cls': 'high_risk',
-  'summary': "Delete a banner. Deletes one of the partner's banners, as deleting it in the portal does: it no longer shows on any page and "
-             'is no longer listed.',
+  'summary': "Delete a banner. Deletes one of the partner's banners, as deleting it in the portal does: it no longer shows on "
+             'any page and is no longer listed.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1781,25 +1792,25 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/banner',
   'cls': 'write',
-  'summary': "Create a banner. Creates a portal banner for the partner through the same service the portal's banner editor uses. Where it "
-             'shows: - `showOnLogin`: on the login page, to everyone, inside the publish window. Company groups and roles do not apply '
-             'there (nobody is signed in). - `showOnHome`, `showOnReport`, `showOnRequest`: on those portal pages, inside the publish '
-             'window, to…',
+  'summary': "Create a banner. Creates a portal banner for the partner through the same service the portal's banner editor uses. "
+             'Where it shows: - `showOnLogin`: on the login page, to everyone, inside the publish window. Company groups and '
+             'roles do not apply there (nobody is signed in). - `showOnHome`, `showOnReport`, `showOnRequest`: on those portal '
+             'pages, inside the publish window, to…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: companyGroups, description, expireDate, placement, publishDate, roleIds, showOnHome, '
-                   'showOnLogin, showOnReport, showOnRequest, style, title*, url (* = required)',
+           'desc': 'JSON object with fields: companyGroups, description, expireDate, placement, publishDate, roleIds, '
+                   'showOnHome, showOnLogin, showOnReport, showOnRequest, style, title*, url (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_get_v2_breach_company',
   'method': 'GET',
   'path': '/v2/breach/company',
   'cls': 'restricted_read',
-  'summary': 'List breach summaries by company. One row per client company that has users CloudRadial checks (a company with none has no '
-             'row): how many of those users have been checked, how many appear in at least one breach, and the total breaches across them, '
-             'ordered by users breached (most first). Use `onlyBreached=true` to list just the companies with breached users. - Users are '
-             'those synced from a P…',
+  'summary': 'List breach summaries by company. One row per client company that has users CloudRadial checks (a company with '
+             'none has no row): how many of those users have been checked, how many appear in at least one breach, and the total '
+             'breaches across them, ordered by users breached (most first). Use `onlyBreached=true` to list just the companies '
+             'with breached users. - Users are those synced from a P…',
   'params': [{'py': 'company_id',
               'wire': 'companyId',
               'loc': 'query',
@@ -1842,10 +1853,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/breach/user',
   'cls': 'restricted_read',
-  'summary': "List users' breach results. One row per checked user, ordered by breach count (most first), then email. By default only "
-             'users whose email appears in at least one breach are listed; use `onlyBreached=false` to include clean and not-yet-checked '
-             'users too. - Users are those synced from a PSA, Microsoft 365 or Google, with an email address. Partner staff, deleted users '
-             'and deleted compani…',
+  'summary': "List users' breach results. One row per checked user, ordered by breach count (most first), then email. By default "
+             'only users whose email appears in at least one breach are listed; use `onlyBreached=false` to include clean and '
+             'not-yet-checked users too. - Users are those synced from a PSA, Microsoft 365 or Google, with an email address. '
+             'Partner staff, deleted users and deleted compani…',
   'params': [{'py': 'company_id',
               'wire': 'companyId',
               'loc': 'query',
@@ -1888,10 +1899,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/catalogquestion',
   'cls': 'read',
-  'summary': "List catalog questions. Lists the form questions of the catalog items of the partner's companies, with their settings "
-             "flattened onto each row. `companyId` is the company of the question's catalog item, and `childQuestionIds` lists the "
-             'questions whose hide conditions depend on this one. Supports `$filter` (for example `companyCatalogId eq 1201`), `$select`, '
-             '`$orderby` (for example…',
+  'summary': "List catalog questions. Lists the form questions of the catalog items of the partner's companies, with their "
+             "settings flattened onto each row. `companyId` is the company of the question's catalog item, and "
+             '`childQuestionIds` lists the questions whose hide conditions depend on this one. Supports `$filter` (for example '
+             '`companyCatalogId eq 1201`), `$select`, `$orderby` (for example…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -1961,10 +1972,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/catalogquestion/$count',
   'cls': 'read',
-  'summary': "Count catalog questions. Lists the form questions of the catalog items of the partner's companies, with their settings "
-             "flattened onto each row. `companyId` is the company of the question's catalog item, and `childQuestionIds` lists the "
-             'questions whose hide conditions depend on this one. Supports `$filter` (for example `companyCatalogId eq 1201`), `$select`, '
-             '`$orderby` (for example…',
+  'summary': "Count catalog questions. Lists the form questions of the catalog items of the partner's companies, with their "
+             "settings flattened onto each row. `companyId` is the company of the question's catalog item, and "
+             '`childQuestionIds` lists the questions whose hide conditions depend on this one. Supports `$filter` (for example '
+             '`companyCatalogId eq 1201`), `$select`, `$orderby` (for example…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -1981,8 +1992,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/catalogquestion/{id}',
   'cls': 'read',
   'summary': 'Get a catalog question. Returns one question of a catalog item, with its settings (`jsonId`, `isIncludeInTicket`, '
-             '`isUserLookup`, `customFieldName`) and hide conditions. The question must belong to a catalog item of the company in '
-             "`companyId`. Deleted questions are not found. To list a catalog item's questions, use `GET "
+             '`isUserLookup`, `customFieldName`) and hide conditions. The question must belong to a catalog item of the company '
+             "in `companyId`. Deleted questions are not found. To list a catalog item's questions, use `GET "
              '/v2/odata/catalogquestion?$filter=companyCatalogId eq {id}`.',
   'params': [{'py': 'id',
               'wire': 'id',
@@ -2008,10 +2019,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/catalogquestion/{id}',
   'cls': 'write',
-  'summary': 'Replace a catalog question. Replaces every field of the question, including its settings and hide conditions (send the full '
-             'list; an empty list removes them). The question must belong to a catalog item of the company in `companyId`. - Setting '
-             '`companyCatalogId` to another item of the same company moves the question there. The move is refused when the target item '
-             'already has a question…',
+  'summary': 'Replace a catalog question. Replaces every field of the question, including its settings and hide conditions (send '
+             'the full list; an empty list removes them). The question must belong to a catalog item of the company in '
+             '`companyId`. - Setting `companyCatalogId` to another item of the same company moves the question there. The move '
+             'is refused when the target item already has a question…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2023,19 +2034,19 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The question id (`companyCatalogQuestionId`).'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: allowMultiple, companyCatalogId*, companyCatalogQuestionId, companyId*, customFieldName, '
-                   'defaultValue, hideConditions, info, isDescription, isIncludeInTicket, isRequired, isSubject, isUserLookup, jsonId, '
-                   'label*, options, order*, placeholder, type (* = required)',
+           'desc': 'JSON object with fields: allowMultiple, companyCatalogId*, companyCatalogQuestionId, companyId*, '
+                   'customFieldName, defaultValue, hideConditions, info, isDescription, isIncludeInTicket, isRequired, '
+                   'isSubject, isUserLookup, jsonId, label*, options, order*, placeholder, type (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_catalogquestion_id',
   'method': 'PATCH',
   'path': '/v2/catalogquestion/{id}',
   'cls': 'write',
-  'summary': "Update a catalog question. Applies a JSON Patch document (RFC 6902) to the question's `CatalogQuestionRequest` fields, for "
-             'example `[{ "op": "replace", "path": "/label", "value": "Start date" }]`. The question must belong to a catalog item of the '
-             'company in `companyId`. - `/companyCatalogQuestionId`, `/companyId` and `/companyCatalogId` cannot be patched. - Hide '
-             'conditions can be pat…',
+  'summary': "Update a catalog question. Applies a JSON Patch document (RFC 6902) to the question's `CatalogQuestionRequest` "
+             'fields, for example `[{ "op": "replace", "path": "/label", "value": "Start date" }]`. The question must belong to '
+             'a catalog item of the company in `companyId`. - `/companyCatalogQuestionId`, `/companyId` and `/companyCatalogId` '
+             'cannot be patched. - Hide conditions can be pat…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2061,8 +2072,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/catalogquestion/{id}',
   'cls': 'high_risk',
   'summary': "Delete a catalog question. Soft-deletes the question: it no longer appears on the catalog item's form or in `GET "
-             '/v2/odata/catalogquestion`. The question must belong to a catalog item of the company in `companyId`. Hide conditions on '
-             'other questions that reference it are not removed.',
+             '/v2/odata/catalogquestion`. The question must belong to a catalog item of the company in `companyId`. Hide '
+             'conditions on other questions that reference it are not removed.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2087,26 +2098,26 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/catalogquestion',
   'cls': 'write',
-  'summary': 'Create a catalog question. Adds a question to the catalog item in `companyCatalogId`, which must belong to the company in '
-             '`companyId`. - `jsonId` (the field key used by automations and AutomationAI) is kept when it is a valid key no other '
-             'question of the item holds; otherwise a key is derived from the label. - Each hide condition must reference a question of '
-             'the same catalog item; `o…',
+  'summary': 'Create a catalog question. Adds a question to the catalog item in `companyCatalogId`, which must belong to the '
+             'company in `companyId`. - `jsonId` (the field key used by automations and AutomationAI) is kept when it is a valid '
+             'key no other question of the item holds; otherwise a key is derived from the label. - Each hide condition must '
+             'reference a question of the same catalog item; `o…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: allowMultiple, companyCatalogId*, companyCatalogQuestionId, companyId*, customFieldName, '
-                   'defaultValue, hideConditions, info, isDescription, isIncludeInTicket, isRequired, isSubject, isUserLookup, jsonId, '
-                   'label*, options, order*, placeholder, type (* = required)',
+           'desc': 'JSON object with fields: allowMultiple, companyCatalogId*, companyCatalogQuestionId, companyId*, '
+                   'customFieldName, defaultValue, hideConditions, info, isDescription, isIncludeInTicket, isRequired, '
+                   'isSubject, isUserLookup, jsonId, label*, options, order*, placeholder, type (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_catalog',
   'method': 'GET',
   'path': '/v2/odata/catalog',
   'cls': 'restricted_read',
-  'summary': "List catalog items. Lists the service catalog items and question templates of the partner's companies, with their settings "
-             'flattened onto each row and their `tags` and `groups` as comma-separated text. Questions are not included; list them with '
-             '`GET /v2/odata/catalogquestion?$filter=companyCatalogId eq {id}` or read one item with `GET /v2/catalog/{id}`. Supports '
-             '`$filter` (for…',
+  'summary': "List catalog items. Lists the service catalog items and question templates of the partner's companies, with their "
+             'settings flattened onto each row and their `tags` and `groups` as comma-separated text. Questions are not '
+             'included; list them with `GET /v2/odata/catalogquestion?$filter=companyCatalogId eq {id}` or read one item with '
+             '`GET /v2/catalog/{id}`. Supports `$filter` (for…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -2176,10 +2187,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/catalog/$count',
   'cls': 'restricted_read',
-  'summary': "Count catalog items. Lists the service catalog items and question templates of the partner's companies, with their settings "
-             'flattened onto each row and their `tags` and `groups` as comma-separated text. Questions are not included; list them with '
-             '`GET /v2/odata/catalogquestion?$filter=companyCatalogId eq {id}` or read one item with `GET /v2/catalog/{id}`. Supports '
-             '`$filter` (for…',
+  'summary': "Count catalog items. Lists the service catalog items and question templates of the partner's companies, with their "
+             'settings flattened onto each row and their `tags` and `groups` as comma-separated text. Questions are not '
+             'included; list them with `GET /v2/odata/catalogquestion?$filter=companyCatalogId eq {id}` or read one item with '
+             '`GET /v2/catalog/{id}`. Supports `$filter` (for…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -2195,10 +2206,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/catalog/{id}',
   'cls': 'restricted_read',
-  'summary': "Get a catalog item. Returns one service catalog item (or question template) of any of the partner's companies, with its "
-             'routing, notification and approval settings, its tags, its audience (`roleIds`: the roles that see it, empty for every '
-             'role), its legacy user groups (`groups`, deprecated) and its questions in display order. When the item was published from a '
-             'template pack, `…',
+  'summary': "Get a catalog item. Returns one service catalog item (or question template) of any of the partner's companies, "
+             'with its routing, notification and approval settings, its tags, its audience (`roleIds`: the roles that see it, '
+             'empty for every role), its legacy user groups (`groups`, deprecated) and its questions in display order. When the '
+             'item was published from a template pack, `…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2214,10 +2225,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/catalog/{id}',
   'cls': 'write',
-  'summary': "Replace a catalog item. Replaces the item's content, display, price, PSA routing, approval, notification and webhook "
-             'settings, and replaces its tags, groups and questions with the lists in the request (send the full lists; omitted entries '
-             'are removed). - Questions: an entry whose `companyCatalogQuestionId` matches an existing question of this item updates it; '
-             'an entry with `0` or…',
+  'summary': "Replace a catalog item. Replaces the item's content, display, price, PSA routing, approval, notification and "
+             'webhook settings, and replaces its tags, groups and questions with the lists in the request (send the full lists; '
+             'omitted entries are removed). - Questions: an entry whose `companyCatalogQuestionId` matches an existing question '
+             'of this item updates it; an entry with `0` or…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2229,22 +2240,22 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The catalog item id (`companyCatalogId`).'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: approvers, catalogUsage, category*, checklist, companyCatalogId, companyId*, description, '
-                   'estimatedTime, externalReferenceURL, flowPartnerWebhook, groups, hideActionButtons, icon, iconColor, iconUrl, info, '
-                   'isAllowedCompanyChanges, isAppendSubject, isFavorite, isFileUpload, isIncludeDescription, isNeedsApproval, '
-                   'isPartnerManaged, isSelfApproval, isSendSubmitter, isSendToPsa, isShowMonthly, isShowPrice, isSignature, '
-                   'jsonPartnerWebhook, notifyEmailList, order, partnerEmailList, piaFormId, price, psaBoard, psaCategory, psaItem, '
-                   'psaPriority, psaSource … (* = required)',
+           'desc': 'JSON object with fields: approvers, catalogUsage, category*, checklist, companyCatalogId, companyId*, '
+                   'description, estimatedTime, externalReferenceURL, flowPartnerWebhook, groups, hideActionButtons, icon, '
+                   'iconColor, iconUrl, info, isAllowedCompanyChanges, isAppendSubject, isFavorite, isFileUpload, '
+                   'isIncludeDescription, isNeedsApproval, isPartnerManaged, isSelfApproval, isSendSubmitter, isSendToPsa, '
+                   'isShowMonthly, isShowPrice, isSignature, jsonPartnerWebhook, notifyEmailList, order, partnerEmailList, '
+                   'piaFormId, price, psaBoard, psaCategory, psaItem, psaPriority, psaSource … (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_catalog_id',
   'method': 'PATCH',
   'path': '/v2/catalog/{id}',
   'cls': 'write',
-  'summary': "Update a catalog item. Applies a JSON Patch document (RFC 6902) to the item's `CompanyCatalogRequest` fields, for example "
-             '`[{ "op": "replace", "path": "/subject", "value": "New laptop" }]`. - The same fields as `PUT /v2/catalog/{id}` can change; '
-             '`/companyCatalogId` and `/companyId` cannot be patched. - Tags, groups and questions are not changed by a patch. - The '
-             'audience changes…',
+  'summary': "Update a catalog item. Applies a JSON Patch document (RFC 6902) to the item's `CompanyCatalogRequest` fields, for "
+             'example `[{ "op": "replace", "path": "/subject", "value": "New laptop" }]`. - The same fields as `PUT '
+             '/v2/catalog/{id}` can change; `/companyCatalogId` and `/companyId` cannot be patched. - Tags, groups and questions '
+             'are not changed by a patch. - The audience changes…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2260,9 +2271,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/catalog/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a catalog item. Soft-deletes the item: it is no longer listed or offered in the portal, and `GET /v2/catalog/{id}` '
-             'returns 404. Its questions, tags and groups are left in place. When the item was published from a template pack, the pack is '
-             'marked unpublished.',
+  'summary': 'Delete a catalog item. Soft-deletes the item: it is no longer listed or offered in the portal, and `GET '
+             '/v2/catalog/{id}` returns 404. Its questions, tags and groups are left in place. When the item was published from '
+             'a template pack, the pack is marked unpublished.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2278,29 +2289,29 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/catalog',
   'cls': 'write',
-  'summary': 'Create a catalog item. Creates a service catalog item, or a question template (`catalogUsage: 99`), for the company in '
-             '`companyId`, together with its `tags`, `groups` and `questions`. The item is created as company-owned content (`createdBy` '
-             'is `API`), not subscribed to a template pack. - Text fields are trimmed. `selectText` defaults to `ORDER`. - Tags are stored '
-             'in lower case;…',
+  'summary': 'Create a catalog item. Creates a service catalog item, or a question template (`catalogUsage: 99`), for the '
+             'company in `companyId`, together with its `tags`, `groups` and `questions`. The item is created as company-owned '
+             'content (`createdBy` is `API`), not subscribed to a template pack. - Text fields are trimmed. `selectText` '
+             'defaults to `ORDER`. - Tags are stored in lower case;…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: approvers, catalogUsage, category*, checklist, companyCatalogId, companyId*, description, '
-                   'estimatedTime, externalReferenceURL, flowPartnerWebhook, groups, hideActionButtons, icon, iconColor, iconUrl, info, '
-                   'isAllowedCompanyChanges, isAppendSubject, isFavorite, isFileUpload, isIncludeDescription, isNeedsApproval, '
-                   'isPartnerManaged, isSelfApproval, isSendSubmitter, isSendToPsa, isShowMonthly, isShowPrice, isSignature, '
-                   'jsonPartnerWebhook, notifyEmailList, order, partnerEmailList, piaFormId, price, psaBoard, psaCategory, psaItem, '
-                   'psaPriority, psaSource … (* = required)',
+           'desc': 'JSON object with fields: approvers, catalogUsage, category*, checklist, companyCatalogId, companyId*, '
+                   'description, estimatedTime, externalReferenceURL, flowPartnerWebhook, groups, hideActionButtons, icon, '
+                   'iconColor, iconUrl, info, isAllowedCompanyChanges, isAppendSubject, isFavorite, isFileUpload, '
+                   'isIncludeDescription, isNeedsApproval, isPartnerManaged, isSelfApproval, isSendSubmitter, isSendToPsa, '
+                   'isShowMonthly, isShowPrice, isSignature, jsonPartnerWebhook, notifyEmailList, order, partnerEmailList, '
+                   'piaFormId, price, psaBoard, psaCategory, psaItem, psaPriority, psaSource … (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_certificate',
   'method': 'GET',
   'path': '/v2/odata/certificate',
   'cls': 'restricted_read',
-  'summary': "List certificates. Lists the SSL/TLS certificates tracked for the tenant's companies. Supports `$filter`, `$select`, "
-             '`$orderby`, `$top` (up to 1,000), `$skip` and `$count`; results are paged 200 at a time (follow `@odata.nextLink` for the '
-             "rest). For example: - one company's certificates: `$filter=companyId eq 1042`; - certificates expiring before a date: "
-             '`$filter=expirationDa…',
+  'summary': "List certificates. Lists the SSL/TLS certificates tracked for the tenant's companies. Supports `$filter`, "
+             '`$select`, `$orderby`, `$top` (up to 1,000), `$skip` and `$count`; results are paged 200 at a time (follow '
+             "`@odata.nextLink` for the rest). For example: - one company's certificates: `$filter=companyId eq 1042`; - "
+             'certificates expiring before a date: `$filter=expirationDa…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -2370,10 +2381,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/certificate/$count',
   'cls': 'restricted_read',
-  'summary': "Count certificates. Lists the SSL/TLS certificates tracked for the tenant's companies. Supports `$filter`, `$select`, "
-             '`$orderby`, `$top` (up to 1,000), `$skip` and `$count`; results are paged 200 at a time (follow `@odata.nextLink` for the '
-             "rest). For example: - one company's certificates: `$filter=companyId eq 1042`; - certificates expiring before a date: "
-             '`$filter=expirationDa…',
+  'summary': "Count certificates. Lists the SSL/TLS certificates tracked for the tenant's companies. Supports `$filter`, "
+             '`$select`, `$orderby`, `$top` (up to 1,000), `$skip` and `$count`; results are paged 200 at a time (follow '
+             "`@odata.nextLink` for the rest). For example: - one company's certificates: `$filter=companyId eq 1042`; - "
+             'certificates expiring before a date: `$filter=expirationDa…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -2389,9 +2400,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/certificate/{id}',
   'cls': 'restricted_read',
-  'summary': 'Get a certificate. Returns one tracked certificate, in a standard response envelope, with its issuer, expiry and key '
-             'details. Deleted certificates are not found. To list or search certificates (for example, those expiring soon), use `GET '
-             '/v2/odata/certificate`.',
+  'summary': 'Get a certificate. Returns one tracked certificate, in a standard response envelope, with its issuer, expiry and '
+             'key details. Deleted certificates are not found. To list or search certificates (for example, those expiring '
+             'soon), use `GET /v2/odata/certificate`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2420,18 +2431,18 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The certificate id.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: companyDomainId, companyId*, expirationDate, isValid, issuer, name*, publicKeyLength, '
-                   'serialNumber, signatureAlgorithm, subject, thumbprint, url*, x509Version (* = required)',
+           'desc': 'JSON object with fields: companyDomainId, companyId*, expirationDate, isValid, issuer, name*, '
+                   'publicKeyLength, serialNumber, signatureAlgorithm, subject, thumbprint, url*, x509Version (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_certificate_id',
   'method': 'PATCH',
   'path': '/v2/certificate/{id}',
   'cls': 'write',
-  'summary': 'Update a certificate. Applies a JSON Patch document to certificate `id`, using the fields of the certificate request, for '
-             'example `[{ "op": "replace", "path": "/expirationDate", "value": "2027-03-31T23:59:59Z" }]`. Nothing is returned on success. '
-             '`companyId` cannot be changed: a patch that sets it to a different company is rejected with `400` and nothing is applied. '
-             'Deleted cert…',
+  'summary': 'Update a certificate. Applies a JSON Patch document to certificate `id`, using the fields of the certificate '
+             'request, for example `[{ "op": "replace", "path": "/expirationDate", "value": "2027-03-31T23:59:59Z" }]`. Nothing '
+             'is returned on success. `companyId` cannot be changed: a patch that sets it to a different company is rejected '
+             'with `400` and nothing is applied. Deleted cert…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2464,24 +2475,24 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/certificate',
   'cls': 'write',
-  'summary': 'Create a certificate. Starts tracking a certificate for company `companyId`, optionally linked to one of its domains '
-             '(`companyDomainId`). The certificate details are stored as sent; nothing is fetched from `url`. The body is the new '
-             'certificate in a standard response envelope, and the `Location` header points at it.',
+  'summary': 'Create a certificate. Starts tracking a certificate for company `companyId`, optionally linked to one of its '
+             'domains (`companyDomainId`). The certificate details are stored as sent; nothing is fetched from `url`. The body '
+             'is the new certificate in a standard response envelope, and the `Location` header points at it.',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: companyDomainId, companyId*, expirationDate, isValid, issuer, name*, publicKeyLength, '
-                   'serialNumber, signatureAlgorithm, subject, thumbprint, url*, x509Version (* = required)',
+           'desc': 'JSON object with fields: companyDomainId, companyId*, expirationDate, isValid, issuer, name*, '
+                   'publicKeyLength, serialNumber, signatureAlgorithm, subject, thumbprint, url*, x509Version (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_company',
   'method': 'GET',
   'path': '/v2/odata/company',
   'cls': 'restricted_read',
-  'summary': "List companies. Lists the partner's companies: its own company and its client companies. Supports `$filter`, `$select`, "
-             '`$orderby`, `$expand` (`articles`, `endpoints`), `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page '
-             "holds at most 200 rows; follow `@odata.nextLink` for the rest). For example `$filter=contains(name, 'Contoso')`, "
-             '`$filter=psaKey eq 25…',
+  'summary': "List companies. Lists the partner's companies: its own company and its client companies. Supports `$filter`, "
+             '`$select`, `$orderby`, `$expand` (`articles`, `endpoints`), `$top`, `$skip` and `$count`, with the standard v2 '
+             'paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example '
+             "`$filter=contains(name, 'Contoso')`, `$filter=psaKey eq 25…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -2551,10 +2562,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/company/$count',
   'cls': 'restricted_read',
-  'summary': "Count companies. Lists the partner's companies: its own company and its client companies. Supports `$filter`, `$select`, "
-             '`$orderby`, `$expand` (`articles`, `endpoints`), `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page '
-             "holds at most 200 rows; follow `@odata.nextLink` for the rest). For example `$filter=contains(name, 'Contoso')`, "
-             '`$filter=psaKey eq 25…',
+  'summary': "Count companies. Lists the partner's companies: its own company and its client companies. Supports `$filter`, "
+             '`$select`, `$orderby`, `$expand` (`articles`, `endpoints`), `$top`, `$skip` and `$count`, with the standard v2 '
+             'paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example '
+             "`$filter=contains(name, 'Contoso')`, `$filter=psaKey eq 25…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -2570,10 +2581,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/company/{id}',
   'cls': 'read',
-  'summary': "Get a company. Returns one of the partner's companies by id, wrapped in the standard response envelope. `data` holds "
-             '`companyId`, `name`, `partnerId`, `territory`, `accountManager`, `psaIdentifier`, `adsid`, `featureSetId`, `portalLogoUrl`, '
-             '`portalThemeColor`, `isMessageDigestEnabled`, `isMessageDirectEnabled` and `isDelegatedAdmin`. Deleted companies are not '
-             'found. To li…',
+  'summary': "Get a company. Returns one of the partner's companies by id, wrapped in the standard response envelope. `data` "
+             'holds `companyId`, `name`, `partnerId`, `territory`, `accountManager`, `psaIdentifier`, `adsid`, `featureSetId`, '
+             '`portalLogoUrl`, `portalThemeColor`, `isMessageDigestEnabled`, `isMessageDirectEnabled` and `isDelegatedAdmin`. '
+             'Deleted companies are not found. To li…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2589,9 +2600,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/company/{id}',
   'cls': 'write',
-  'summary': "Replace a company. Replaces the company's `name`, `partnerId`, `psaKey`, `psaIdentifier`, `territory` and `accountManager` "
-             'with the values in the request; omitted fields are cleared (`partnerId` falls back to `1`, `psaKey` to `0`). The name must '
-             'not be used by another company.',
+  'summary': "Replace a company. Replaces the company's `name`, `partnerId`, `psaKey`, `psaIdentifier`, `territory` and "
+             '`accountManager` with the values in the request; omitted fields are cleared (`partnerId` falls back to `1`, '
+             '`psaKey` to `0`). The name must not be used by another company.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2610,10 +2621,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PATCH',
   'path': '/v2/company/{id}',
   'cls': 'write',
-  'summary': 'Update a company. Changes some fields of a company with a JSON Patch document (RFC 6902), for example `[{ "op": "replace", '
-             '"path": "/territory", "value": "North East" }]`. Fields the patch does not touch keep their values. Only these paths may be '
-             'targeted (compared case-insensitively): `/name`, `/psaKey`, `/psaIdentifier`, `/territory`, `/accountManager` (the fields '
-             '`PUT` ac…',
+  'summary': 'Update a company. Changes some fields of a company with a JSON Patch document (RFC 6902), for example `[{ "op": '
+             '"replace", "path": "/territory", "value": "North East" }]`. Fields the patch does not touch keep their values. '
+             'Only these paths may be targeted (compared case-insensitively): `/name`, `/psaKey`, `/psaIdentifier`, '
+             '`/territory`, `/accountManager` (the fields `PUT` ac…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2629,8 +2640,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/company/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a company. Marks a company as deleted. It disappears from `GET /v2/odata/company` and can no longer be read or '
-             "changed through the API. The company's users, content and other records are not deleted.",
+  'summary': 'Delete a company. Marks a company as deleted. It disappears from `GET /v2/odata/company` and can no longer be read '
+             "or changed through the API. The company's users, content and other records are not deleted.",
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -2646,9 +2657,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/company',
   'cls': 'write',
-  'summary': 'Create a company. Creates a client company. The name must not already be used by another company. `partnerId` defaults to '
-             '`1`. Only the fields in the request are set; portal settings, PSA sync and Microsoft 365 connection are configured in the '
-             "portal. The body's `data` holds the new `companyId`, and the `Location` header points at the company.",
+  'summary': 'Create a company. Creates a client company. The name must not already be used by another company. `partnerId` '
+             'defaults to `1`. Only the fields in the request are set; portal settings, PSA sync and Microsoft 365 connection '
+             "are configured in the portal. The body's `data` holds the new `companyId`, and the `Location` header points at the "
+             'company.',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -2659,10 +2671,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/companygroupcompany',
   'cls': 'restricted_read',
-  'summary': 'List company group memberships. Lists which client companies belong to which company groups, one row per group and company. '
-             'Supports `$filter`, `$select`, `$orderby`, `$expand` (`company`, `companyGroup`), `$top`, `$skip` and `$count`, with the '
-             "standard v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example: - a group's "
-             'companies: `$filter=comp…',
+  'summary': 'List company group memberships. Lists which client companies belong to which company groups, one row per group and '
+             'company. Supports `$filter`, `$select`, `$orderby`, `$expand` (`company`, `companyGroup`), `$top`, `$skip` and '
+             '`$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the '
+             "rest). For example: - a group's companies: `$filter=comp…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -2732,10 +2744,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/companygroupcompany/$count',
   'cls': 'restricted_read',
-  'summary': 'Count company group memberships. Lists which client companies belong to which company groups, one row per group and company. '
-             'Supports `$filter`, `$select`, `$orderby`, `$expand` (`company`, `companyGroup`), `$top`, `$skip` and `$count`, with the '
-             "standard v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example: - a group's "
-             'companies: `$filter=comp…',
+  'summary': 'Count company group memberships. Lists which client companies belong to which company groups, one row per group '
+             'and company. Supports `$filter`, `$select`, `$orderby`, `$expand` (`company`, `companyGroup`), `$top`, `$skip` and '
+             '`$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the '
+             "rest). For example: - a group's companies: `$filter=comp…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -2751,8 +2763,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/companygroupcompany/{companyGroupId}/{companyId}',
   'cls': 'read',
-  'summary': 'Get a company group membership. Returns the membership of one company in one company group. The membership is returned as '
-             'is, not wrapped in the standard response envelope. To list memberships, use `GET /v2/odata/companygroupcompany`.',
+  'summary': 'Get a company group membership. Returns the membership of one company in one company group. The membership is '
+             'returned as is, not wrapped in the standard response envelope. To list memberships, use `GET '
+             '/v2/odata/companygroupcompany`.',
   'params': [{'py': 'company_group_id',
               'wire': 'companyGroupId',
               'loc': 'path',
@@ -2803,10 +2816,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/companygroupcompany',
   'cls': 'high_risk',
-  'summary': 'Add a company to a company group. Makes a company a member of a company group. Both must exist. A membership that was '
-             'removed earlier is restored. The company is subscribed to the content published to the group, and a content publish for the '
-             'company is queued. The membership is returned as is, not wrapped in the standard response envelope, and the `Location` '
-             'header points at it. Memberships…',
+  'summary': 'Add a company to a company group. Makes a company a member of a company group. Both must exist. A membership that '
+             'was removed earlier is restored. The company is subscribed to the content published to the group, and a content '
+             'publish for the company is queued. The membership is returned as is, not wrapped in the standard response '
+             'envelope, and the `Location` header points at it. Memberships…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -2817,10 +2830,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/companygroup',
   'cls': 'read',
-  'summary': 'List company groups. Lists the partner\'s company groups (named groupings of client companies, shown as "Company Groups" in '
-             'the portal). Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a '
-             "page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example `$filter=group eq 'Managed'`. Deleted "
-             'groups are not…',
+  'summary': 'List company groups. Lists the partner\'s company groups (named groupings of client companies, shown as "Company '
+             'Groups" in the portal). Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard '
+             'v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example `$filter=group '
+             "eq 'Managed'`. Deleted groups are not…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -2890,10 +2903,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/companygroup/$count',
   'cls': 'read',
-  'summary': 'Count company groups. Lists the partner\'s company groups (named groupings of client companies, shown as "Company Groups" in '
-             'the portal). Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a '
-             "page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example `$filter=group eq 'Managed'`. Deleted "
-             'groups are not…',
+  'summary': 'Count company groups. Lists the partner\'s company groups (named groupings of client companies, shown as "Company '
+             'Groups" in the portal). Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard '
+             'v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example `$filter=group '
+             "eq 'Managed'`. Deleted groups are not…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -2909,9 +2922,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/companygroup/{companyGroupId}',
   'cls': 'read',
-  'summary': 'Get a company group. Returns one company group by id. The group is returned as is, not wrapped in the standard response '
-             "envelope. Deleted groups are not found. To list groups, use `GET /v2/odata/companygroup`; for the group's companies, use "
-             '`GET /v2/odata/companygroupcompany`.',
+  'summary': 'Get a company group. Returns one company group by id. The group is returned as is, not wrapped in the standard '
+             "response envelope. Deleted groups are not found. To list groups, use `GET /v2/odata/companygroup`; for the group's "
+             'companies, use `GET /v2/odata/companygroupcompany`.',
   'params': [{'py': 'company_group_id',
               'wire': 'companyGroupId',
               'loc': 'path',
@@ -2943,8 +2956,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PATCH',
   'path': '/v2/companygroup/{companyGroupId}',
   'cls': 'write',
-  'summary': 'Update a company group. Changes the company group with a JSON Patch document; `group` (the name) is the only field, for '
-             'example `[{ "op": "replace", "path": "/group", "value": "Managed Plus" }]`.',
+  'summary': 'Update a company group. Changes the company group with a JSON Patch document; `group` (the name) is the only '
+             'field, for example `[{ "op": "replace", "path": "/group", "value": "Managed Plus" }]`.',
   'params': [{'py': 'company_group_id',
               'wire': 'companyGroupId',
               'loc': 'path',
@@ -2960,8 +2973,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/companygroup/{companyGroupId}',
   'cls': 'high_risk',
-  'summary': 'Delete a company group. Marks a company group as deleted. It disappears from `GET /v2/odata/companygroup` and can no longer '
-             "be read or changed through the API. The group's membership rows are not removed.",
+  'summary': 'Delete a company group. Marks a company group as deleted. It disappears from `GET /v2/odata/companygroup` and can '
+             "no longer be read or changed through the API. The group's membership rows are not removed.",
   'params': [{'py': 'company_group_id',
               'wire': 'companyGroupId',
               'loc': 'path',
@@ -2977,8 +2990,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/companygroup',
   'cls': 'write',
-  'summary': 'Create a company group. Creates an empty company group. Add companies to it with `POST /v2/companygroupcompany`. The created '
-             'group is returned as is, not wrapped in the standard response envelope, and the `Location` header points at it.',
+  'summary': 'Create a company group. Creates an empty company group. Add companies to it with `POST /v2/companygroupcompany`. '
+             'The created group is returned as is, not wrapped in the standard response envelope, and the `Location` header '
+             'points at it.',
   'params': [],
   'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: group* (* = required)', 'ct': 'application/json'},
   'oid': ''},
@@ -2986,10 +3000,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/courseenrollment',
   'cls': 'restricted_read',
-  'summary': "List course enrollments. Lists users' enrollments in the tenant's training courses, with the course name, completion state "
-             'and whether the enrollment has expired. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the '
-             "standard v2 paging limit (200 per page; follow `@odata.nextLink` for the rest). For example: - a user's enrollments: "
-             "`$filter=userId eq '8d…",
+  'summary': "List course enrollments. Lists users' enrollments in the tenant's training courses, with the course name, "
+             'completion state and whether the enrollment has expired. Supports `$filter`, `$select`, `$orderby`, `$top`, '
+             '`$skip` and `$count`, with the standard v2 paging limit (200 per page; follow `@odata.nextLink` for the rest). For '
+             "example: - a user's enrollments: `$filter=userId eq '8d…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -3059,10 +3073,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/courseenrollment/$count',
   'cls': 'restricted_read',
-  'summary': "Count course enrollments. Lists users' enrollments in the tenant's training courses, with the course name, completion state "
-             'and whether the enrollment has expired. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the '
-             "standard v2 paging limit (200 per page; follow `@odata.nextLink` for the rest). For example: - a user's enrollments: "
-             "`$filter=userId eq '8d…",
+  'summary': "Count course enrollments. Lists users' enrollments in the tenant's training courses, with the course name, "
+             'completion state and whether the enrollment has expired. Supports `$filter`, `$select`, `$orderby`, `$top`, '
+             '`$skip` and `$count`, with the standard v2 paging limit (200 per page; follow `@odata.nextLink` for the rest). For '
+             "example: - a user's enrollments: `$filter=userId eq '8d…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -3078,20 +3092,23 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/courseenrollment',
   'cls': 'write',
-  'summary': 'Enroll a user in a course. Enrolls user `userId` in course `courseId` and returns the new `enrollmentId` in a standard '
-             'response envelope. Enrolling is idempotent while an enrollment is open: when the user already has an enrollment in the '
-             'course that is not completed, nothing is created and the response has no `data`, only the message "User is already enrolled '
-             'in this course". A user…',
+  'summary': 'Enroll a user in a course. Enrolls user `userId` in course `courseId` and returns the new `enrollmentId` in a '
+             'standard response envelope. Enrolling is idempotent while an enrollment is open: when the user already has an '
+             'enrollment in the course that is not completed, nothing is created and the response has no `data`, only the '
+             'message "User is already enrolled in this course". A user…',
   'params': [],
-  'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: courseId*, userId* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': False,
+           'desc': 'JSON object with fields: courseId*, userId* (* = required)',
+           'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_post_v2_courseenrollment_enrollment_id_complete',
   'method': 'POST',
   'path': '/v2/courseenrollment/{enrollmentId}/complete',
   'cls': 'high_risk',
-  'summary': 'Complete a course enrollment. Marks enrollment `enrollmentId` as completed on `completionDate` (now when omitted) and '
-             'records the access time. Completing an enrollment that is already completed changes nothing and returns "Course already '
-             'completed". `score` and `comment` are accepted but not stored.',
+  'summary': 'Complete a course enrollment. Marks enrollment `enrollmentId` as completed on `completionDate` (now when omitted) '
+             'and records the access time. Completing an enrollment that is already completed changes nothing and returns '
+             '"Course already completed". `score` and `comment` are accepted but not stored.',
   'params': [{'py': 'enrollment_id',
               'wire': 'enrollmentId',
               'loc': 'path',
@@ -3110,10 +3127,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/courseenrollment/course/{courseId}/user/{userId}',
   'cls': 'restricted_read',
-  'summary': "Get a user's enrollment in a course. Returns, in a standard response envelope, an enrollment of user `userId` in course "
-             '`courseId`: `courseEnrollmentId`, `courseId`, `applicationUserId`, `dateEnrolled`, `dateCompleted`, `dateLastAccess`, '
-             '`courseName`, `isCompleted` and `daysSinceEnrollment`. Completed enrollments are included; when the user has several '
-             'enrollments in the course (for example af…',
+  'summary': "Get a user's enrollment in a course. Returns, in a standard response envelope, an enrollment of user `userId` in "
+             'course `courseId`: `courseEnrollmentId`, `courseId`, `applicationUserId`, `dateEnrolled`, `dateCompleted`, '
+             '`dateLastAccess`, `courseName`, `isCompleted` and `daysSinceEnrollment`. Completed enrollments are included; when '
+             'the user has several enrollments in the course (for example af…',
   'params': [{'py': 'course_id',
               'wire': 'courseId',
               'loc': 'path',
@@ -3138,9 +3155,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PATCH',
   'path': '/v2/courseenrollment/{id}',
   'cls': 'write',
-  'summary': 'Update a course enrollment. Applies a JSON Patch document to enrollment `id`, for example `[{ "op": "replace", "path": '
-             '"/currentLessonId", "value": 881 }]`, and records the access time. Paths name enrollment fields (`/currentLessonId`, '
-             '`/dateEnrolled`, `/dateCompleted`, ...).',
+  'summary': 'Update a course enrollment. Applies a JSON Patch document to enrollment `id`, for example `[{ "op": "replace", '
+             '"path": "/currentLessonId", "value": 881 }]`, and records the access time. Paths name enrollment fields '
+             '(`/currentLessonId`, `/dateEnrolled`, `/dateCompleted`, ...).',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -3156,10 +3173,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/courseenrollment/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a course enrollment. Soft-deletes enrollment `id`, removing the user from the course: it no longer appears in `GET '
-             "/v2/odata/courseenrollment`, and the user can be enrolled again with `POST /v2/courseenrollment`. - An open enrollment's "
-             'progress is removed with it: when the user has no other enrollment in the course, their lesson history for the course is '
-             'deleted too, as re-enro…',
+  'summary': 'Delete a course enrollment. Soft-deletes enrollment `id`, removing the user from the course: it no longer appears '
+             'in `GET /v2/odata/courseenrollment`, and the user can be enrolled again with `POST /v2/courseenrollment`. - An '
+             "open enrollment's progress is removed with it: when the user has no other enrollment in the course, their lesson "
+             'history for the course is deleted too, as re-enro…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -3175,10 +3192,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/courselessonhistory',
   'cls': 'restricted_read',
-  'summary': 'List course lesson history. Lists the records of users finishing course lessons, with their score and the course and lesson '
-             'names. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per '
-             "page; follow `@odata.nextLink` for the rest). For example: - a user's progress in a course: `$filter=courseId eq 215 and "
-             'applicationUserId e…',
+  'summary': 'List course lesson history. Lists the records of users finishing course lessons, with their score and the course '
+             'and lesson names. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 '
+             "paging limit (200 per page; follow `@odata.nextLink` for the rest). For example: - a user's progress in a course: "
+             '`$filter=courseId eq 215 and applicationUserId e…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -3248,10 +3265,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/courselessonhistory/$count',
   'cls': 'restricted_read',
-  'summary': 'Count course lesson history. Lists the records of users finishing course lessons, with their score and the course and lesson '
-             'names. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per '
-             "page; follow `@odata.nextLink` for the rest). For example: - a user's progress in a course: `$filter=courseId eq 215 and "
-             'applicationUserId e…',
+  'summary': 'Count course lesson history. Lists the records of users finishing course lessons, with their score and the course '
+             'and lesson names. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 '
+             "paging limit (200 per page; follow `@odata.nextLink` for the rest). For example: - a user's progress in a course: "
+             '`$filter=courseId eq 215 and applicationUserId e…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -3267,9 +3284,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/courselessonhistory/{courseId}/{applicationUserId}/{courseLessonId}',
   'cls': 'restricted_read',
-  'summary': 'Get a course lesson history record. Returns, in a standard response envelope, the record of user `applicationUserId` '
-             'finishing lesson `courseLessonId` of course `courseId`, with their score. A record is identified by these three ids. Deleted '
-             'records are not found. To list or search lesson history, use `GET /v2/odata/courselessonhistory`.',
+  'summary': 'Get a course lesson history record. Returns, in a standard response envelope, the record of user '
+             '`applicationUserId` finishing lesson `courseLessonId` of course `courseId`, with their score. A record is '
+             'identified by these three ids. Deleted records are not found. To list or search lesson history, use `GET '
+             '/v2/odata/courselessonhistory`.',
   'params': [{'py': 'course_id',
               'wire': 'courseId',
               'loc': 'path',
@@ -3303,9 +3321,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/courselessonhistory/{courseId}/{applicationUserId}/{courseLessonId}',
   'cls': 'write',
-  'summary': 'Replace a course lesson history record. Sets the score of the record to `completedScore`; it is the only field that can '
-             'change. `courseId`, `applicationUserId` and `courseLessonId` in the body must match the route, and the course must belong to '
-             'company `companyId`. Nothing is returned on success.',
+  'summary': 'Replace a course lesson history record. Sets the score of the record to `completedScore`; it is the only field '
+             'that can change. `courseId`, `applicationUserId` and `courseLessonId` in the body must match the route, and the '
+             'course must belong to company `companyId`. Nothing is returned on success.',
   'params': [{'py': 'course_id',
               'wire': 'courseId',
               'loc': 'path',
@@ -3335,16 +3353,17 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The course lesson id.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: applicationUserId*, companyId*, completedScore*, courseId*, courseLessonId* (* = required)',
+           'desc': 'JSON object with fields: applicationUserId*, companyId*, completedScore*, courseId*, courseLessonId* (* = '
+                   'required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_courselessonhistory_course_id_appli_7b36b8',
   'method': 'PATCH',
   'path': '/v2/courselessonhistory/{courseId}/{applicationUserId}/{courseLessonId}',
   'cls': 'write',
-  'summary': 'Update a course lesson history record. Applies a JSON Patch document to the record, for example `[{ "op": "replace", "path": '
-             '"/completedScore", "value": 85 }]`. Only `/completedScore` can change; a patch that changes `companyId`, `courseId`, '
-             '`applicationUserId` or `courseLessonId` is refused. Nothing is returned on success.',
+  'summary': 'Update a course lesson history record. Applies a JSON Patch document to the record, for example `[{ "op": '
+             '"replace", "path": "/completedScore", "value": 85 }]`. Only `/completedScore` can change; a patch that changes '
+             '`companyId`, `courseId`, `applicationUserId` or `courseLessonId` is refused. Nothing is returned on success.',
   'params': [{'py': 'course_id',
               'wire': 'courseId',
               'loc': 'path',
@@ -3387,8 +3406,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/courselessonhistory/{courseId}/{applicationUserId}/{courseLessonId}',
   'cls': 'high_risk',
-  'summary': 'Delete a course lesson history record. Soft-deletes the record: it no longer appears in `GET /v2/odata/courselessonhistory`. '
-             'A new record for the same user and lesson cannot be created afterwards. Nothing is returned on success.',
+  'summary': 'Delete a course lesson history record. Soft-deletes the record: it no longer appears in `GET '
+             '/v2/odata/courselessonhistory`. A new record for the same user and lesson cannot be created afterwards. Nothing is '
+             'returned on success.',
   'params': [{'py': 'course_id',
               'wire': 'courseId',
               'loc': 'path',
@@ -3431,24 +3451,25 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/courselessonhistory',
   'cls': 'write',
-  'summary': 'Create a course lesson history record. Records that user `applicationUserId` finished lesson `courseLessonId` of course '
-             '`courseId` with score `completedScore`. The course must be a non-deleted course of company `companyId`, and the lesson a '
-             'non-deleted lesson of that course. Only one record can exist per user and lesson; change the score of an existing record '
-             'with PUT or PATCH. A deleted record…',
+  'summary': 'Create a course lesson history record. Records that user `applicationUserId` finished lesson `courseLessonId` of '
+             'course `courseId` with score `completedScore`. The course must be a non-deleted course of company `companyId`, and '
+             'the lesson a non-deleted lesson of that course. Only one record can exist per user and lesson; change the score of '
+             'an existing record with PUT or PATCH. A deleted record…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: applicationUserId*, companyId*, completedScore*, courseId*, courseLessonId* (* = required)',
+           'desc': 'JSON object with fields: applicationUserId*, companyId*, completedScore*, courseId*, courseLessonId* (* = '
+                   'required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_course_lesson',
   'method': 'GET',
   'path': '/v2/odata/courselesson',
   'cls': 'restricted_read',
-  'summary': "List course lessons. Lists the lessons of the tenant's training courses, with their course name and company. Supports "
-             '`$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow '
-             "`@odata.nextLink` for the rest). For example: - a course's lessons in order: `$filter=courseId eq 215&$orderby=order`; - one "
-             "company's lessons…",
+  'summary': "List course lessons. Lists the lessons of the tenant's training courses, with their course name and company. "
+             'Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 '
+             "per page; follow `@odata.nextLink` for the rest). For example: - a course's lessons in order: `$filter=courseId eq "
+             "215&$orderby=order`; - one company's lessons…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -3518,10 +3539,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/courselesson/$count',
   'cls': 'restricted_read',
-  'summary': "Count course lessons. Lists the lessons of the tenant's training courses, with their course name and company. Supports "
-             '`$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow '
-             "`@odata.nextLink` for the rest). For example: - a course's lessons in order: `$filter=courseId eq 215&$orderby=order`; - one "
-             "company's lessons…",
+  'summary': "Count course lessons. Lists the lessons of the tenant's training courses, with their course name and company. "
+             'Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 '
+             "per page; follow `@odata.nextLink` for the rest). For example: - a course's lessons in order: `$filter=courseId eq "
+             "215&$orderby=order`; - one company's lessons…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -3537,8 +3558,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/courselesson/{courseLessonId}',
   'cls': 'read',
-  'summary': 'Get a course lesson. Returns one lesson, in a standard response envelope, when its course belongs to company `companyId`. '
-             'Deleted lessons are not found. To list or search lessons, use `GET /v2/odata/courselesson`.',
+  'summary': 'Get a course lesson. Returns one lesson, in a standard response envelope, when its course belongs to company '
+             '`companyId`. Deleted lessons are not found. To list or search lessons, use `GET /v2/odata/courselesson`.',
   'params': [{'py': 'course_lesson_id',
               'wire': 'courseLessonId',
               'loc': 'path',
@@ -3563,9 +3584,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/courselesson/{courseLessonId}',
   'cls': 'write',
-  'summary': "Replace a course lesson. Replaces every field of lesson `courseLessonId` with the request. The lesson's course must belong "
-             'to company `companyId`. Setting a different `courseId` moves the lesson to that course, which must be a non-deleted course '
-             'of the same company. Nothing is returned on success.',
+  'summary': "Replace a course lesson. Replaces every field of lesson `courseLessonId` with the request. The lesson's course "
+             'must belong to company `companyId`. Setting a different `courseId` moves the lesson to that course, which must be '
+             'a non-deleted course of the same company. Nothing is returned on success.',
   'params': [{'py': 'course_lesson_id',
               'wire': 'courseLessonId',
               'loc': 'path',
@@ -3584,10 +3605,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PATCH',
   'path': '/v2/courselesson/{courseLessonId}',
   'cls': 'write',
-  'summary': 'Update a course lesson. Applies a JSON Patch document to lesson `courseLessonId`, using the fields of the lesson request '
-             '(`/title`, `/overview`, `/category`, `/text`, `/order`, `/courseId`), for example `[{ "op": "replace", "path": "/order", '
-             '"value": 3 }]`. `companyId` cannot be changed, and a new `courseId` must be a non-deleted course of the same company. '
-             'Nothing is returned on…',
+  'summary': 'Update a course lesson. Applies a JSON Patch document to lesson `courseLessonId`, using the fields of the lesson '
+             'request (`/title`, `/overview`, `/category`, `/text`, `/order`, `/courseId`), for example `[{ "op": "replace", '
+             '"path": "/order", "value": 3 }]`. `companyId` cannot be changed, and a new `courseId` must be a non-deleted course '
+             'of the same company. Nothing is returned on…',
   'params': [{'py': 'course_lesson_id',
               'wire': 'courseLessonId',
               'loc': 'path',
@@ -3612,8 +3633,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/courselesson/{courseLessonId}',
   'cls': 'high_risk',
-  'summary': 'Delete a course lesson. Soft-deletes lesson `courseLessonId`: it no longer appears in `GET /v2/odata/courselesson`, and its '
-             'lesson history no longer appears in `GET /v2/odata/courselessonhistory`. Nothing is returned on success.',
+  'summary': 'Delete a course lesson. Soft-deletes lesson `courseLessonId`: it no longer appears in `GET '
+             '/v2/odata/courselesson`, and its lesson history no longer appears in `GET /v2/odata/courselessonhistory`. Nothing '
+             'is returned on success.',
   'params': [{'py': 'course_lesson_id',
               'wire': 'courseLessonId',
               'loc': 'path',
@@ -3638,8 +3660,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/courselesson',
   'cls': 'write',
-  'summary': 'Create a course lesson. Adds a lesson to course `courseId`, which must be a non-deleted course of company `companyId`. The '
-             'body is the new lesson in a standard response envelope, and the `Location` header points at `GET '
+  'summary': 'Create a course lesson. Adds a lesson to course `courseId`, which must be a non-deleted course of company '
+             '`companyId`. The body is the new lesson in a standard response envelope, and the `Location` header points at `GET '
              '/v2/courselesson/{courseLessonId}?companyId=...`. Lessons are shown in ascending `order`.',
   'params': [],
   'body': {'kind': 'json',
@@ -3653,8 +3675,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'cls': 'restricted_read',
   'summary': "List courses. Lists the tenant's training courses with their enrollment and completion counts. Supports `$filter`, "
              '`$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow '
-             "`@odata.nextLink` for the rest). For example: - one company's courses: `$filter=companyId eq 1042`; - one company's Bigger "
-             'Brains courses: `$filter=c…',
+             "`@odata.nextLink` for the rest). For example: - one company's courses: `$filter=companyId eq 1042`; - one "
+             "company's Bigger Brains courses: `$filter=c…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -3724,10 +3746,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/course/$count',
   'cls': 'restricted_read',
-  'summary': "Count courses. Lists the tenant's training courses with their enrollment and completion counts. Supports `$filter`, "
-             '`$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow '
-             "`@odata.nextLink` for the rest). For example: - one company's courses: `$filter=companyId eq 1042`; - one company's Bigger "
-             'Brains courses: `$filter=c…',
+  'summary': "Count courses. Lists the tenant's training courses with their enrollment and completion counts. Supports "
+             '`$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; '
+             "follow `@odata.nextLink` for the rest). For example: - one company's courses: `$filter=companyId eq 1042`; - one "
+             "company's Bigger Brains courses: `$filter=c…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -3743,10 +3765,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/course/{id}',
   'cls': 'restricted_read',
-  'summary': 'Get a course. Returns one course in a standard response envelope: its details, the user groups it is assigned to (`groups`), '
-             'its `settings` (`passScore`, `externalCourseUrl`, `courseImageUrl`, `prerequisites`), the number of open enrollments '
-             '(`enrollmentCount`) and the number of completed enrollments (`completionCount`). The short description is returned as '
-             '`shortDescrip…',
+  'summary': 'Get a course. Returns one course in a standard response envelope: its details, the user groups it is assigned to '
+             '(`groups`), its `settings` (`passScore`, `externalCourseUrl`, `courseImageUrl`, `prerequisites`), the number of '
+             'open enrollments (`enrollmentCount`) and the number of completed enrollments (`completionCount`). The short '
+             'description is returned as `shortDescrip…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -3762,10 +3784,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/course/{id}',
   'cls': 'write',
-  'summary': 'Replace a course. Replaces the details of course `id` with the request and replaces its user groups with `groups` (the '
-             '`Everyone` group when `groups` is empty). The course must belong to company `companyId`. Another (non-deleted) course of the '
-             'company with the same name is refused. - `passScore` (0 to 100), `externalCourseUrl`, `courseImageUrl` and `prerequisites` '
-             'are saved…',
+  'summary': 'Replace a course. Replaces the details of course `id` with the request and replaces its user groups with `groups` '
+             '(the `Everyone` group when `groups` is empty). The course must belong to company `companyId`. Another '
+             '(non-deleted) course of the company with the same name is refused. - `passScore` (0 to 100), `externalCourseUrl`, '
+             '`courseImageUrl` and `prerequisites` are saved…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -3777,19 +3799,19 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The course id.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: category*, companyId, courseImageUrl, description*, estimatedTime*, externalCourseId, '
-                   'externalCourseUrl, groups, isExternalFreeCourse, isFrontPage, isRequired, name*, passScore, prerequisites, '
-                   'shortDescription*, validMonths (* = required)',
+           'desc': 'JSON object with fields: category*, companyId, courseImageUrl, description*, estimatedTime*, '
+                   'externalCourseId, externalCourseUrl, groups, isExternalFreeCourse, isFrontPage, isRequired, name*, '
+                   'passScore, prerequisites, shortDescription*, validMonths (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_course_id',
   'method': 'PATCH',
   'path': '/v2/course/{id}',
   'cls': 'write',
-  'summary': 'Update a course. Applies a JSON Patch document to course `id`, for example `[{ "op": "replace", "path": "/passScore", '
-             '"value": 85 }]`, and sets its modified date. - Paths name the fields of the course request (`CourseRequest`): `/name`, '
-             '`/description`, `/shortDescription`, `/category`, `/estimatedTime`, `/isRequired`, `/validMonths`, `/isFrontPage`, '
-             '`/externalCourseId`, `/i…',
+  'summary': 'Update a course. Applies a JSON Patch document to course `id`, for example `[{ "op": "replace", "path": '
+             '"/passScore", "value": 85 }]`, and sets its modified date. - Paths name the fields of the course request '
+             '(`CourseRequest`): `/name`, `/description`, `/shortDescription`, `/category`, `/estimatedTime`, `/isRequired`, '
+             '`/validMonths`, `/isFrontPage`, `/externalCourseId`, `/i…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -3805,8 +3827,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/course/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a course. Soft-deletes course `id`: it no longer appears in `GET /v2/odata/course`, and its lessons, enrollments and '
-             'lesson history no longer appear in the OData lists. Nothing is returned on success.',
+  'summary': 'Delete a course. Soft-deletes course `id`: it no longer appears in `GET /v2/odata/course`, and its lessons, '
+             'enrollments and lesson history no longer appear in the OData lists. Nothing is returned on success.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -3822,26 +3844,26 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/course',
   'cls': 'write',
-  'summary': 'Create a course. Creates a course for company `companyId` and assigns it to the user groups in `groups` (to the `Everyone` '
-             "group when `groups` is empty). The body is the new course's id; the `Location` header points at `GET /v2/course/{id}`. "
-             "Course names must be unique among the company's (non-deleted) courses. Lessons are added with `POST /v2/courselesson`. - "
-             '`passScore` (…',
+  'summary': 'Create a course. Creates a course for company `companyId` and assigns it to the user groups in `groups` (to the '
+             "`Everyone` group when `groups` is empty). The body is the new course's id; the `Location` header points at `GET "
+             "/v2/course/{id}`. Course names must be unique among the company's (non-deleted) courses. Lessons are added with "
+             '`POST /v2/courselesson`. - `passScore` (…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: category*, companyId, courseImageUrl, description*, estimatedTime*, externalCourseId, '
-                   'externalCourseUrl, groups, isExternalFreeCourse, isFrontPage, isRequired, name*, passScore, prerequisites, '
-                   'shortDescription*, validMonths (* = required)',
+           'desc': 'JSON object with fields: category*, companyId, courseImageUrl, description*, estimatedTime*, '
+                   'externalCourseId, externalCourseUrl, groups, isExternalFreeCourse, isFrontPage, isRequired, name*, '
+                   'passScore, prerequisites, shortDescription*, validMonths (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_dashboard',
   'method': 'GET',
   'path': '/v2/odata/dashboard',
   'cls': 'read',
-  'summary': "List dashboards. Lists the dashboards of the partner's companies. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` "
-             "and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - one company's "
-             'dashboards in portal order: `$filter=companyId eq 42&$orderby=order,title`; - dashboards restricted to a role: '
-             '`$filter=roleIds/any(r…',
+  'summary': "List dashboards. Lists the dashboards of the partner's companies. Supports `$filter`, `$select`, `$orderby`, "
+             '`$top`, `$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For '
+             "example: - one company's dashboards in portal order: `$filter=companyId eq 42&$orderby=order,title`; - dashboards "
+             'restricted to a role: `$filter=roleIds/any(r…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -3911,10 +3933,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/dashboard/$count',
   'cls': 'read',
-  'summary': "Count dashboards. Lists the dashboards of the partner's companies. Supports `$filter`, `$select`, `$orderby`, `$top`, "
-             '`$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - one '
-             "company's dashboards in portal order: `$filter=companyId eq 42&$orderby=order,title`; - dashboards restricted to a role: "
-             '`$filter=roleIds/any(r…',
+  'summary': "Count dashboards. Lists the dashboards of the partner's companies. Supports `$filter`, `$select`, `$orderby`, "
+             '`$top`, `$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For '
+             "example: - one company's dashboards in portal order: `$filter=companyId eq 42&$orderby=order,title`; - dashboards "
+             'restricted to a role: `$filter=roleIds/any(r…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -3930,10 +3952,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/dashboard/{id}',
   'cls': 'restricted_read',
-  'summary': 'Get a dashboard. Returns one company dashboard with its widgets, ordered by row and then column, and the ids of the roles it '
-             "is targeted to (empty means every role). Widgets are returned as stored: a custom HTML widget's markup is in `html`, with "
-             "its variable tokens (such as `@CompanyName`) unreplaced, because the portal replaces them for each viewer. The dashboard's "
-             'view k…',
+  'summary': 'Get a dashboard. Returns one company dashboard with its widgets, ordered by row and then column, and the ids of '
+             "the roles it is targeted to (empty means every role). Widgets are returned as stored: a custom HTML widget's "
+             'markup is in `html`, with its variable tokens (such as `@CompanyName`) unreplaced, because the portal replaces '
+             "them for each viewer. The dashboard's view k…",
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -3958,10 +3980,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/dashboard/{id}',
   'cls': 'write',
-  'summary': "Update a dashboard. Replaces the dashboard's title, description, order, icon and partner-managed flag, as saving it in the "
-             "portal does. Its widgets are not changed (see `PUT /v2/dashboard/{id}/widgets`). - `companyId` must be the dashboard's "
-             'company: a dashboard in another company is not found and is not changed. - `roleIds` replaces the roles the dashboard is '
-             'targeted to; an…',
+  'summary': "Update a dashboard. Replaces the dashboard's title, description, order, icon and partner-managed flag, as saving "
+             'it in the portal does. Its widgets are not changed (see `PUT /v2/dashboard/{id}/widgets`). - `companyId` must be '
+             "the dashboard's company: a dashboard in another company is not found and is not changed. - `roleIds` replaces the "
+             'roles the dashboard is targeted to; an…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -3973,17 +3995,18 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The dashboard id.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: companyId*, description, icon, isPartnerManaged, order, roleIds, title* (* = required)',
+           'desc': 'JSON object with fields: companyId*, description, icon, isPartnerManaged, order, roleIds, title* (* = '
+                   'required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_dashboard_id',
   'method': 'PATCH',
   'path': '/v2/dashboard/{id}',
   'cls': 'write',
-  'summary': "Patch a dashboard. Applies a JSON Patch document to the dashboard's fields (the fields of the `PUT /v2/dashboard/{id}` "
-             'body), for example `[{ "op": "replace", "path": "/title", "value": "Security" }]` or `[{ "op": "replace", "path": '
-             '"/roleIds", "value": ["5"] }]`. The same rules apply as on update; `roleIds` starts as the dashboard\'s current roles and is '
-             'only written when the…',
+  'summary': "Patch a dashboard. Applies a JSON Patch document to the dashboard's fields (the fields of the `PUT "
+             '/v2/dashboard/{id}` body), for example `[{ "op": "replace", "path": "/title", "value": "Security" }]` or `[{ "op": '
+             '"replace", "path": "/roleIds", "value": ["5"] }]`. The same rules apply as on update; `roleIds` starts as the '
+             "dashboard's current roles and is only written when the…",
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4008,8 +4031,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/dashboard/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a dashboard. Soft-deletes the dashboard, as deleting it in the portal does: it is no longer listed or shown, and a '
-             'later template pack publish does not bring it back.',
+  'summary': 'Delete a dashboard. Soft-deletes the dashboard, as deleting it in the portal does: it is no longer listed or '
+             'shown, and a later template pack publish does not bring it back.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4027,30 +4050,32 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Optional. When given, the dashboard must belong to this company or the response is `404` and nothing is deleted.'}],
+              'desc': 'Optional. When given, the dashboard must belong to this company or the response is `404` and nothing is '
+                      'deleted.'}],
   'body': None,
   'oid': ''},
  {'name': 'cloudradial_post_v2_dashboard',
   'method': 'POST',
   'path': '/v2/dashboard',
   'cls': 'write',
-  'summary': "Create a dashboard. Creates an empty dashboard for a company through the same service the portal's dashboard editor uses. It "
-             'gets new view and update keys. Add widgets with `PUT /v2/dashboard/{id}/widgets` or `POST /v2/dashboard/{id}/widget`. - '
-             '`roleIds` targets the dashboard to roles (through the same role access articles and menus use); omitted or empty means every '
-             'role sees…',
+  'summary': "Create a dashboard. Creates an empty dashboard for a company through the same service the portal's dashboard "
+             'editor uses. It gets new view and update keys. Add widgets with `PUT /v2/dashboard/{id}/widgets` or `POST '
+             '/v2/dashboard/{id}/widget`. - `roleIds` targets the dashboard to roles (through the same role access articles and '
+             'menus use); omitted or empty means every role sees…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: companyId*, description, icon, isPartnerManaged, order, roleIds, title* (* = required)',
+           'desc': 'JSON object with fields: companyId*, description, icon, isPartnerManaged, order, roleIds, title* (* = '
+                   'required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_get_v2_dashboard_widget_types',
   'method': 'GET',
   'path': '/v2/dashboard/widget-types',
   'cls': 'read',
-  'summary': 'List widget types. Lists every widget type a dashboard may use (the live entries of the widget catalog), with the defaults a '
-             "new widget of that type takes: title, size, format, intervals and settings. A widget's `type` must be one of these. Type `2` "
-             "(`HTML`) is the custom HTML widget: send its markup in the widget's `html` field.",
+  'summary': 'List widget types. Lists every widget type a dashboard may use (the live entries of the widget catalog), with the '
+             "defaults a new widget of that type takes: title, size, format, intervals and settings. A widget's `type` must be "
+             "one of these. Type `2` (`HTML`) is the custom HTML widget: send its markup in the widget's `html` field.",
   'params': [],
   'body': None,
   'oid': ''},
@@ -4058,10 +4083,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/dashboard/{id}/widgets',
   'cls': 'write',
-  'summary': "Replace a dashboard's widgets. Replaces every widget on the dashboard with the given list, as saving the dashboard layout in "
-             'the portal does. Widgets are stored sorted by row and then column. An empty list removes every widget. - Each `type` must be '
-             'in the widget catalog (`GET /v2/dashboard/widget-types`). A widget that keeps the id and type it already has is accepted, so '
-             'a dashboard rea…',
+  'summary': "Replace a dashboard's widgets. Replaces every widget on the dashboard with the given list, as saving the dashboard "
+             'layout in the portal does. Widgets are stored sorted by row and then column. An empty list removes every widget. - '
+             'Each `type` must be in the widget catalog (`GET /v2/dashboard/widget-types`). A widget that keeps the id and type '
+             'it already has is accepted, so a dashboard rea…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4086,10 +4111,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/dashboard/{id}/widget',
   'cls': 'write',
-  'summary': "Add a widget to a dashboard. Adds one widget to the dashboard and returns it with its new id. The dashboard's other widgets "
-             'are not changed. - `type` must be in the widget catalog (`GET /v2/dashboard/widget-types`); omitted fields take the '
-             "catalog's defaults for the type. - With neither `x` nor `y`, the widget is placed in column 0 of the row below every "
-             'existing widget. - A custom HTM…',
+  'summary': "Add a widget to a dashboard. Adds one widget to the dashboard and returns it with its new id. The dashboard's "
+             'other widgets are not changed. - `type` must be in the widget catalog (`GET /v2/dashboard/widget-types`); omitted '
+             "fields take the catalog's defaults for the type. - With neither `x` nor `y`, the widget is placed in column 0 of "
+             'the row below every existing widget. - A custom HTM…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4110,18 +4135,18 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'Optional. When given, the dashboard must belong to this company or the response is `404`.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: cacheInterval, formatType, height, html, id, info, isPartnerOnly, refreshInterval, settings, '
-                   'title, type*, url, width, x, y (* = required)',
+           'desc': 'JSON object with fields: cacheInterval, formatType, height, html, id, info, isPartnerOnly, refreshInterval, '
+                   'settings, title, type*, url, width, x, y (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_put_v2_dashboard_id_widget_widget_id',
   'method': 'PUT',
   'path': '/v2/dashboard/{id}/widget/{widgetId}',
   'cls': 'write',
-  'summary': "Update a dashboard widget. Replaces one widget on the dashboard, keeping its id. The dashboard's other widgets are not "
-             "changed. Omitted fields keep the widget's current values (or take the catalog's defaults when `type` changes); omitted `x` "
-             'and `y` keep its position. The same type and HTML rules apply as when adding a widget: HTML markup goes in `html`, is stored '
-             'as given with its v…',
+  'summary': "Update a dashboard widget. Replaces one widget on the dashboard, keeping its id. The dashboard's other widgets are "
+             "not changed. Omitted fields keep the widget's current values (or take the catalog's defaults when `type` changes); "
+             'omitted `x` and `y` keep its position. The same type and HTML rules apply as when adding a widget: HTML markup '
+             'goes in `html`, is stored as given with its v…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4151,17 +4176,17 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'Optional. When given, the dashboard must belong to this company or the response is `404`.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: cacheInterval, formatType, height, html, id, info, isPartnerOnly, refreshInterval, settings, '
-                   'title, type*, url, width, x, y (* = required)',
+           'desc': 'JSON object with fields: cacheInterval, formatType, height, html, id, info, isPartnerOnly, refreshInterval, '
+                   'settings, title, type*, url, width, x, y (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_dashboard_id_widget_widget_id',
   'method': 'PATCH',
   'path': '/v2/dashboard/{id}/widget/{widgetId}',
   'cls': 'write',
-  'summary': 'Patch a dashboard widget. Applies a JSON Patch document to one widget (the fields of the widget body), for example `[{ "op": '
-             '"replace", "path": "/html", "value": "<p>Hello @FirstName</p>" }]` or `[{ "op": "replace", "path": "/y", "value": 0 }]`. The '
-             "same rules apply as on update. The dashboard's other widgets are not changed.",
+  'summary': 'Patch a dashboard widget. Applies a JSON Patch document to one widget (the fields of the widget body), for example '
+             '`[{ "op": "replace", "path": "/html", "value": "<p>Hello @FirstName</p>" }]` or `[{ "op": "replace", "path": "/y", '
+             '"value": 0 }]`. The same rules apply as on update. The dashboard\'s other widgets are not changed.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4195,7 +4220,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/dashboard/{id}/widget/{widgetId}',
   'cls': 'high_risk',
-  'summary': "Remove a dashboard widget. Removes one widget from the dashboard. The dashboard's other widgets are not changed or moved.",
+  'summary': "Remove a dashboard widget. Removes one widget from the dashboard. The dashboard's other widgets are not changed or "
+             'moved.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4229,10 +4255,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/domain',
   'cls': 'restricted_read',
-  'summary': "List company domains. Lists the internet domains recorded for the partner's companies, whether entered by hand or synced "
-             'from Microsoft 365. Supports `$filter`, `$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and `$count`, with the '
-             'standard v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example: - one '
-             "company's domains: `$fi…",
+  'summary': "List company domains. Lists the internet domains recorded for the partner's companies, whether entered by hand or "
+             'synced from Microsoft 365. Supports `$filter`, `$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and '
+             '`$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the '
+             "rest). For example: - one company's domains: `$fi…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -4302,10 +4328,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/domain/$count',
   'cls': 'restricted_read',
-  'summary': "Count company domains. Lists the internet domains recorded for the partner's companies, whether entered by hand or synced "
-             'from Microsoft 365. Supports `$filter`, `$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and `$count`, with the '
-             'standard v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example: - one '
-             "company's domains: `$fi…",
+  'summary': "Count company domains. Lists the internet domains recorded for the partner's companies, whether entered by hand or "
+             'synced from Microsoft 365. Supports `$filter`, `$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and '
+             '`$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the '
+             "rest). For example: - one company's domains: `$fi…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -4321,8 +4347,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/domain/{id}',
   'cls': 'read',
-  'summary': 'Get a company domain. Returns one company domain by id, wrapped in the standard response envelope. Deleted domains are not '
-             'found. To list or search domains, use `GET /v2/odata/domain`.',
+  'summary': 'Get a company domain. Returns one company domain by id, wrapped in the standard response envelope. Deleted domains '
+             'are not found. To list or search domains, use `GET /v2/odata/domain`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4338,9 +4364,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/domain/{id}',
   'cls': 'write',
-  'summary': 'Replace a company domain. Replaces every editable field of a domain with the values in the request; omitted optional fields '
-             'are cleared. `companyId` is required by the request model but ignored: a domain cannot be moved to another company. Making a '
-             "domain the default (`isDefault: true`) clears the flag on the company's other domains.",
+  'summary': 'Replace a company domain. Replaces every editable field of a domain with the values in the request; omitted '
+             'optional fields are cleared. `companyId` is required by the request model but ignored: a domain cannot be moved to '
+             "another company. Making a domain the default (`isDefault: true`) clears the flag on the company's other domains.",
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4360,10 +4386,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PATCH',
   'path': '/v2/domain/{id}',
   'cls': 'write',
-  'summary': 'Update a company domain. Changes some fields of a domain with a JSON Patch document whose paths are fields of the domain '
-             'request (for example `[{ "op": "replace", "path": "/registrar", "value": "Namecheap" }]`). Fields the patch does not touch '
-             "keep their values, and the patched domain is validated as a whole. `companyId` (query) must be the domain's company and "
-             'cannot be changed by…',
+  'summary': 'Update a company domain. Changes some fields of a domain with a JSON Patch document whose paths are fields of the '
+             'domain request (for example `[{ "op": "replace", "path": "/registrar", "value": "Namecheap" }]`). Fields the patch '
+             'does not touch keep their values, and the patched domain is validated as a whole. `companyId` (query) must be the '
+             "domain's company and cannot be changed by…",
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4388,8 +4414,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/domain/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a company domain. Marks a domain as deleted. It disappears from `GET /v2/odata/domain` and can no longer be read or '
-             "changed through the API. `companyId` (query) must be the domain's company.",
+  'summary': 'Delete a company domain. Marks a domain as deleted. It disappears from `GET /v2/odata/domain` and can no longer be '
+             "read or changed through the API. `companyId` (query) must be the domain's company.",
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4414,9 +4440,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/domain',
   'cls': 'write',
-  'summary': 'Create a company domain. Records an internet domain for a client company. `companyId` must be greater than 0 and identify an '
-             "existing company. Creating a domain with `isDefault: true` does not clear the flag on the company's other domains. The "
-             '`Location` header points at the new domain.',
+  'summary': 'Create a company domain. Records an internet domain for a client company. `companyId` must be greater than 0 and '
+             "identify an existing company. Creating a domain with `isDefault: true` does not clear the flag on the company's "
+             'other domains. The `Location` header points at the new domain.',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -4428,10 +4454,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/endpointapplication',
   'cls': 'restricted_read',
-  'summary': "List endpoint applications. Lists the installed applications recorded on the partner's endpoints; applications on deleted "
-             'endpoints are not listed. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 '
-             "paging limit (follow `@odata.nextLink` for the rest). For example, one endpoint's applications: `$filter=endpointId eq "
-             '1201`, or every install of…',
+  'summary': "List endpoint applications. Lists the installed applications recorded on the partner's endpoints; applications on "
+             'deleted endpoints are not listed. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with '
+             "the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example, one endpoint's applications: "
+             '`$filter=endpointId eq 1201`, or every install of…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -4501,10 +4527,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/endpointapplication/$count',
   'cls': 'restricted_read',
-  'summary': "Count endpoint applications. Lists the installed applications recorded on the partner's endpoints; applications on deleted "
-             'endpoints are not listed. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 '
-             "paging limit (follow `@odata.nextLink` for the rest). For example, one endpoint's applications: `$filter=endpointId eq "
-             '1201`, or every install of…',
+  'summary': "Count endpoint applications. Lists the installed applications recorded on the partner's endpoints; applications on "
+             'deleted endpoints are not listed. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with '
+             "the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example, one endpoint's applications: "
+             '`$filter=endpointId eq 1201`, or every install of…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -4520,9 +4546,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/endpointapplication/{id}',
   'cls': 'read',
-  'summary': 'Get an endpoint application. Returns one installed application by id. The body is the application itself, not wrapped in '
-             '`data`/`success`/`message`. `companyId` is not filled in on responses (it is `0`). To list or search applications, use `GET '
-             '/v2/odata/endpointapplication`.',
+  'summary': 'Get an endpoint application. Returns one installed application by id. The body is the application itself, not '
+             'wrapped in `data`/`success`/`message`. `companyId` is not filled in on responses (it is `0`). To list or search '
+             'applications, use `GET /v2/odata/endpointapplication`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4538,9 +4564,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/endpointapplication/{id}',
   'cls': 'write',
-  'summary': 'Replace an endpoint application. Replaces every field of the application with the body; a field left out is cleared '
-             '(`category` and `display` become an empty string). `endpointId` moves the application to that endpoint; it is not checked '
-             'against `companyId`. Applications on a deleted endpoint cannot be changed.',
+  'summary': 'Replace an endpoint application. Replaces every field of the application with the body; a field left out is '
+             'cleared (`category` and `display` become an empty string). `endpointId` moves the application to that endpoint; it '
+             'is not checked against `companyId`. Applications on a deleted endpoint cannot be changed.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4552,18 +4578,18 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': "The application's id (`endpointApplicationId`)."}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: aboutURL, category, comments, companyId*, display, endpointId*, estimatedSize, helpPhone, '
-                   'helpURL, installDate, installPath, isCloudStorage, major, minor, modifyPath, name, platformType, publisher*, readme, '
-                   'uninstallPath, updateURL, version (* = required)',
+           'desc': 'JSON object with fields: aboutURL, category, comments, companyId*, display, endpointId*, estimatedSize, '
+                   'helpPhone, helpURL, installDate, installPath, isCloudStorage, major, minor, modifyPath, name, platformType, '
+                   'publisher*, readme, uninstallPath, updateURL, version (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_endpointapplication_id',
   'method': 'PATCH',
   'path': '/v2/endpointapplication/{id}',
   'cls': 'write',
-  'summary': "Patch an endpoint application. Applies a JSON Patch document to the application's fields (the fields of the create/replace "
-             'body, for example `/version` or `/publisher`); only the fields named in the patch change. When the patch changes '
-             '`/endpointId`, that endpoint must exist.',
+  'summary': "Patch an endpoint application. Applies a JSON Patch document to the application's fields (the fields of the "
+             'create/replace body, for example `/version` or `/publisher`); only the fields named in the patch change. When the '
+             'patch changes `/endpointId`, that endpoint must exist.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4579,7 +4605,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/endpointapplication/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete an endpoint application. Deletes the application record from its endpoint. The endpoint itself is not changed.',
+  'summary': 'Delete an endpoint application. Deletes the application record from its endpoint. The endpoint itself is not '
+             'changed.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -4595,26 +4622,26 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/endpointapplication',
   'cls': 'write',
-  'summary': 'Create an endpoint application. Records an installed application on an endpoint. The endpoint (`endpointId`) must exist, '
-             'must not be deleted and must belong to the company given by `companyId`. `category` and `display` default to an empty '
-             'string. The body of the response is the new application, not wrapped in `data`/`success`/`message`, and its `companyId` is '
-             '`0`.',
+  'summary': 'Create an endpoint application. Records an installed application on an endpoint. The endpoint (`endpointId`) must '
+             'exist, must not be deleted and must belong to the company given by `companyId`. `category` and `display` default '
+             'to an empty string. The body of the response is the new application, not wrapped in `data`/`success`/`message`, '
+             'and its `companyId` is `0`.',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: aboutURL, category, comments, companyId*, display, endpointId*, estimatedSize, helpPhone, '
-                   'helpURL, installDate, installPath, isCloudStorage, major, minor, modifyPath, name, platformType, publisher*, readme, '
-                   'uninstallPath, updateURL, version (* = required)',
+           'desc': 'JSON object with fields: aboutURL, category, comments, companyId*, display, endpointId*, estimatedSize, '
+                   'helpPhone, helpURL, installDate, installPath, isCloudStorage, major, minor, modifyPath, name, platformType, '
+                   'publisher*, readme, uninstallPath, updateURL, version (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_endpoint_custom_property',
   'method': 'GET',
   'path': '/v2/odata/endpointcustomproperty',
   'cls': 'restricted_read',
-  'summary': "List endpoint custom properties. Lists the custom properties (partner-defined name/value pairs) of the partner's endpoints. "
-             "Each row carries the endpoint's id, serial number, machine name and manufacturer. Supports `$filter`, `$select`, `$orderby`, "
-             '`$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For '
-             'example, every endpoint…',
+  'summary': "List endpoint custom properties. Lists the custom properties (partner-defined name/value pairs) of the partner's "
+             "endpoints. Each row carries the endpoint's id, serial number, machine name and manufacturer. Supports `$filter`, "
+             '`$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow '
+             '`@odata.nextLink` for the rest). For example, every endpoint…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -4684,10 +4711,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/endpointcustomproperty/$count',
   'cls': 'restricted_read',
-  'summary': "Count endpoint custom properties. Lists the custom properties (partner-defined name/value pairs) of the partner's endpoints. "
-             "Each row carries the endpoint's id, serial number, machine name and manufacturer. Supports `$filter`, `$select`, `$orderby`, "
-             '`$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For '
-             'example, every endpoint…',
+  'summary': "Count endpoint custom properties. Lists the custom properties (partner-defined name/value pairs) of the partner's "
+             "endpoints. Each row carries the endpoint's id, serial number, machine name and manufacturer. Supports `$filter`, "
+             '`$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow '
+             '`@odata.nextLink` for the rest). For example, every endpoint…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -4703,8 +4730,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/endpoint/{serialNumber}/custom-property/{customPropertyName}',
   'cls': 'restricted_read',
-  'summary': 'Get an endpoint custom property by serial number. Returns the custom property with this name on the endpoint with this '
-             'serial number. Names are matched exactly. To list custom properties, use `GET /v2/odata/endpointcustomproperty`.',
+  'summary': 'Get an endpoint custom property by serial number. Returns the custom property with this name on the endpoint with '
+             'this serial number. Names are matched exactly. To list custom properties, use `GET '
+             '/v2/odata/endpointcustomproperty`.',
   'params': [{'py': 'serial_number',
               'wire': 'serialNumber',
               'loc': 'path',
@@ -4729,10 +4757,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/endpoint/{serialNumber}/custom-property/{customPropertyName}',
   'cls': 'write',
-  'summary': 'Replace an endpoint custom property by serial number. Replaces the `value` and `dataType` of the named custom property on '
-             "the endpoint with this serial number; a field left out is set to `null`. The property's name cannot be changed: `name` in "
-             'the body is ignored. A property name that matches a built-in endpoint field (for example `serialNumber` or `cpu`, compared '
-             'case-insensitively) is reserved and refused wi…',
+  'summary': 'Replace an endpoint custom property by serial number. Replaces the `value` and `dataType` of the named custom '
+             "property on the endpoint with this serial number; a field left out is set to `null`. The property's name cannot be "
+             'changed: `name` in the body is ignored. A property name that matches a built-in endpoint field (for example '
+             '`serialNumber` or `cpu`, compared case-insensitively) is reserved and refused wi…',
   'params': [{'py': 'serial_number',
               'wire': 'serialNumber',
               'loc': 'path',
@@ -4751,16 +4779,19 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'enum': None,
               'csv': False,
               'desc': "The custom property's name, for example `AssetTag`."}],
-  'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: dataType, name, value (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': False,
+           'desc': 'JSON object with fields: dataType, name, value (* = required)',
+           'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_endpoint_serial_number_custom_prope_e1dbf1',
   'method': 'PATCH',
   'path': '/v2/endpoint/{serialNumber}/custom-property/{customPropertyName}',
   'cls': 'write',
-  'summary': 'Patch an endpoint custom property by serial number. Applies a JSON Patch document (https://jsonpatch.com/) to the named '
-             'custom property on the endpoint with this serial number, for example to change `/value` or `/dataType`; only the fields '
-             'named in the patch change. A property name that matches a built-in endpoint field (for example `serialNumber` or `cpu`, '
-             'compared case-insensitively) is reserved and refuse…',
+  'summary': 'Patch an endpoint custom property by serial number. Applies a JSON Patch document (https://jsonpatch.com/) to the '
+             'named custom property on the endpoint with this serial number, for example to change `/value` or `/dataType`; only '
+             'the fields named in the patch change. A property name that matches a built-in endpoint field (for example '
+             '`serialNumber` or `cpu`, compared case-insensitively) is reserved and refuse…',
   'params': [{'py': 'serial_number',
               'wire': 'serialNumber',
               'loc': 'path',
@@ -4785,10 +4816,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/endpoint/{serialNumber}/custom-property/{customPropertyName}',
   'cls': 'high_risk',
-  'summary': 'Delete an endpoint custom property by serial number. Deletes the named custom property from the endpoint with this serial '
-             'number. The endpoint itself is not changed. A property name that matches a built-in endpoint field (for example '
-             '`serialNumber` or `cpu`, compared case-insensitively) is reserved and refused with `400`. When no endpoint has this serial '
-             'number the response is `404`; when several endpoints sh…',
+  'summary': 'Delete an endpoint custom property by serial number. Deletes the named custom property from the endpoint with this '
+             'serial number. The endpoint itself is not changed. A property name that matches a built-in endpoint field (for '
+             'example `serialNumber` or `cpu`, compared case-insensitively) is reserved and refused with `400`. When no endpoint '
+             'has this serial number the response is `404`; when several endpoints sh…',
   'params': [{'py': 'serial_number',
               'wire': 'serialNumber',
               'loc': 'path',
@@ -4813,9 +4844,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/endpoint/{machineName}/{manufacturer}/custom-property/{customPropertyName}',
   'cls': 'restricted_read',
-  'summary': 'Get an endpoint custom property by machine name and manufacturer. Returns the custom property with this name on the endpoint '
-             'with this machine name and manufacturer. Names are matched exactly. Note the segment order: machine name first, then '
-             'manufacturer. To list custom properties, use `GET /v2/odata/endpointcustomproperty`.',
+  'summary': 'Get an endpoint custom property by machine name and manufacturer. Returns the custom property with this name on '
+             'the endpoint with this machine name and manufacturer. Names are matched exactly. Note the segment order: machine '
+             'name first, then manufacturer. To list custom properties, use `GET /v2/odata/endpointcustomproperty`.',
   'params': [{'py': 'machine_name',
               'wire': 'machineName',
               'loc': 'path',
@@ -4849,10 +4880,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/endpoint/{serialNumber}/custom-property',
   'cls': 'write',
-  'summary': 'Create an endpoint custom property. Adds a custom property (`name`, `value`, `dataType`) to the endpoint with this serial '
-             'number. Only `name`, `value` and `dataType` are read from the body; the endpoint and owner are set by the server. Names are '
-             'not checked for uniqueness, so send each name once per endpoint. A property name that matches a built-in endpoint field (for '
-             'example `serialNumber` o…',
+  'summary': 'Create an endpoint custom property. Adds a custom property (`name`, `value`, `dataType`) to the endpoint with this '
+             'serial number. Only `name`, `value` and `dataType` are read from the body; the endpoint and owner are set by the '
+             'server. Names are not checked for uniqueness, so send each name once per endpoint. A property name that matches a '
+             'built-in endpoint field (for example `serialNumber` o…',
   'params': [{'py': 'serial_number',
               'wire': 'serialNumber',
               'loc': 'path',
@@ -4864,18 +4895,18 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': "The endpoint's serial number."}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: companyEndpointId, dataType, endpoint, endpointCustomPropertyId, machineName, manufacturer, '
-                   'name, ownerId, serialNumber, value (* = required)',
+           'desc': 'JSON object with fields: companyEndpointId, dataType, endpoint, endpointCustomPropertyId, machineName, '
+                   'manufacturer, name, ownerId, serialNumber, value (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_put_v2_endpoint_manufacturer_machine_name_cu_e65c07',
   'method': 'PUT',
   'path': '/v2/endpoint/{manufacturer}/{machineName}/custom-property/{customPropertyName}',
   'cls': 'write',
-  'summary': 'Replace an endpoint custom property by manufacturer and machine name. Replaces the `value` and `dataType` of the named '
-             "custom property on the endpoint with this manufacturer and machine name; a field left out is set to `null`. The property's "
-             'name cannot be changed: `name` in the body is ignored. A property name that matches a built-in endpoint field (for example '
-             '`serialNumber` or `cpu`, compared case-insensitively) is reserve…',
+  'summary': 'Replace an endpoint custom property by manufacturer and machine name. Replaces the `value` and `dataType` of the '
+             'named custom property on the endpoint with this manufacturer and machine name; a field left out is set to `null`. '
+             "The property's name cannot be changed: `name` in the body is ignored. A property name that matches a built-in "
+             'endpoint field (for example `serialNumber` or `cpu`, compared case-insensitively) is reserve…',
   'params': [{'py': 'machine_name',
               'wire': 'machineName',
               'loc': 'path',
@@ -4903,16 +4934,19 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'enum': None,
               'csv': False,
               'desc': "The custom property's name, for example `AssetTag`."}],
-  'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: dataType, name, value (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': False,
+           'desc': 'JSON object with fields: dataType, name, value (* = required)',
+           'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_endpoint_manufacturer_machine_name__ce7ab6',
   'method': 'PATCH',
   'path': '/v2/endpoint/{manufacturer}/{machineName}/custom-property/{customPropertyName}',
   'cls': 'write',
-  'summary': 'Patch an endpoint custom property by manufacturer and machine name. Applies a JSON Patch document (https://jsonpatch.com/) '
-             'to the named custom property on the endpoint with this manufacturer and machine name, for example to change `/value` or '
-             '`/dataType`; only the fields named in the patch change. A property name that matches a built-in endpoint field (for example '
-             '`serialNumber` or `cpu`, compared case-insensitively) is res…',
+  'summary': 'Patch an endpoint custom property by manufacturer and machine name. Applies a JSON Patch document '
+             '(https://jsonpatch.com/) to the named custom property on the endpoint with this manufacturer and machine name, for '
+             'example to change `/value` or `/dataType`; only the fields named in the patch change. A property name that matches '
+             'a built-in endpoint field (for example `serialNumber` or `cpu`, compared case-insensitively) is res…',
   'params': [{'py': 'machine_name',
               'wire': 'machineName',
               'loc': 'path',
@@ -4946,10 +4980,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/endpoint/{manufacturer}/{machineName}/custom-property/{customPropertyName}',
   'cls': 'high_risk',
-  'summary': 'Delete an endpoint custom property by manufacturer and machine name. Deletes the named custom property from the endpoint '
-             'with this manufacturer and machine name. The endpoint itself is not changed. A property name that matches a built-in '
-             'endpoint field (for example `serialNumber` or `cpu`, compared case-insensitively) is reserved and refused with `400`. When '
-             'no endpoint matches the response is `404`; when several endpoints m…',
+  'summary': 'Delete an endpoint custom property by manufacturer and machine name. Deletes the named custom property from the '
+             'endpoint with this manufacturer and machine name. The endpoint itself is not changed. A property name that matches '
+             'a built-in endpoint field (for example `serialNumber` or `cpu`, compared case-insensitively) is reserved and '
+             'refused with `400`. When no endpoint matches the response is `404`; when several endpoints m…',
   'params': [{'py': 'machine_name',
               'wire': 'machineName',
               'loc': 'path',
@@ -4983,10 +5017,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/endpoint',
   'cls': 'restricted_read',
-  'summary': "List endpoints. Lists the endpoints (managed devices) of the partner's companies. Supports `$filter`, `$select`, `$orderby`, "
-             '`$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For '
-             "example, one company's servers: `$filter=companyId eq 42 and isServer eq true`. Related data (graphics cards, local user "
-             'accounts,…',
+  'summary': "List endpoints. Lists the endpoints (managed devices) of the partner's companies. Supports `$filter`, `$select`, "
+             '`$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` '
+             "for the rest). For example, one company's servers: `$filter=companyId eq 42 and isServer eq true`. Related data "
+             '(graphics cards, local user accounts,…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -5057,9 +5091,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/odata/endpoint/$count',
   'cls': 'restricted_read',
   'summary': "Count endpoints. Lists the endpoints (managed devices) of the partner's companies. Supports `$filter`, `$select`, "
-             '`$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the '
-             "rest). For example, one company's servers: `$filter=companyId eq 42 and isServer eq true`. Related data (graphics cards, "
-             'local user accounts,…',
+             '`$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` '
+             "for the rest). For example, one company's servers: `$filter=companyId eq 42 and isServer eq true`. Related data "
+             '(graphics cards, local user accounts,…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -5076,8 +5110,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/endpoint/{serialNumber}',
   'cls': 'restricted_read',
   'summary': 'Get an endpoint by serial number. Returns the first endpoint with this serial number, with its custom properties '
-             '(`customProperties`), graphics cards, local user accounts, audit policies, battery and Microsoft Defender status. To list or '
-             'search endpoints, use `GET /v2/odata/endpoint`.',
+             '(`customProperties`), graphics cards, local user accounts, audit policies, battery and Microsoft Defender status. '
+             'To list or search endpoints, use `GET /v2/odata/endpoint`.',
   'params': [{'py': 'serial_number',
               'wire': 'serialNumber',
               'loc': 'path',
@@ -5093,10 +5127,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/endpoint/{serialNumber}',
   'cls': 'write',
-  'summary': "Replace an endpoint by serial number. Replaces the endpoint's data with the body. Every field is overwritten: a field left "
-             'out is cleared (set to `null` or its default), including `serialNumber`, `machineName`, `manufacturer` and `companyId`, so '
-             'send the complete endpoint. Graphics cards, local user accounts and audit policies are replaced by the lists sent; battery '
-             'and Microsoft Defender statu…',
+  'summary': "Replace an endpoint by serial number. Replaces the endpoint's data with the body. Every field is overwritten: a "
+             'field left out is cleared (set to `null` or its default), including `serialNumber`, `machineName`, `manufacturer` '
+             'and `companyId`, so send the complete endpoint. Graphics cards, local user accounts and audit policies are '
+             'replaced by the lists sent; battery and Microsoft Defender statu…',
   'params': [{'py': 'serial_number',
               'wire': 'serialNumber',
               'loc': 'path',
@@ -5109,19 +5143,20 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'body': {'kind': 'json',
            'req': False,
            'desc': 'JSON object with fields: agentVersion, antiVirus, auditPolicies, batteryInfo, biosDate, build, company, '
-                   'companyEndpointId, companyId*, contactName, cpu, cpuDate, customProperties, defenderStatus, dnsAddress, edition, '
-                   'enclosure*, expirationDate, expirationRefreshDate, externalIP, graphicsCards, internalIP, is64Bit, isBlocked, '
-                   'isEncrypted, isIntune, isOneDrive, isSSD, isServer, isVirtual, isWindowsDefenderRunning*, lastCheckIn*, lastEmail, '
-                   'lastFullCheckIn, lastOSUpdate*, lastSync, latitude, longitude, macAddress, machineName … (* = required)',
+                   'companyEndpointId, companyId*, contactName, cpu, cpuDate, customProperties, defenderStatus, dnsAddress, '
+                   'edition, enclosure*, expirationDate, expirationRefreshDate, externalIP, graphicsCards, internalIP, is64Bit, '
+                   'isBlocked, isEncrypted, isIntune, isOneDrive, isSSD, isServer, isVirtual, isWindowsDefenderRunning*, '
+                   'lastCheckIn*, lastEmail, lastFullCheckIn, lastOSUpdate*, lastSync, latitude, longitude, macAddress, '
+                   'machineName … (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_endpoint_serial_number',
   'method': 'PATCH',
   'path': '/v2/endpoint/{serialNumber}',
   'cls': 'write',
-  'summary': 'Patch an endpoint by serial number. Applies a JSON Patch document to the stored endpoint record; only the fields named in '
-             'the patch change. When the patch changes `/cpu`, a background job re-synchronizes the CPU details. A patch whose path does '
-             'not name a field of the endpoint fails.',
+  'summary': 'Patch an endpoint by serial number. Applies a JSON Patch document to the stored endpoint record; only the fields '
+             'named in the patch change. When the patch changes `/cpu`, a background job re-synchronizes the CPU details. A '
+             'patch whose path does not name a field of the endpoint fails.',
   'params': [{'py': 'serial_number',
               'wire': 'serialNumber',
               'loc': 'path',
@@ -5137,8 +5172,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/endpoint/{serialNumber}',
   'cls': 'high_risk',
-  'summary': 'Delete an endpoint by serial number. Deletes the first endpoint with this serial number. When no endpoint has this serial '
-             'number the request fails with `400`, not `404`.',
+  'summary': 'Delete an endpoint by serial number. Deletes the first endpoint with this serial number. When no endpoint has this '
+             'serial number the request fails with `400`, not `404`.',
   'params': [{'py': 'serial_number',
               'wire': 'serialNumber',
               'loc': 'path',
@@ -5154,10 +5189,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/endpoint/{machineName}/{manufacturer}',
   'cls': 'restricted_read',
-  'summary': 'Get an endpoint by machine name and manufacturer. Returns the first endpoint with this machine name and manufacturer, with '
-             'its custom properties (`customProperties`) and graphics cards. Note the segment order: machine name first, then manufacturer '
-             '(the update and delete routes take the manufacturer first). When no endpoint matches, the response is still `200` with '
-             '`data: null`.',
+  'summary': 'Get an endpoint by machine name and manufacturer. Returns the first endpoint with this machine name and '
+             'manufacturer, with its custom properties (`customProperties`) and graphics cards. Note the segment order: machine '
+             'name first, then manufacturer (the update and delete routes take the manufacturer first). When no endpoint '
+             'matches, the response is still `200` with `data: null`.',
   'params': [{'py': 'manufacturer',
               'wire': 'manufacturer',
               'loc': 'path',
@@ -5182,18 +5217,19 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/endpoint',
   'cls': 'write',
-  'summary': 'Create an endpoint. Creates an endpoint in the company given by `companyId`, with its graphics cards, local user accounts, '
-             'audit policies, battery and Microsoft Defender status when supplied. Custom properties are not created here; add them with '
-             '`POST /v2/endpoint/{serialNumber}/custom-property`. The endpoint must be identifiable: send `serialNumber`, or `machineName` '
-             'and `man…',
+  'summary': 'Create an endpoint. Creates an endpoint in the company given by `companyId`, with its graphics cards, local user '
+             'accounts, audit policies, battery and Microsoft Defender status when supplied. Custom properties are not created '
+             'here; add them with `POST /v2/endpoint/{serialNumber}/custom-property`. The endpoint must be identifiable: send '
+             '`serialNumber`, or `machineName` and `man…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
            'desc': 'JSON object with fields: agentVersion, antiVirus, auditPolicies, batteryInfo, biosDate, build, company, '
-                   'companyEndpointId, companyId*, contactName, cpu, cpuDate, customProperties, defenderStatus, dnsAddress, edition, '
-                   'enclosure*, expirationDate, expirationRefreshDate, externalIP, graphicsCards, internalIP, is64Bit, isBlocked, '
-                   'isEncrypted, isIntune, isOneDrive, isSSD, isServer, isVirtual, isWindowsDefenderRunning*, lastCheckIn*, lastEmail, '
-                   'lastFullCheckIn, lastOSUpdate*, lastSync, latitude, longitude, macAddress, machineName … (* = required)',
+                   'companyEndpointId, companyId*, contactName, cpu, cpuDate, customProperties, defenderStatus, dnsAddress, '
+                   'edition, enclosure*, expirationDate, expirationRefreshDate, externalIP, graphicsCards, internalIP, is64Bit, '
+                   'isBlocked, isEncrypted, isIntune, isOneDrive, isSSD, isServer, isVirtual, isWindowsDefenderRunning*, '
+                   'lastCheckIn*, lastEmail, lastFullCheckIn, lastOSUpdate*, lastSync, latitude, longitude, macAddress, '
+                   'machineName … (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_put_v2_endpoint_manufacturer_machine_name',
@@ -5202,8 +5238,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'cls': 'write',
   'summary': "Replace an endpoint by manufacturer and machine name. Replaces the endpoint's data with the body. Every field is "
              'overwritten: a field left out is cleared (set to `null` or its default), including `serialNumber`, `machineName`, '
-             '`manufacturer` and `companyId`, so send the complete endpoint. Graphics cards, local user accounts and audit policies are '
-             'replaced by the lists sent; battery and Microsoft Defender statu…',
+             '`manufacturer` and `companyId`, so send the complete endpoint. Graphics cards, local user accounts and audit '
+             'policies are replaced by the lists sent; battery and Microsoft Defender statu…',
   'params': [{'py': 'manufacturer',
               'wire': 'manufacturer',
               'loc': 'path',
@@ -5225,19 +5261,20 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'body': {'kind': 'json',
            'req': False,
            'desc': 'JSON object with fields: agentVersion, antiVirus, auditPolicies, batteryInfo, biosDate, build, company, '
-                   'companyEndpointId, companyId*, contactName, cpu, cpuDate, customProperties, defenderStatus, dnsAddress, edition, '
-                   'enclosure*, expirationDate, expirationRefreshDate, externalIP, graphicsCards, internalIP, is64Bit, isBlocked, '
-                   'isEncrypted, isIntune, isOneDrive, isSSD, isServer, isVirtual, isWindowsDefenderRunning*, lastCheckIn*, lastEmail, '
-                   'lastFullCheckIn, lastOSUpdate*, lastSync, latitude, longitude, macAddress, machineName … (* = required)',
+                   'companyEndpointId, companyId*, contactName, cpu, cpuDate, customProperties, defenderStatus, dnsAddress, '
+                   'edition, enclosure*, expirationDate, expirationRefreshDate, externalIP, graphicsCards, internalIP, is64Bit, '
+                   'isBlocked, isEncrypted, isIntune, isOneDrive, isSSD, isServer, isVirtual, isWindowsDefenderRunning*, '
+                   'lastCheckIn*, lastEmail, lastFullCheckIn, lastOSUpdate*, lastSync, latitude, longitude, macAddress, '
+                   'machineName … (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_endpoint_manufacturer_machine_name',
   'method': 'PATCH',
   'path': '/v2/endpoint/{manufacturer}/{machineName}',
   'cls': 'write',
-  'summary': 'Patch an endpoint by manufacturer and machine name. Applies a JSON Patch document to the stored endpoint record; only the '
-             'fields named in the patch change. When the patch changes `/cpu`, a background job re-synchronizes the CPU details. A patch '
-             'whose path does not name a field of the endpoint fails.',
+  'summary': 'Patch an endpoint by manufacturer and machine name. Applies a JSON Patch document to the stored endpoint record; '
+             'only the fields named in the patch change. When the patch changes `/cpu`, a background job re-synchronizes the CPU '
+             'details. A patch whose path does not name a field of the endpoint fails.',
   'params': [{'py': 'manufacturer',
               'wire': 'manufacturer',
               'loc': 'path',
@@ -5262,8 +5299,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/endpoint/{manufacturer}/{machineName}',
   'cls': 'high_risk',
-  'summary': 'Delete an endpoint by manufacturer and machine name. Deletes the first endpoint with this manufacturer and machine name. '
-             'When no endpoint matches the request fails with `400`, not `404`.',
+  'summary': 'Delete an endpoint by manufacturer and machine name. Deletes the first endpoint with this manufacturer and machine '
+             'name. When no endpoint matches the request fails with `400`, not `404`.',
   'params': [{'py': 'machine_name',
               'wire': 'machineName',
               'loc': 'path',
@@ -5288,8 +5325,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/endpoint/id/{endpointId}',
   'cls': 'restricted_read',
-  'summary': "Get an endpoint by id. Returns the stored endpoint record with this id, including its custom properties. The record's shape "
-             'follows the stored endpoint and differs from the endpoint returned by `GET /v2/endpoint/{serialNumber}`.',
+  'summary': 'Get an endpoint by id. Returns the stored endpoint record with this id, including its custom properties. The '
+             "record's shape follows the stored endpoint and differs from the endpoint returned by `GET "
+             '/v2/endpoint/{serialNumber}`.',
   'params': [{'py': 'endpoint_id',
               'wire': 'endpointId',
               'loc': 'path',
@@ -5305,10 +5343,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/endpoint/id/{endpointId}',
   'cls': 'write',
-  'summary': "Replace an endpoint by id. Replaces the endpoint's data with the body. Every field is overwritten: a field left out is "
-             'cleared (set to `null` or its default), including `serialNumber`, `machineName`, `manufacturer` and `companyId`, so send the '
-             'complete endpoint. Graphics cards, local user accounts and audit policies are replaced by the lists sent; battery and '
-             'Microsoft Defender statu…',
+  'summary': "Replace an endpoint by id. Replaces the endpoint's data with the body. Every field is overwritten: a field left "
+             'out is cleared (set to `null` or its default), including `serialNumber`, `machineName`, `manufacturer` and '
+             '`companyId`, so send the complete endpoint. Graphics cards, local user accounts and audit policies are replaced by '
+             'the lists sent; battery and Microsoft Defender statu…',
   'params': [{'py': 'endpoint_id',
               'wire': 'endpointId',
               'loc': 'path',
@@ -5321,19 +5359,20 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'body': {'kind': 'json',
            'req': False,
            'desc': 'JSON object with fields: agentVersion, antiVirus, auditPolicies, batteryInfo, biosDate, build, company, '
-                   'companyEndpointId, companyId*, contactName, cpu, cpuDate, customProperties, defenderStatus, dnsAddress, edition, '
-                   'enclosure*, expirationDate, expirationRefreshDate, externalIP, graphicsCards, internalIP, is64Bit, isBlocked, '
-                   'isEncrypted, isIntune, isOneDrive, isSSD, isServer, isVirtual, isWindowsDefenderRunning*, lastCheckIn*, lastEmail, '
-                   'lastFullCheckIn, lastOSUpdate*, lastSync, latitude, longitude, macAddress, machineName … (* = required)',
+                   'companyEndpointId, companyId*, contactName, cpu, cpuDate, customProperties, defenderStatus, dnsAddress, '
+                   'edition, enclosure*, expirationDate, expirationRefreshDate, externalIP, graphicsCards, internalIP, is64Bit, '
+                   'isBlocked, isEncrypted, isIntune, isOneDrive, isSSD, isServer, isVirtual, isWindowsDefenderRunning*, '
+                   'lastCheckIn*, lastEmail, lastFullCheckIn, lastOSUpdate*, lastSync, latitude, longitude, macAddress, '
+                   'machineName … (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_endpoint_id_endpoint_id',
   'method': 'PATCH',
   'path': '/v2/endpoint/id/{endpointId}',
   'cls': 'write',
-  'summary': 'Patch an endpoint by id. Applies a JSON Patch document to the stored endpoint record; only the fields named in the patch '
-             'change. When the patch changes `/cpu`, a background job re-synchronizes the CPU details. A patch whose path does not name a '
-             'field of the endpoint fails.',
+  'summary': 'Patch an endpoint by id. Applies a JSON Patch document to the stored endpoint record; only the fields named in the '
+             'patch change. When the patch changes `/cpu`, a background job re-synchronizes the CPU details. A patch whose path '
+             'does not name a field of the endpoint fails.',
   'params': [{'py': 'endpoint_id',
               'wire': 'endpointId',
               'loc': 'path',
@@ -5365,9 +5404,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/endpoint/{serialNumber}/update-warranty',
   'cls': 'high_risk',
-  'summary': "Refresh an endpoint's warranty by serial number. Queues a background job that looks up the warranty of the first endpoint "
-             "with this serial number from its manufacturer and updates the endpoint's warranty expiration date. The call returns as soon "
-             'as the job is queued; read the endpoint again later to see the result.',
+  'summary': "Refresh an endpoint's warranty by serial number. Queues a background job that looks up the warranty of the first "
+             "endpoint with this serial number from its manufacturer and updates the endpoint's warranty expiration date. The "
+             'call returns as soon as the job is queued; read the endpoint again later to see the result.',
   'params': [{'py': 'serial_number',
               'wire': 'serialNumber',
               'loc': 'path',
@@ -5383,9 +5422,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/endpoint/{manufacturer}/{machineName}/update-warranty',
   'cls': 'high_risk',
-  'summary': "Refresh an endpoint's warranty by manufacturer and machine name. Queues a background job that looks up the warranty of the "
-             "first endpoint with this manufacturer and machine name and updates the endpoint's warranty expiration date. The call returns "
-             'as soon as the job is queued; read the endpoint again later to see the result.',
+  'summary': "Refresh an endpoint's warranty by manufacturer and machine name. Queues a background job that looks up the "
+             "warranty of the first endpoint with this manufacturer and machine name and updates the endpoint's warranty "
+             'expiration date. The call returns as soon as the job is queued; read the endpoint again later to see the result.',
   'params': [{'py': 'manufacturer',
               'wire': 'manufacturer',
               'loc': 'path',
@@ -5410,10 +5449,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/featureset',
   'cls': 'restricted_read',
-  'summary': "List feature sets. Lists the partner's feature sets by name, each with its home page, hidden sidebar items, whether it is "
-             'the default set, and how many companies use it. - The default set is the set named `Default` (if there is none, the set with '
-             'id 1). Companies with no valid feature set are counted under it, because the portal falls back to it for them. - Listing '
-             'never crea…',
+  'summary': "List feature sets. Lists the partner's feature sets by name, each with its home page, hidden sidebar items, "
+             'whether it is the default set, and how many companies use it. - The default set is the set named `Default` (if '
+             'there is none, the set with id 1). Companies with no valid feature set are counted under it, because the portal '
+             'falls back to it for them. - Listing never crea…',
   'params': [],
   'body': None,
   'oid': ''},
@@ -5421,10 +5460,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/featureset',
   'cls': 'high_risk',
-  'summary': 'Create a feature set. Creates a feature set, through the same service the portal uses. No company uses it until it is '
-             "assigned (`PUT /v2/featureset/{id}/companies`). - `name` must not be used by another of the partner's sets "
-             '(case-insensitive). - `home` must be a known home page, and its sidebar item cannot be hidden. - Omitting `removed` hides '
-             'Support Home and Chat Home, as a n…',
+  'summary': 'Create a feature set. Creates a feature set, through the same service the portal uses. No company uses it until it '
+             "is assigned (`PUT /v2/featureset/{id}/companies`). - `name` must not be used by another of the partner's sets "
+             '(case-insensitive). - `home` must be a known home page, and its sidebar item cannot be hidden. - Omitting '
+             '`removed` hides Support Home and Chat Home, as a n…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -5435,7 +5474,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/featureset/{id}',
   'cls': 'restricted_read',
-  'summary': "Get a feature set. Returns one of the partner's feature sets with its company count. Reading never creates or changes data.",
+  'summary': "Get a feature set. Returns one of the partner's feature sets with its company count. Reading never creates or "
+             'changes data.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -5451,10 +5491,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/featureset/{id}',
   'cls': 'high_risk',
-  'summary': "Update a feature set. Replaces a feature set's name, home page, hidden sidebar items and menus flag. Omitting `removed` "
-             'keeps the current list. The companies that use the set see the change on their next portal profile load. - `name` must not '
-             "be used by another of the partner's sets; the default set cannot be renamed. - `home` must be a known home page, and its "
-             'sidebar item cann…',
+  'summary': "Update a feature set. Replaces a feature set's name, home page, hidden sidebar items and menus flag. Omitting "
+             '`removed` keeps the current list. The companies that use the set see the change on their next portal profile load. '
+             "- `name` must not be used by another of the partner's sets; the default set cannot be renamed. - `home` must be a "
+             'known home page, and its sidebar item cann…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -5473,10 +5513,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PATCH',
   'path': '/v2/featureset/{id}',
   'cls': 'high_risk',
-  'summary': 'Patch a feature set. Applies a JSON Patch document to the feature set (the fields of the `PUT /v2/featureset/{id}` body), '
-             'for example `[{ "op": "add", "path": "/removed/-", "value": 55 }]` (55 is `Usage_Voice`) to hide one more sidebar item. The '
-             'same rules apply as on update, to the fields the patch changes: a field the patch leaves alone keeps its stored value, even '
-             'a null or…',
+  'summary': 'Patch a feature set. Applies a JSON Patch document to the feature set (the fields of the `PUT /v2/featureset/{id}` '
+             'body), for example `[{ "op": "add", "path": "/removed/-", "value": 55 }]` (55 is `Usage_Voice`) to hide one more '
+             'sidebar item. The same rules apply as on update, to the fields the patch changes: a field the patch leaves alone '
+             'keeps its stored value, even a null or…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -5492,9 +5532,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/featureset/{id}',
   'cls': 'high_risk',
-  'summary': "Delete a feature set. Deletes a feature set. Its companies are first moved to the partner's default feature set (the set "
-             'named `Default`), so their portal falls back to the default home page and sidebar on the next profile load. The default set '
-             'itself cannot be deleted.',
+  'summary': "Delete a feature set. Deletes a feature set. Its companies are first moved to the partner's default feature set "
+             '(the set named `Default`), so their portal falls back to the default home page and sidebar on the next profile '
+             'load. The default set itself cannot be deleted.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -5510,8 +5550,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/featureset/{id}/companies',
   'cls': 'restricted_read',
-  'summary': "List a feature set's companies. Lists the non-deleted companies that use the feature set, by name. For the default set this "
-             'includes companies with no valid feature set (they fall back to the default).',
+  'summary': "List a feature set's companies. Lists the non-deleted companies that use the feature set, by name. For the default "
+             'set this includes companies with no valid feature set (they fall back to the default).',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -5527,10 +5567,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/featureset/{id}/companies',
   'cls': 'high_risk',
-  'summary': 'Assign a feature set to companies. Assigns the feature set to each listed company. Their portal sidebar and home page follow '
-             "the set on the users' next profile load. Companies not listed keep their current feature set (this does not replace the "
-             "set's company list). - All or nothing: if the feature set does not exist, or any company is not a non-deleted company of the "
-             'partner, no company chan…',
+  'summary': 'Assign a feature set to companies. Assigns the feature set to each listed company. Their portal sidebar and home '
+             "page follow the set on the users' next profile load. Companies not listed keep their current feature set (this "
+             "does not replace the set's company list). - All or nothing: if the feature set does not exist, or any company is "
+             'not a non-deleted company of the partner, no company chan…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -5546,10 +5586,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/feedback',
   'cls': 'restricted_read',
-  'summary': "List feedback. Lists the tenant's ticket feedback: each rating and comment with its ticket, user and agent. Supports "
-             '`$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow '
-             "`@odata.nextLink` for the rest). For example: - one company's feedback: `$filter=companyId eq 1042`; - feedback on one "
-             'ticket: `$filter=t…',
+  'summary': "List feedback. Lists the tenant's ticket feedback: each rating and comment with its ticket, user and agent. "
+             'Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 '
+             "per page; follow `@odata.nextLink` for the rest). For example: - one company's feedback: `$filter=companyId eq "
+             '1042`; - feedback on one ticket: `$filter=t…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -5619,10 +5659,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/feedback/$count',
   'cls': 'read',
-  'summary': "Count feedback. Lists the tenant's ticket feedback: each rating and comment with its ticket, user and agent. Supports "
-             '`$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow '
-             "`@odata.nextLink` for the rest). For example: - one company's feedback: `$filter=companyId eq 1042`; - feedback on one "
-             'ticket: `$filter=t…',
+  'summary': "Count feedback. Lists the tenant's ticket feedback: each rating and comment with its ticket, user and agent. "
+             'Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 '
+             "per page; follow `@odata.nextLink` for the rest). For example: - one company's feedback: `$filter=companyId eq "
+             '1042`; - feedback on one ticket: `$filter=t…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -5638,9 +5678,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/feedback/{id}',
   'cls': 'restricted_read',
-  'summary': 'Get a feedback record. Returns one feedback record, in a standard response envelope: the rating and comment, the ticket, the '
-             'user who left it and the agent who worked the ticket. Deleted feedback is not found. To list or search feedback, use `GET '
-             '/v2/odata/feedback`.',
+  'summary': 'Get a feedback record. Returns one feedback record, in a standard response envelope: the rating and comment, the '
+             'ticket, the user who left it and the agent who worked the ticket. Deleted feedback is not found. To list or search '
+             'feedback, use `GET /v2/odata/feedback`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -5656,10 +5696,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/feedback/{id}',
   'cls': 'write',
-  'summary': 'Replace a feedback record. Replaces every field of feedback `id` with the request; fields left out are cleared or set to 0. '
-             'The record must belong to company `companyId`. A record with `companyId` 0 (not linked to a company) is addressed with '
-             '`companyId` 0 and is linked to the company found by `companyPsaId` or `companyName`, as on create; a linked record cannot be '
-             'moved to another c…',
+  'summary': 'Replace a feedback record. Replaces every field of feedback `id` with the request; fields left out are cleared or '
+             'set to 0. The record must belong to company `companyId`. A record with `companyId` 0 (not linked to a company) is '
+             'addressed with `companyId` 0 and is linked to the company found by `companyPsaId` or `companyName`, as on create; '
+             'a linked record cannot be moved to another c…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -5673,19 +5713,19 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
            'req': False,
            'desc': 'JSON object with fields: agentEmail, agentFirstName, agentImageUrl, agentLastName, agentPsaId, companyId*, '
                    'companyName, companyPsaId, feedbackComment, feedbackIpAddress, feedbackOnWebsite, feedbackRating, '
-                   'feedbackRatingNumber, feedbackReferralClick, feedbackWantsFollowUp, isDeleted, isValidated, phone, sentiment*, source, '
-                   'ticketDate, ticketPsaId, ticketString, ticketSubject, userAgent, userEmail, userFirstName, userId, userLastName, '
-                   'userPsaId (* = required)',
+                   'feedbackRatingNumber, feedbackReferralClick, feedbackWantsFollowUp, isDeleted, isValidated, phone, '
+                   'sentiment*, source, ticketDate, ticketPsaId, ticketString, ticketSubject, userAgent, userEmail, '
+                   'userFirstName, userId, userLastName, userPsaId (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_feedback_id',
   'method': 'PATCH',
   'path': '/v2/feedback/{id}',
   'cls': 'write',
-  'summary': 'Update a feedback record. Applies a JSON Patch document to feedback `id`, using the fields of the feedback request, for '
-             'example `[{ "op": "replace", "path": "/feedbackComment", "value": "Fixed quickly, thanks!" }]`. Nothing is returned on '
-             'success. Company linking: - patching `/companyId` to a value above 0 links the record to that company, which must exist; - '
-             'patching `/companyId` (…',
+  'summary': 'Update a feedback record. Applies a JSON Patch document to feedback `id`, using the fields of the feedback '
+             'request, for example `[{ "op": "replace", "path": "/feedbackComment", "value": "Fixed quickly, thanks!" }]`. '
+             'Nothing is returned on success. Company linking: - patching `/companyId` to a value above 0 links the record to '
+             'that company, which must exist; - patching `/companyId` (…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -5701,8 +5741,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/feedback/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a feedback record. Soft-deletes feedback `id`: it no longer appears in `GET /v2/odata/feedback`. Nothing is returned '
-             'on success.',
+  'summary': 'Delete a feedback record. Soft-deletes feedback `id`: it no longer appears in `GET /v2/odata/feedback`. Nothing is '
+             'returned on success.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -5718,28 +5758,28 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/feedback',
   'cls': 'write',
-  'summary': 'Create a feedback record. Stores a feedback record as sent, for example feedback collected by another survey tool. No ticket '
-             'lookup, notification or follow-up is triggered, and `isDeleted` is ignored. The record is linked to a company: `companyId`, '
-             'when above 0, must be an existing company. Otherwise the company is found by `companyPsaId` and then by an exact '
-             '`companyName` match; wh…',
+  'summary': 'Create a feedback record. Stores a feedback record as sent, for example feedback collected by another survey tool. '
+             'No ticket lookup, notification or follow-up is triggered, and `isDeleted` is ignored. The record is linked to a '
+             'company: `companyId`, when above 0, must be an existing company. Otherwise the company is found by `companyPsaId` '
+             'and then by an exact `companyName` match; wh…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
            'desc': 'JSON object with fields: agentEmail, agentFirstName, agentImageUrl, agentLastName, agentPsaId, companyId*, '
                    'companyName, companyPsaId, feedbackComment, feedbackIpAddress, feedbackOnWebsite, feedbackRating, '
-                   'feedbackRatingNumber, feedbackReferralClick, feedbackWantsFollowUp, isDeleted, isValidated, phone, sentiment*, source, '
-                   'ticketDate, ticketPsaId, ticketString, ticketSubject, userAgent, userEmail, userFirstName, userId, userLastName, '
-                   'userPsaId (* = required)',
+                   'feedbackRatingNumber, feedbackReferralClick, feedbackWantsFollowUp, isDeleted, isValidated, phone, '
+                   'sentiment*, source, ticketDate, ticketPsaId, ticketString, ticketSubject, userAgent, userEmail, '
+                   'userFirstName, userId, userLastName, userPsaId (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_flexible_asset_field',
   'method': 'GET',
   'path': '/v2/odata/flexibleassetfield',
   'cls': 'restricted_read',
-  'summary': "List flexible asset fields. Lists the fields of the partner's flexible asset types; deleted fields are not listed. Supports "
-             '`$filter`, `$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow '
-             "`@odata.nextLink` for the rest). With `$expand=type`, fields of deleted types are not listed. For example, one type's fields "
-             'in display order: `$f…',
+  'summary': "List flexible asset fields. Lists the fields of the partner's flexible asset types; deleted fields are not listed. "
+             'Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging '
+             'limit (follow `@odata.nextLink` for the rest). With `$expand=type`, fields of deleted types are not listed. For '
+             "example, one type's fields in display order: `$f…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -5809,10 +5849,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/flexibleassetfield/$count',
   'cls': 'restricted_read',
-  'summary': "Count flexible asset fields. Lists the fields of the partner's flexible asset types; deleted fields are not listed. Supports "
-             '`$filter`, `$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow '
-             "`@odata.nextLink` for the rest). With `$expand=type`, fields of deleted types are not listed. For example, one type's fields "
-             'in display order: `$f…',
+  'summary': "Count flexible asset fields. Lists the fields of the partner's flexible asset types; deleted fields are not "
+             'listed. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 '
+             'paging limit (follow `@odata.nextLink` for the rest). With `$expand=type`, fields of deleted types are not listed. '
+             "For example, one type's fields in display order: `$f…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -5845,25 +5885,25 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/flexible-asset-field',
   'cls': 'write',
-  'summary': 'Create a flexible asset field. Adds a field to the flexible asset type `flexibleAssetTypeId`. `kind` must be one of `Text`, '
-             "`Textbox`, `Number`, `Date`, `Checkbox`, `Select`, `Percentage`, `Password`, `Tag` or `Header`. The field's name key (its "
-             'name in lower case, with spaces and underscores replaced by hyphens) must be unique within the type, and `order` must be 1 '
-             'or more and not alrea…',
+  'summary': 'Create a flexible asset field. Adds a field to the flexible asset type `flexibleAssetTypeId`. `kind` must be one '
+             'of `Text`, `Textbox`, `Number`, `Date`, `Checkbox`, `Select`, `Percentage`, `Password`, `Tag` or `Header`. The '
+             "field's name key (its name in lower case, with spaces and underscores replaced by hyphens) must be unique within "
+             'the type, and `order` must be 1 or more and not alrea…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: defaultValue, flexibleAssetTypeId*, hint, kind*, name*, order, required, showInList, '
-                   'useForTitle (* = required)',
+           'desc': 'JSON object with fields: defaultValue, flexibleAssetTypeId*, hint, kind*, name*, order, required, '
+                   'showInList, useForTitle (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_get_compatibility_flexible_asset_types',
   'method': 'GET',
   'path': '/compatibility/flexible_asset_types',
   'cls': 'read',
-  'summary': 'List flexible asset types (IT Glue format). Lists flexible asset types, a page at a time, in IT Glue JSON:API format. Filter '
-             'with `filter[id]`, `filter[name]` (exact, case-insensitive), `filter[icon]` and `filter[enabled]`. Sort with `sort` by `id`, '
-             '`name`, `created_at` or `updated_at` (prefix `-` for descending); the default is by id. Paging uses `page[number]` and '
-             '`page[size]` (default 50), and `li…',
+  'summary': 'List flexible asset types (IT Glue format). Lists flexible asset types, a page at a time, in IT Glue JSON:API '
+             'format. Filter with `filter[id]`, `filter[name]` (exact, case-insensitive), `filter[icon]` and `filter[enabled]`. '
+             'Sort with `sort` by `id`, `name`, `created_at` or `updated_at` (prefix `-` for descending); the default is by id. '
+             'Paging uses `page[number]` and `page[size]` (default 50), and `li…',
   'params': [{'py': 'filter_id',
               'wire': 'filter[id]',
               'loc': 'query',
@@ -5935,8 +5975,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Comma-separated sort fields; prefix a field with `-` for descending order, for example `-updated_at,name`. Unknown '
-                      'fields are ignored; the default is by id.'}],
+              'desc': 'Comma-separated sort fields; prefix a field with `-` for descending order, for example '
+                      '`-updated_at,name`. Unknown fields are ignored; the default is by id.'}],
   'body': None,
   'oid': ''},
  {'name': 'cloudradial_post_compatibility_flexible_asset_types',
@@ -5944,8 +5984,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/compatibility/flexible_asset_types',
   'cls': 'write',
   'summary': 'Create a flexible asset type (IT Glue format). Creates a flexible asset type from an IT Glue-style JSON:API body. '
-             '`data.type` must be `flexible_asset_types` and `data.attributes.name` (trimmed) must not already be used. Fields can be '
-             'created with the type by sending them in `data.relationships.flexible-asset-fields.data`; each needs `type` '
+             '`data.type` must be `flexible_asset_types` and `data.attributes.name` (trimmed) must not already be used. Fields '
+             'can be created with the type by sending them in `data.relationships.flexible-asset-fields.data`; each needs `type` '
              '`flexible-asset-fields` (or `flexible_asset_fields`), a `name`,…',
   'params': [],
   'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: data* (* = required)', 'ct': 'application/json'},
@@ -5955,8 +5995,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/compatibility/flexible_asset_types/{id}',
   'cls': 'read',
   'summary': 'Get a flexible asset type (IT Glue format). Returns one flexible asset type by id in IT Glue JSON:API format. With '
-             "`include=flexible_asset_fields`, the type's fields are returned in `included`, ordered by `order`. When no type has this id, "
-             'the response is still `200` with `data: null`.',
+             "`include=flexible_asset_fields`, the type's fields are returned in `included`, ordered by `order`. When no type "
+             'has this id, the response is still `200` with `data: null`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -5981,10 +6021,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PATCH',
   'path': '/compatibility/flexible_asset_types/{id}',
   'cls': 'write',
-  'summary': 'Update a flexible asset type (IT Glue format). Updates a flexible asset type from an IT Glue-style JSON:API body. `name`, '
-             '`description` and `icon` change only when sent; `show-in-menu` is always applied, so send its current value to keep it. Each '
-             'entry in `attributes.fields` adds a new field to the type (existing fields are not changed or removed). A new name must not '
-             'already be used by another type, an…',
+  'summary': 'Update a flexible asset type (IT Glue format). Updates a flexible asset type from an IT Glue-style JSON:API body. '
+             '`name`, `description` and `icon` change only when sent; `show-in-menu` is always applied, so send its current '
+             'value to keep it. Each entry in `attributes.fields` adds a new field to the type (existing fields are not changed '
+             'or removed). A new name must not already be used by another type, an…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -6016,10 +6056,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/compatibility/flexible_asset_types/{typeId}/relationships/flexible_asset_fields',
   'cls': 'read',
-  'summary': "List a flexible asset type's fields (IT Glue format). Lists the fields of one flexible asset type, a page at a time, in IT "
-             'Glue JSON:API format. Filter to one field with `id`. Sort with `sort` by `id`, `created_at` or `updated_at` (prefix `-` for '
-             'descending); the default is by id. Paging uses `page[number]` and `page[size]` (default 50), and `links` and `meta` give the '
-             'other pages and the totals. A type id tha…',
+  'summary': "List a flexible asset type's fields (IT Glue format). Lists the fields of one flexible asset type, a page at a "
+             'time, in IT Glue JSON:API format. Filter to one field with `id`. Sort with `sort` by `id`, `created_at` or '
+             '`updated_at` (prefix `-` for descending); the default is by id. Paging uses `page[number]` and `page[size]` '
+             '(default 50), and `links` and `meta` give the other pages and the totals. A type id tha…',
   'params': [{'py': 'type_id',
               'wire': 'typeId',
               'loc': 'path',
@@ -6073,18 +6113,18 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Comma-separated sort fields; prefix a field with `-` for descending order, for example `-updated_at,name`. Unknown '
-                      'fields are ignored; the default is by id.'}],
+              'desc': 'Comma-separated sort fields; prefix a field with `-` for descending order, for example '
+                      '`-updated_at,name`. Unknown fields are ignored; the default is by id.'}],
   'body': None,
   'oid': ''},
  {'name': 'cloudradial_post_compatibility_flexible_asset_types_type_ac0274',
   'method': 'POST',
   'path': '/compatibility/flexible_asset_types/{typeId}/relationships/flexible_asset_fields',
   'cls': 'write',
-  'summary': 'Create a flexible asset field (IT Glue format). Adds a field to a flexible asset type from an IT Glue-style JSON:API body. '
-             '`data.type` must be `flexible-asset-fields` (or `flexible_asset_fields`); `data.attributes` needs a `name`, a recognised '
-             '`kind` (`Text`, `Textbox`, `Number`, `Date`, `Checkbox`, `Select`, `Percentage`, `Password`, `Tag` or `Header`) and an '
-             '`order` of 1 or more that no other field of…',
+  'summary': 'Create a flexible asset field (IT Glue format). Adds a field to a flexible asset type from an IT Glue-style '
+             'JSON:API body. `data.type` must be `flexible-asset-fields` (or `flexible_asset_fields`); `data.attributes` needs a '
+             '`name`, a recognised `kind` (`Text`, `Textbox`, `Number`, `Date`, `Checkbox`, `Select`, `Percentage`, `Password`, '
+             '`Tag` or `Header`) and an `order` of 1 or more that no other field of…',
   'params': [{'py': 'type_id',
               'wire': 'typeId',
               'loc': 'path',
@@ -6100,8 +6140,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/compatibility/flexible_asset_types/{typeId}/relationships/flexible_asset_fields/{fieldId}',
   'cls': 'read',
-  'summary': 'Get a flexible asset field (IT Glue format). Returns one field of a flexible asset type in IT Glue JSON:API format. When the '
-             'type exists but has no field with this id, the response is `200` with `data: null`.',
+  'summary': 'Get a flexible asset field (IT Glue format). Returns one field of a flexible asset type in IT Glue JSON:API '
+             'format. When the type exists but has no field with this id, the response is `200` with `data: null`.',
   'params': [{'py': 'type_id',
               'wire': 'typeId',
               'loc': 'path',
@@ -6126,10 +6166,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/flexibleassettype',
   'cls': 'restricted_read',
-  'summary': "List flexible asset types. Lists the partner's flexible asset types; deleted types are not listed. Supports `$filter`, "
-             '`$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` '
-             "for the rest). Use `$expand=fields` to include each type's fields. To create or change a type, use "
-             '`/v2/flexible-asset-type`.',
+  'summary': "List flexible asset types. Lists the partner's flexible asset types; deleted types are not listed. Supports "
+             '`$filter`, `$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit '
+             "(follow `@odata.nextLink` for the rest). Use `$expand=fields` to include each type's fields. To create or change a "
+             'type, use `/v2/flexible-asset-type`.',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -6199,10 +6239,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/flexibleassettype/$count',
   'cls': 'restricted_read',
-  'summary': "Count flexible asset types. Lists the partner's flexible asset types; deleted types are not listed. Supports `$filter`, "
-             '`$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` '
-             "for the rest). Use `$expand=fields` to include each type's fields. To create or change a type, use "
-             '`/v2/flexible-asset-type`.',
+  'summary': "Count flexible asset types. Lists the partner's flexible asset types; deleted types are not listed. Supports "
+             '`$filter`, `$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit '
+             "(follow `@odata.nextLink` for the rest). Use `$expand=fields` to include each type's fields. To create or change a "
+             'type, use `/v2/flexible-asset-type`.',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -6278,9 +6318,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/flexible-asset-type',
   'cls': 'write',
   'summary': "Create a flexible asset type. Creates a flexible asset type and, optionally, its fields (`fields`; each field's "
-             '`flexibleAssetTypeId` is ignored and set to the new type). The name (trimmed) must not already be used by another type. '
-             'Field names must be unique within the request, at most one field may be the title field (`useForTitle`), each `kind` must be '
-             'recognised and each `order` must…',
+             '`flexibleAssetTypeId` is ignored and set to the new type). The name (trimmed) must not already be used by another '
+             'type. Field names must be unique within the request, at most one field may be the title field (`useForTitle`), '
+             'each `kind` must be recognised and each `order` must…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -6291,10 +6331,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/compatibility/flexible_assets',
   'cls': 'write',
-  'summary': 'Create a flexible asset (IT Glue format). Creates one flexible asset from an IT Glue-style JSON:API body. `data.type` must '
-             'be `flexible-assets`; `data.attributes` needs `organization-id` (a CloudRadial company id), `flexible-asset-type-id` and '
-             "`traits`. Trait keys are the type's field name keys (for example `serial-number`); every key must match a field, each value "
-             "must suit the field's kind, and e…",
+  'summary': 'Create a flexible asset (IT Glue format). Creates one flexible asset from an IT Glue-style JSON:API body. '
+             '`data.type` must be `flexible-assets`; `data.attributes` needs `organization-id` (a CloudRadial company id), '
+             "`flexible-asset-type-id` and `traits`. Trait keys are the type's field name keys (for example `serial-number`); "
+             "every key must match a field, each value must suit the field's kind, and e…",
   'params': [],
   'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: data* (* = required)', 'ct': 'application/json'},
   'oid': ''},
@@ -6302,10 +6342,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/compatibility/flexible_assets',
   'cls': 'restricted_read',
-  'summary': 'List flexible assets (IT Glue format). Lists the flexible assets of one type, a page at a time, in IT Glue JSON:API format. '
-             '`filter[flexible-asset-type-id]` is required; narrow further with `filter[organization-id]` and `filter[name]` (the name '
-             'contains the text). Sort with `sort` by `id`, `name`, `created_at` or `updated_at` (prefix `-` for descending); the default '
-             'is by id. Paging uses `page[n…',
+  'summary': 'List flexible assets (IT Glue format). Lists the flexible assets of one type, a page at a time, in IT Glue '
+             'JSON:API format. `filter[flexible-asset-type-id]` is required; narrow further with `filter[organization-id]` and '
+             '`filter[name]` (the name contains the text). Sort with `sort` by `id`, `name`, `created_at` or `updated_at` '
+             '(prefix `-` for descending); the default is by id. Paging uses `page[n…',
   'params': [{'py': 'filter_flexible_asset_type_id',
               'wire': 'filter[flexible-asset-type-id]',
               'loc': 'query',
@@ -6368,18 +6408,18 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Comma-separated sort fields; prefix a field with `-` for descending order, for example `-updated_at,name`. Unknown '
-                      'fields are ignored; the default is by id.'}],
+              'desc': 'Comma-separated sort fields; prefix a field with `-` for descending order, for example '
+                      '`-updated_at,name`. Unknown fields are ignored; the default is by id.'}],
   'body': None,
   'oid': ''},
  {'name': 'cloudradial_patch_compatibility_flexible_assets',
   'method': 'PATCH',
   'path': '/compatibility/flexible_assets',
   'cls': 'write',
-  'summary': 'Update several flexible assets (IT Glue format). Updates several flexible assets from an IT Glue-style JSON:API body whose '
-             '`data` is an array; each item names the asset in `attributes.id`. Only the attributes sent change, but `traits`, when sent, '
-             "replace the asset's trait values entirely (they are not merged). An item that does not exist or fails validation is skipped "
-             'without an error, so compare the retu…',
+  'summary': 'Update several flexible assets (IT Glue format). Updates several flexible assets from an IT Glue-style JSON:API '
+             'body whose `data` is an array; each item names the asset in `attributes.id`. Only the attributes sent change, but '
+             "`traits`, when sent, replace the asset's trait values entirely (they are not merged). An item that does not exist "
+             'or fails validation is skipped without an error, so compare the retu…',
   'params': [],
   'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: data* (* = required)', 'ct': 'application/json'},
   'oid': ''},
@@ -6387,9 +6427,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/compatibility/flexible_assets',
   'cls': 'high_risk',
-  'summary': 'Delete several flexible assets (IT Glue format). Archives several flexible assets from an IT Glue-style JSON:API body whose '
-             '`data` is an array; each item names the asset in `attributes.id`. Assets are archived (soft-deleted, `archived: true`), not '
-             'removed. An item that does not exist or is already archived is skipped without an error.',
+  'summary': 'Delete several flexible assets (IT Glue format). Archives several flexible assets from an IT Glue-style JSON:API '
+             'body whose `data` is an array; each item names the asset in `attributes.id`. Assets are archived (soft-deleted, '
+             '`archived: true`), not removed. An item that does not exist or is already archived is skipped without an error.',
   'params': [],
   'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: data* (* = required)', 'ct': 'application/json'},
   'oid': ''},
@@ -6397,8 +6437,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/compatibility/flexible_assets/{id}',
   'cls': 'restricted_read',
-  'summary': 'Get a flexible asset (IT Glue format). Returns one flexible asset by id in IT Glue JSON:API format, with its type and '
-             'organization in `relationships`.',
+  'summary': 'Get a flexible asset (IT Glue format). Returns one flexible asset by id in IT Glue JSON:API format, with its type '
+             'and organization in `relationships`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -6440,9 +6480,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/compatibility/flexible_assets/{id}',
   'cls': 'write',
   'summary': 'Update a flexible asset (IT Glue format). Updates one flexible asset from an IT Glue-style JSON:API body; only the '
-             'attributes sent change. `archived` archives or restores the asset, `organization-id` moves it to another company and '
-             '`flexible-asset-type-id` changes its type. `traits` are merged into the existing values (keys sent replace the stored '
-             'values, other traits are kept) and validated agains…',
+             'attributes sent change. `archived` archives or restores the asset, `organization-id` moves it to another company '
+             'and `flexible-asset-type-id` changes its type. `traits` are merged into the existing values (keys sent replace the '
+             'stored values, other traits are kept) and validated agains…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -6458,10 +6498,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/compatibility/organizations/{orgId}/relationships/flexible_assets',
   'cls': 'write',
-  'summary': 'Create flexible assets for an organization (IT Glue format). Creates several flexible assets in one company from an IT '
-             "Glue-style JSON:API body whose `data` is an array. Each item's `organization-id` is replaced by `orgId`. Items are validated "
-             'one by one (as for `POST /compatibility/flexible_assets`); an item that fails validation is skipped without an error, so '
-             'compare the returned list with what was sent. Items are…',
+  'summary': 'Create flexible assets for an organization (IT Glue format). Creates several flexible assets in one company from '
+             "an IT Glue-style JSON:API body whose `data` is an array. Each item's `organization-id` is replaced by `orgId`. "
+             'Items are validated one by one (as for `POST /compatibility/flexible_assets`); an item that fails validation is '
+             'skipped without an error, so compare the returned list with what was sent. Items are…',
   'params': [{'py': 'org_id',
               'wire': 'orgId',
               'loc': 'path',
@@ -6477,10 +6517,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/flexibleasset',
   'cls': 'restricted_read',
-  'summary': "List flexible assets. Lists the flexible assets of the partner's companies; deleted assets are not listed. Supports "
-             '`$filter`, `$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow '
-             "`@odata.nextLink` for the rest). With `$expand=type`, assets of deleted types are not listed. For example, one company's "
-             'assets of one type: `$filte…',
+  'summary': "List flexible assets. Lists the flexible assets of the partner's companies; deleted assets are not listed. "
+             'Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging '
+             'limit (follow `@odata.nextLink` for the rest). With `$expand=type`, assets of deleted types are not listed. For '
+             "example, one company's assets of one type: `$filte…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -6550,10 +6590,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/flexibleasset/$count',
   'cls': 'restricted_read',
-  'summary': "Count flexible assets. Lists the flexible assets of the partner's companies; deleted assets are not listed. Supports "
-             '`$filter`, `$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging limit (follow '
-             "`@odata.nextLink` for the rest). With `$expand=type`, assets of deleted types are not listed. For example, one company's "
-             'assets of one type: `$filte…',
+  'summary': "Count flexible assets. Lists the flexible assets of the partner's companies; deleted assets are not listed. "
+             'Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip`, `$expand` and `$count`, with the standard v2 paging '
+             'limit (follow `@odata.nextLink` for the rest). With `$expand=type`, assets of deleted types are not listed. For '
+             "example, one company's assets of one type: `$filte…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -6569,8 +6609,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/flexible-asset/{id}',
   'cls': 'restricted_read',
-  'summary': "Get a flexible asset. Returns one flexible asset by id, with its trait values in `traits` keyed by the field's name key. To "
-             'list or search flexible assets, use `GET /v2/odata/flexibleasset`.',
+  'summary': "Get a flexible asset. Returns one flexible asset by id, with its trait values in `traits` keyed by the field's "
+             'name key. To list or search flexible assets, use `GET /v2/odata/flexibleasset`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -6587,9 +6627,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/flexible-asset/{id}',
   'cls': 'write',
   'summary': 'Patch a flexible asset. Applies a JSON Patch document to the flexible asset. Patchable paths are `/companyId`, '
-             '`/resourceUrl` and existing trait values (`replace` or `test` on `/traits/{nameKey}`). `/flexibleAssetTypeId` cannot be '
-             'changed, and traits cannot be added or removed; such operations are refused with `400`. Replaced trait values are validated '
-             'against their fields, and th…',
+             '`/resourceUrl` and existing trait values (`replace` or `test` on `/traits/{nameKey}`). `/flexibleAssetTypeId` '
+             'cannot be changed, and traits cannot be added or removed; such operations are refused with `400`. Replaced trait '
+             'values are validated against their fields, and th…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -6621,10 +6661,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/flexible-asset',
   'cls': 'write',
-  'summary': 'Create a flexible asset. Creates a flexible asset of type `flexibleAssetTypeId` in company `companyId`. `traits` holds one '
-             "value per field, keyed by the field's name key (for example `serial-number`): every key must match a field of the type, each "
-             "value must suit the field's kind (a number for `Number`, a date for `Date`, `true`/`false` for `Checkbox`, at most 256 "
-             'characters for `T…',
+  'summary': 'Create a flexible asset. Creates a flexible asset of type `flexibleAssetTypeId` in company `companyId`. `traits` '
+             "holds one value per field, keyed by the field's name key (for example `serial-number`): every key must match a "
+             "field of the type, each value must suit the field's kind (a number for `Number`, a date for `Date`, `true`/`false` "
+             'for `Checkbox`, at most 256 characters for `T…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -6635,10 +6675,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/license',
   'cls': 'restricted_read',
-  'summary': "List licenses. Lists the licenses the partner's companies hold: Microsoft 365 subscriptions stored by the scheduled M365 "
-             'sync and licenses entered in the portal. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the '
-             "standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - one company's licenses: `$filter=companyId "
-             'eq 42`…',
+  'summary': "List licenses. Lists the licenses the partner's companies hold: Microsoft 365 subscriptions stored by the "
+             'scheduled M365 sync and licenses entered in the portal. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` '
+             'and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - one '
+             "company's licenses: `$filter=companyId eq 42`…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -6708,10 +6748,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/license/$count',
   'cls': 'restricted_read',
-  'summary': "Count licenses. Lists the licenses the partner's companies hold: Microsoft 365 subscriptions stored by the scheduled M365 "
-             'sync and licenses entered in the portal. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the '
-             "standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - one company's licenses: `$filter=companyId "
-             'eq 42`…',
+  'summary': "Count licenses. Lists the licenses the partner's companies hold: Microsoft 365 subscriptions stored by the "
+             'scheduled M365 sync and licenses entered in the portal. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` '
+             'and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - one '
+             "company's licenses: `$filter=companyId eq 42`…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -6727,9 +6767,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/license/{id}',
   'cls': 'restricted_read',
-  'summary': 'Get a license. Returns one license of any source with the ids of the users assigned to it. `isManual` says whether it can be '
-             'changed through the API: manual licenses can, licenses imported by the Microsoft 365 sync cannot. Deleted licenses are not '
-             'found.',
+  'summary': 'Get a license. Returns one license of any source with the ids of the users assigned to it. `isManual` says whether '
+             'it can be changed through the API: manual licenses can, licenses imported by the Microsoft 365 sync cannot. '
+             'Deleted licenses are not found.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -6754,10 +6794,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/license/{id}',
   'cls': 'write',
-  'summary': "Update a manual license. Replaces a manual license's name, description, vendor, SKU, cost, billing cycle, renewal date and "
-             "units, as editing it on the portal's licenses page does. Its assigned users are not changed (see `PUT "
-             "/v2/license/{id}/users`). - `companyId` must be the license's company: a license in another company is not found. - Licenses "
-             'imported by the Microsoft 365 sync…',
+  'summary': "Update a manual license. Replaces a manual license's name, description, vendor, SKU, cost, billing cycle, renewal "
+             "date and units, as editing it on the portal's licenses page does. Its assigned users are not changed (see `PUT "
+             "/v2/license/{id}/users`). - `companyId` must be the license's company: a license in another company is not found. "
+             '- Licenses imported by the Microsoft 365 sync…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -6769,17 +6809,17 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The license id.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: billingCycle, companyId*, cost, description, enabledUnits, name*, renewalDate, skuId, vendor '
-                   '(* = required)',
+           'desc': 'JSON object with fields: billingCycle, companyId*, cost, description, enabledUnits, name*, renewalDate, '
+                   'skuId, vendor (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_delete_v2_license_id',
   'method': 'DELETE',
   'path': '/v2/license/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a manual license. Deletes a manual license and removes it from every user that held it, as deleting it on the '
-             "portal's licenses page does. Licenses imported by the Microsoft 365 sync cannot be deleted (`409`); they go when the "
-             'subscription ends in Microsoft.',
+  'summary': 'Delete a manual license. Deletes a manual license and removes it from every user that held it, as deleting it on '
+             "the portal's licenses page does. Licenses imported by the Microsoft 365 sync cannot be deleted (`409`); they go "
+             'when the subscription ends in Microsoft.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -6804,25 +6844,25 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/license',
   'cls': 'write',
-  'summary': 'Add a manual license. Adds a license entered by hand to a company, as "Add license" on the portal\'s licenses page does: for '
-             'example a security or line-of-business product the Microsoft 365 sync does not know about. - `companyId` must be one of the '
-             "partner's client companies or the partner's own company. - The license's source is manual (`1`); `name` is also stored as "
-             'its friendl…',
+  'summary': 'Add a manual license. Adds a license entered by hand to a company, as "Add license" on the portal\'s licenses page '
+             'does: for example a security or line-of-business product the Microsoft 365 sync does not know about. - `companyId` '
+             "must be one of the partner's client companies or the partner's own company. - The license's source is manual "
+             '(`1`); `name` is also stored as its friendl…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: billingCycle, companyId*, cost, description, enabledUnits, name*, renewalDate, skuId, vendor '
-                   '(* = required)',
+           'desc': 'JSON object with fields: billingCycle, companyId*, cost, description, enabledUnits, name*, renewalDate, '
+                   'skuId, vendor (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_put_v2_license_id_users',
   'method': 'PUT',
   'path': '/v2/license/{id}/users',
   'cls': 'high_risk',
-  'summary': 'Set the users of a manual license. Replaces the users who hold a manual license: users not in `userIds` lose it and new ones '
-             "get it, as ticking licenses on users in the portal does. An empty list removes every assignment. A manual license's consumed "
-             "units are its number of assigned users. - Every id must be a (non-deleted) user of the license's company; otherwise the "
-             'response is `400`, namin…',
+  'summary': 'Set the users of a manual license. Replaces the users who hold a manual license: users not in `userIds` lose it '
+             'and new ones get it, as ticking licenses on users in the portal does. An empty list removes every assignment. A '
+             "manual license's consumed units are its number of assigned users. - Every id must be a (non-deleted) user of the "
+             "license's company; otherwise the response is `400`, namin…",
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -6847,10 +6887,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/userlicense',
   'cls': 'restricted_read',
-  'summary': 'List license assignments. Lists which users hold which licenses. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` '
-             'and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - every user assigned '
-             'a license: `$filter=licenseId eq 501`; - every license of a user: `$filter=userId eq '
-             "'5d2c1e4f-8a7b-4c3d-9e0f-1a2b3c4d5e6f'`; - every ass…",
+  'summary': 'List license assignments. Lists which users hold which licenses. Supports `$filter`, `$select`, `$orderby`, '
+             '`$top`, `$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For '
+             'example: - every user assigned a license: `$filter=licenseId eq 501`; - every license of a user: `$filter=userId '
+             "eq '5d2c1e4f-8a7b-4c3d-9e0f-1a2b3c4d5e6f'`; - every ass…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -6920,10 +6960,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/userlicense/$count',
   'cls': 'restricted_read',
-  'summary': 'Count license assignments. Lists which users hold which licenses. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` '
-             'and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For example: - every user assigned '
-             'a license: `$filter=licenseId eq 501`; - every license of a user: `$filter=userId eq '
-             "'5d2c1e4f-8a7b-4c3d-9e0f-1a2b3c4d5e6f'`; - every ass…",
+  'summary': 'Count license assignments. Lists which users hold which licenses. Supports `$filter`, `$select`, `$orderby`, '
+             '`$top`, `$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For '
+             'example: - every user assigned a license: `$filter=licenseId eq 501`; - every license of a user: `$filter=userId '
+             "eq '5d2c1e4f-8a7b-4c3d-9e0f-1a2b3c4d5e6f'`; - every ass…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -6939,10 +6979,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/media',
   'cls': 'restricted_read',
-  'summary': "List media items. Lists the files in the partner's media library (details only, not the file content). Supports `$filter`, "
-             '`$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; '
-             "follow `@odata.nextLink` for the rest). For example `$filter=startswith(contentType, 'image/')` or `$orderby=dateCreated "
-             'desc`. Deleted…',
+  'summary': "List media items. Lists the files in the partner's media library (details only, not the file content). Supports "
+             '`$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at '
+             "most 200 rows; follow `@odata.nextLink` for the rest). For example `$filter=startswith(contentType, 'image/')` or "
+             '`$orderby=dateCreated desc`. Deleted…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -7012,10 +7052,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/media/$count',
   'cls': 'restricted_read',
-  'summary': "Count media items. Lists the files in the partner's media library (details only, not the file content). Supports `$filter`, "
-             '`$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; '
-             "follow `@odata.nextLink` for the rest). For example `$filter=startswith(contentType, 'image/')` or `$orderby=dateCreated "
-             'desc`. Deleted…',
+  'summary': "Count media items. Lists the files in the partner's media library (details only, not the file content). Supports "
+             '`$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at '
+             "most 200 rows; follow `@odata.nextLink` for the rest). For example `$filter=startswith(contentType, 'image/')` or "
+             '`$orderby=dateCreated desc`. Deleted…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -7031,8 +7071,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/media/{id}',
   'cls': 'restricted_read',
-  'summary': 'Get a media item. Returns the details of one media library item by id, wrapped in the standard response envelope. The file '
-             'content is not returned. Deleted items are not found. To list or search media, use `GET /v2/odata/media`.',
+  'summary': 'Get a media item. Returns the details of one media library item by id, wrapped in the standard response envelope. '
+             'The file content is not returned. Deleted items are not found. To list or search media, use `GET /v2/odata/media`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7048,8 +7088,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/media/{id}',
   'cls': 'write',
-  'summary': 'Replace a media item. Replaces every field of a media item with the values in the request. When `data` is not empty, the '
-             "stored file is replaced with it. If storing the file fails, the item's fields are still updated and `400` is returned.",
+  'summary': 'Replace a media item. Replaces every field of a media item with the values in the request. When `data` is not '
+             "empty, the stored file is replaced with it. If storing the file fails, the item's fields are still updated and "
+             '`400` is returned.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7061,17 +7102,18 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': "The media item's id (`partnerMediaId`)."}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: contentType, data*, description, hash, height*, length*, originalName*, width* (* = required)',
+           'desc': 'JSON object with fields: contentType, data*, description, hash, height*, length*, originalName*, width* (* = '
+                   'required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_media_id',
   'method': 'PATCH',
   'path': '/v2/media/{id}',
   'cls': 'write',
-  'summary': 'Update a media item. Changes some fields of a media item with a JSON Patch document whose paths are fields of the media '
-             'request (for example `[{ "op": "replace", "path": "/description", "value": "New logo" }]`). Fields the patch does not touch '
-             'keep their values. When the patch changes `data`, the stored file is replaced; if storing it fails, the fields are still '
-             'updated and `40…',
+  'summary': 'Update a media item. Changes some fields of a media item with a JSON Patch document whose paths are fields of the '
+             'media request (for example `[{ "op": "replace", "path": "/description", "value": "New logo" }]`). Fields the patch '
+             'does not touch keep their values. When the patch changes `data`, the stored file is replaced; if storing it fails, '
+             'the fields are still updated and `40…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7087,8 +7129,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/media/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a media item. Marks a media item as deleted. It disappears from `GET /v2/odata/media` and can no longer be read or '
-             'changed through the API. The stored file is not removed.',
+  'summary': 'Delete a media item. Marks a media item as deleted. It disappears from `GET /v2/odata/media` and can no longer be '
+             'read or changed through the API. The stored file is not removed.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7104,23 +7146,25 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/media',
   'cls': 'write',
-  'summary': 'Create a media item. Adds a file to the media library from JSON, with the content base64-encoded in `data`. The size, width, '
-             'height, hash and content type are stored as sent; they are not read from the content. If storing the file fails, the media '
-             'item is not created. The `Location` header points at the new item. To upload a file directly, use `POST /v2/media/upload`.',
+  'summary': 'Create a media item. Adds a file to the media library from JSON, with the content base64-encoded in `data`. The '
+             'size, width, height, hash and content type are stored as sent; they are not read from the content. If storing the '
+             'file fails, the media item is not created. The `Location` header points at the new item. To upload a file '
+             'directly, use `POST /v2/media/upload`.',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: contentType, data*, description, hash, height*, length*, originalName*, width* (* = required)',
+           'desc': 'JSON object with fields: contentType, data*, description, hash, height*, length*, originalName*, width* (* = '
+                   'required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_menu',
   'method': 'GET',
   'path': '/v2/odata/menu',
   'cls': 'read',
-  'summary': "List menu items. Lists the portal menu items of the partner's companies. Supports `$filter`, `$select`, `$orderby`, `$top`, "
-             '`$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the '
-             'rest). For example `$filter=companyId eq 1042` or `$orderby=category,order`. `groups` and `tags` are comma-separated '
-             'strings. Delet…',
+  'summary': "List menu items. Lists the portal menu items of the partner's companies. Supports `$filter`, `$select`, "
+             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow '
+             '`@odata.nextLink` for the rest). For example `$filter=companyId eq 1042` or `$orderby=category,order`. `groups` '
+             'and `tags` are comma-separated strings. Delet…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -7190,10 +7234,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/menu/$count',
   'cls': 'read',
-  'summary': "Count menu items. Lists the portal menu items of the partner's companies. Supports `$filter`, `$select`, `$orderby`, `$top`, "
-             '`$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow `@odata.nextLink` for the '
-             'rest). For example `$filter=companyId eq 1042` or `$orderby=category,order`. `groups` and `tags` are comma-separated '
-             'strings. Delet…',
+  'summary': "Count menu items. Lists the portal menu items of the partner's companies. Supports `$filter`, `$select`, "
+             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow '
+             '`@odata.nextLink` for the rest). For example `$filter=companyId eq 1042` or `$orderby=category,order`. `groups` '
+             'and `tags` are comma-separated strings. Delet…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -7209,9 +7253,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/menu/{menuId}',
   'cls': 'read',
-  'summary': 'Get a menu item. Returns one portal menu item by id, with the names of any legacy user groups it is targeted at. The item is '
-             'returned as is, not wrapped in the standard response envelope. Deleted items are not found. To list or search menu items, '
-             'use `GET /v2/odata/menu`.',
+  'summary': 'Get a menu item. Returns one portal menu item by id, with the names of any legacy user groups it is targeted at. '
+             'The item is returned as is, not wrapped in the standard response envelope. Deleted items are not found. To list or '
+             'search menu items, use `GET /v2/odata/menu`.',
   'params': [{'py': 'menu_id',
               'wire': 'menuId',
               'loc': 'path',
@@ -7227,9 +7271,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/menu/{menuId}',
   'cls': 'write',
-  'summary': 'Replace a menu item. Replaces every editable field of a menu item with the values in the request; omitted optional fields '
-             "are cleared, and the `groups` list replaces the item's groups (omit it or send an empty list to remove them all). "
-             "`companyId` must match the item's company: a menu item cannot be moved.",
+  'summary': 'Replace a menu item. Replaces every editable field of a menu item with the values in the request; omitted optional '
+             "fields are cleared, and the `groups` list replaces the item's groups (omit it or send an empty list to remove them "
+             "all). `companyId` must match the item's company: a menu item cannot be moved.",
   'params': [{'py': 'menu_id',
               'wire': 'menuId',
               'loc': 'path',
@@ -7241,17 +7285,17 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': "The menu item's id (`companyMenuId`)."}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: applicationUserId, category*, color, companyId*, editRights*, groups, icon, iconColor, '
-                   'iconUrl, instructions, name*, order*, source, toolTip, url* (* = required)',
+           'desc': 'JSON object with fields: applicationUserId, category*, color, companyId*, editRights*, groups, icon, '
+                   'iconColor, iconUrl, instructions, name*, order*, source, toolTip, url* (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_menu_menu_id',
   'method': 'PATCH',
   'path': '/v2/menu/{menuId}',
   'cls': 'write',
-  'summary': 'Update a menu item. Changes some fields of a menu item with a JSON Patch document (`application/json-patch+json`) whose '
-             'paths are fields of the menu request (for example `[{ "op": "replace", "path": "/order", "value": 5 }]`). Fields the patch '
-             'does not touch keep their values, including `groups`. `companyId` cannot be changed.',
+  'summary': 'Update a menu item. Changes some fields of a menu item with a JSON Patch document (`application/json-patch+json`) '
+             'whose paths are fields of the menu request (for example `[{ "op": "replace", "path": "/order", "value": 5 }]`). '
+             'Fields the patch does not touch keep their values, including `groups`. `companyId` cannot be changed.',
   'params': [{'py': 'menu_id',
               'wire': 'menuId',
               'loc': 'path',
@@ -7267,8 +7311,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/menu/{menuId}',
   'cls': 'high_risk',
-  'summary': 'Delete a menu item. Marks a menu item (and its user-group targeting) as deleted. It disappears from the portal and from `GET '
-             '/v2/odata/menu`, and can no longer be read or changed through the API.',
+  'summary': 'Delete a menu item. Marks a menu item (and its user-group targeting) as deleted. It disappears from the portal and '
+             'from `GET /v2/odata/menu`, and can no longer be read or changed through the API.',
   'params': [{'py': 'menu_id',
               'wire': 'menuId',
               'loc': 'path',
@@ -7285,24 +7329,24 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/menu',
   'cls': 'write',
   'summary': 'Create a menu item. Creates a portal menu item for a company. `companyId` must be an existing company. Set '
-             "`applicationUserId` to an empty string to show the item to every user of the company, or to a user's id for a personal item. "
-             'The item is created directly (not from a template pack). The created item is returned as is, not wrapped in the standard '
-             'response envelope, and the…',
+             "`applicationUserId` to an empty string to show the item to every user of the company, or to a user's id for a "
+             'personal item. The item is created directly (not from a template pack). The created item is returned as is, not '
+             'wrapped in the standard response envelope, and the…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: applicationUserId, category*, color, companyId*, editRights*, groups, icon, iconColor, '
-                   'iconUrl, instructions, name*, order*, source, toolTip, url* (* = required)',
+           'desc': 'JSON object with fields: applicationUserId, category*, color, companyId*, editRights*, groups, icon, '
+                   'iconColor, iconUrl, instructions, name*, order*, source, toolTip, url* (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_message',
   'method': 'GET',
   'path': '/v2/odata/message',
   'cls': 'restricted_read',
-  'summary': "List messages. Lists the messages (portal announcements) of the partner's companies. Supports `$filter`, `$select`, "
-             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For '
-             "example: - one company's messages, newest first: `$filter=companyId eq 42&$orderby=datePublished desc`; - messages "
-             'restricted to a role:…',
+  'summary': "List messages. Lists the messages (portal announcements) of the partner's companies. Supports `$filter`, "
+             '`$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` '
+             "for the rest). For example: - one company's messages, newest first: `$filter=companyId eq "
+             '42&$orderby=datePublished desc`; - messages restricted to a role:…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -7372,10 +7416,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/message/$count',
   'cls': 'restricted_read',
-  'summary': "Count messages. Lists the messages (portal announcements) of the partner's companies. Supports `$filter`, `$select`, "
-             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` for the rest). For '
-             "example: - one company's messages, newest first: `$filter=companyId eq 42&$orderby=datePublished desc`; - messages "
-             'restricted to a role:…',
+  'summary': "Count messages. Lists the messages (portal announcements) of the partner's companies. Supports `$filter`, "
+             '`$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (follow `@odata.nextLink` '
+             "for the rest). For example: - one company's messages, newest first: `$filter=companyId eq "
+             '42&$orderby=datePublished desc`; - messages restricted to a role:…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -7391,10 +7435,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/message/{id}',
   'cls': 'restricted_read',
-  'summary': 'Get a message. Returns one company message with its tags, the ids of the roles it is targeted to (empty means every role) '
-             'and its attachments. Each attachment carries a download link that expires after 24 hours; read the message again for a fresh '
-             'link. The body is returned as stored, with variable tokens (such as `@CompanyName`) unreplaced. View tokens and internal '
-             'settin…',
+  'summary': 'Get a message. Returns one company message with its tags, the ids of the roles it is targeted to (empty means '
+             'every role) and its attachments. Each attachment carries a download link that expires after 24 hours; read the '
+             'message again for a fresh link. The body is returned as stored, with variable tokens (such as `@CompanyName`) '
+             'unreplaced. View tokens and internal settin…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7419,10 +7463,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/message/{id}',
   'cls': 'high_risk',
-  'summary': "Update a message. Replaces the message's subject, category, author, body, priority and flags, as saving it in the portal "
-             'does, with the same body check (at most 100,000 characters, no embedded base64 PNG image). - `companyId` must be the '
-             "message's company: a message in another company is not found and is not changed. - `tags` replaces the tags; omitted or "
-             '`null` keeps them.…',
+  'summary': "Update a message. Replaces the message's subject, category, author, body, priority and flags, as saving it in the "
+             'portal does, with the same body check (at most 100,000 characters, no embedded base64 PNG image). - `companyId` '
+             "must be the message's company: a message in another company is not found and is not changed. - `tags` replaces the "
+             'tags; omitted or `null` keeps them.…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7434,18 +7478,18 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The message id.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: author*, body*, category*, companyId*, datePublished, includeInDigest, isPartnerManaged, '
-                   'priority, roleIds, sendAsBroadcast, showAsAlert, subject*, tags (* = required)',
+           'desc': 'JSON object with fields: author*, body*, category*, companyId*, datePublished, includeInDigest, '
+                   'isPartnerManaged, priority, roleIds, sendAsBroadcast, showAsAlert, subject*, tags (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_message_id',
   'method': 'PATCH',
   'path': '/v2/message/{id}',
   'cls': 'high_risk',
-  'summary': "Patch a message. Applies a JSON Patch document to the message's fields (the fields of the `PUT /v2/message/{id}` body), for "
-             'example `[{ "op": "replace", "path": "/priority", "value": 20 }]` or `[{ "op": "replace", "path": "/roleIds", "value": ["3"] '
-             '}]`. The document starts from the message as stored (`roleIds` and `tags` as they are now, `sendAsBroadcast` false), and the '
-             'sa…',
+  'summary': "Patch a message. Applies a JSON Patch document to the message's fields (the fields of the `PUT /v2/message/{id}` "
+             'body), for example `[{ "op": "replace", "path": "/priority", "value": 20 }]` or `[{ "op": "replace", "path": '
+             '"/roleIds", "value": ["3"] }]`. The document starts from the message as stored (`roleIds` and `tags` as they are '
+             'now, `sendAsBroadcast` false), and the sa…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7470,8 +7514,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/message/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a message. Soft-deletes the message and removes its role targeting, as deleting it in the portal does: it is no '
-             'longer listed or shown, and a later template pack publish does not bring it back.',
+  'summary': 'Delete a message. Soft-deletes the message and removes its role targeting, as deleting it in the portal does: it '
+             'is no longer listed or shown, and a later template pack publish does not bring it back.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7489,31 +7533,32 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Optional. When given, the message must belong to this company or the response is `404` and nothing is deleted.'}],
+              'desc': 'Optional. When given, the message must belong to this company or the response is `404` and nothing is '
+                      'deleted.'}],
   'body': None,
   'oid': ''},
  {'name': 'cloudradial_post_v2_message',
   'method': 'POST',
   'path': '/v2/message',
   'cls': 'high_risk',
-  'summary': "Create a message. Creates a message for a company through the same service the portal's message editor uses, so the body "
-             'check, tag handling and role targeting are identical. - The body may be at most 100,000 characters and may not contain an '
-             'embedded (base64) PNG image; otherwise the response is `400` and nothing is stored. - `roleIds` targets the message to roles '
-             '(through…',
+  'summary': "Create a message. Creates a message for a company through the same service the portal's message editor uses, so "
+             'the body check, tag handling and role targeting are identical. - The body may be at most 100,000 characters and '
+             'may not contain an embedded (base64) PNG image; otherwise the response is `400` and nothing is stored. - `roleIds` '
+             'targets the message to roles (through…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: author*, body*, category*, companyId*, datePublished, includeInDigest, isPartnerManaged, '
-                   'priority, roleIds, sendAsBroadcast, showAsAlert, subject*, tags (* = required)',
+           'desc': 'JSON object with fields: author*, body*, category*, companyId*, datePublished, includeInDigest, '
+                   'isPartnerManaged, priority, roleIds, sendAsBroadcast, showAsAlert, subject*, tags (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_delete_v2_message_id_attachment_attachment_id',
   'method': 'DELETE',
   'path': '/v2/message/{id}/attachment/{attachmentId}',
   'cls': 'high_risk',
-  'summary': "Remove an attachment from a message. Removes one file from the message, as removing it in the portal's message editor does. "
-             "The message's other attachments are kept. Download links already handed out stop being listed but keep working until they "
-             'expire.',
+  'summary': "Remove an attachment from a message. Removes one file from the message, as removing it in the portal's message "
+             "editor does. The message's other attachments are kept. Download links already handed out stop being listed but "
+             'keep working until they expire.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7547,10 +7592,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/m365/tenant',
   'cls': 'restricted_read',
-  'summary': "List Microsoft tenants. Lists the partner's linked Microsoft tenants, as the portal's Microsoft tenants list shows them: the "
-             "tenants of the partner's own Microsoft partner relationship that are not deleted, ordered by name. Each carries its domain, "
-             'Microsoft tenant id, contract type, the company it is linked to, the licensed user count and its Secure Score with the '
-             'maximum. Data f…',
+  'summary': "List Microsoft tenants. Lists the partner's linked Microsoft tenants, as the portal's Microsoft tenants list shows "
+             "them: the tenants of the partner's own Microsoft partner relationship that are not deleted, ordered by name. Each "
+             'carries its domain, Microsoft tenant id, contract type, the company it is linked to, the licensed user count and '
+             'its Secure Score with the maximum. Data f…',
   'params': [],
   'body': None,
   'oid': ''},
@@ -7558,10 +7603,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/m365/tenant/{tenantId}/securescore',
   'cls': 'restricted_read',
-  'summary': "Get a tenant's Secure Score controls. Returns the tenant's Secure Score improvement actions (controls), each with its score, "
-             "maximum, rank, service and Microsoft's remediation guidance, as the portal's Secure Score view shows them. Data freshness: "
-             'the controls come from the cache the daily Secure Score sync writes, which is used for 7 days. When the sync has not stored '
-             'a score and its control p…',
+  'summary': "Get a tenant's Secure Score controls. Returns the tenant's Secure Score improvement actions (controls), each with "
+             "its score, maximum, rank, service and Microsoft's remediation guidance, as the portal's Secure Score view shows "
+             'them. Data freshness: the controls come from the cache the daily Secure Score sync writes, which is used for 7 '
+             'days. When the sync has not stored a score and its control p…',
   'params': [{'py': 'tenant_id',
               'wire': 'tenantId',
               'loc': 'path',
@@ -7577,10 +7622,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/m365/company/{companyId}/group',
   'cls': 'restricted_read',
-  'summary': "List a company's M365 groups. Lists the company's Microsoft 365 groups as the last scheduled user sync stored them, ordered "
-             "by display name, with each group's member count and whether it is excluded from sync. The company may be one of the "
-             "partner's client companies or the partner's own company. Read-only: exclusions are changed in the portal, and this call "
-             'never starts a sync or calls…',
+  'summary': "List a company's M365 groups. Lists the company's Microsoft 365 groups as the last scheduled user sync stored "
+             "them, ordered by display name, with each group's member count and whether it is excluded from sync. The company "
+             "may be one of the partner's client companies or the partner's own company. Read-only: exclusions are changed in "
+             'the portal, and this call never starts a sync or calls…',
   'params': [{'py': 'company_id',
               'wire': 'companyId',
               'loc': 'path',
@@ -7596,10 +7641,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/m365/company/{companyId}/role',
   'cls': 'restricted_read',
-  'summary': "List a company's M365 admin roles. Lists the directory (admin) roles of the company's Microsoft tenant, as the last "
-             'scheduled sync stored them, ordered by name, each with the users who hold it. A holder who is also a synced portal user '
-             "carries that user's id. Roles nobody holds are listed with no members. The company may be one of the partner's client "
-             "companies or the partner's own company.…",
+  'summary': "List a company's M365 admin roles. Lists the directory (admin) roles of the company's Microsoft tenant, as the "
+             'last scheduled sync stored them, ordered by name, each with the users who hold it. A holder who is also a synced '
+             "portal user carries that user's id. Roles nobody holds are listed with no members. The company may be one of the "
+             "partner's client companies or the partner's own company.…",
   'params': [{'py': 'company_id',
               'wire': 'companyId',
               'loc': 'path',
@@ -7616,9 +7661,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/odata/$metadata',
   'cls': 'read',
   'summary': 'Get the OData metadata document. Returns the CSDL metadata document (XML) describing every OData entity set under '
-             '`/v2/odata`: each entity type with its properties, their types and keys, and the navigation properties that can be used with '
-             '`$expand`. OData client generators read this document to build a typed client. The document is the same for every partner. '
-             'For the CSDL JSON format, add…',
+             '`/v2/odata`: each entity type with its properties, their types and keys, and the navigation properties that can be '
+             'used with `$expand`. OData client generators read this document to build a typed client. The document is the same '
+             'for every partner. For the CSDL JSON format, add…',
   'params': [{'py': 'format',
               'wire': '$format',
               'loc': 'query',
@@ -7627,16 +7672,16 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'item': None,
               'enum': ['xml', 'json'],
               'csv': False,
-              'desc': '`json` returns the CSDL JSON metadata document; leave it out (or send `xml`) for CSDL XML. An `Accept` header does '
-                      'not change the format.'}],
+              'desc': '`json` returns the CSDL JSON metadata document; leave it out (or send `xml`) for CSDL XML. An `Accept` '
+                      'header does not change the format.'}],
   'body': None,
   'oid': 'v2/odata/$metadata'},
  {'name': 'cloudradial_v2_odata',
   'method': 'GET',
   'path': '/v2/odata',
   'cls': 'read',
-  'summary': 'List the OData entity sets. Returns the OData service document: the name and relative URL of every entity set that can be '
-             'queried under `/v2/odata` (for example `Company`, which is queried at `GET /v2/odata/Company`). Use `GET '
+  'summary': 'List the OData entity sets. Returns the OData service document: the name and relative URL of every entity set that '
+             'can be queried under `/v2/odata` (for example `Company`, which is queried at `GET /v2/odata/Company`). Use `GET '
              '/v2/odata/$metadata` for the fields of each set.',
   'params': [],
   'body': None,
@@ -7645,10 +7690,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/policy',
   'cls': 'restricted_read',
-  'summary': "List policies. Lists the policies of the partner's companies with their latest results. Supports `$filter`, `$select`, "
-             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 policies; follow '
-             "`@odata.nextLink` for the rest). For example: - one company's policies: `$filter=companyId eq 42`; - every failing policy: "
-             '`$filter=isCo…',
+  'summary': "List policies. Lists the policies of the partner's companies with their latest results. Supports `$filter`, "
+             '`$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 '
+             "policies; follow `@odata.nextLink` for the rest). For example: - one company's policies: `$filter=companyId eq "
+             '42`; - every failing policy: `$filter=isCo…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -7718,10 +7763,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/policy/$count',
   'cls': 'restricted_read',
-  'summary': "Count policies. Lists the policies of the partner's companies with their latest results. Supports `$filter`, `$select`, "
-             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 policies; follow '
-             "`@odata.nextLink` for the rest). For example: - one company's policies: `$filter=companyId eq 42`; - every failing policy: "
-             '`$filter=isCo…',
+  'summary': "Count policies. Lists the policies of the partner's companies with their latest results. Supports `$filter`, "
+             '`$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 '
+             "policies; follow `@odata.nextLink` for the rest). For example: - one company's policies: `$filter=companyId eq "
+             '42`; - every failing policy: `$filter=isCo…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -7738,9 +7783,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/policy/{id}',
   'cls': 'restricted_read',
   'summary': 'Get a policy. Returns one company policy with its latest results (`totalItems`, `complianceCount`, `allowance`, '
-             "`isCompliant`, `riskScore`). Results are written by the scheduled daily policy job (or the portal's sync); reading a policy "
-             'never re-evaluates it. Webhook URLs are never returned; each is reported only as `...Configured`. Deleted policies are not '
-             'found. To list…',
+             "`isCompliant`, `riskScore`). Results are written by the scheduled daily policy job (or the portal's sync); reading "
+             'a policy never re-evaluates it. Webhook URLs are never returned; each is reported only as `...Configured`. Deleted '
+             'policies are not found. To list…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7765,10 +7810,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/policy/{id}',
   'cls': 'write',
-  'summary': "Update a policy. Replaces the policy's settings, as saving it in the portal does. Every field is replaced except: - the "
-             'webhook URLs: an omitted or `null` webhook keeps its current value, `""` clears it; - `platformType` and `enclosureType`: '
-             '`null` keeps the current value; - the results (`totalItems`, `complianceCount`, `allowance`), which only evaluation and '
-             'exception igno…',
+  'summary': "Update a policy. Replaces the policy's settings, as saving it in the portal does. Every field is replaced except: "
+             '- the webhook URLs: an omitted or `null` webhook keeps its current value, `""` clears it; - `platformType` and '
+             '`enclosureType`: `null` keeps the current value; - the results (`totalItems`, `complianceCount`, `allowance`), '
+             'which only evaluation and exception igno…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7780,21 +7825,21 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The policy id.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: alwaysSendAlert, companyId*, description, emailNoticeList, enclosureType, estimatedTime, '
-                   'flowPartnerWebhook, isPartnerManaged, isSendToPsa, jsonPartnerWebhook, name*, parameters, partnerEmailList, '
-                   'plannerCategoryId, platformType, policy*, psaBoard, psaCategory, psaItem, psaPriority, psaSource, psaStatus, '
-                   'psaSubType, psaType, recommendation, scoreOccurence, scoringMethod, slackPartnerWebhook, slackWebhook, '
-                   'teamsPartnerWebhook, teamsWebhook, type* (* = required)',
+           'desc': 'JSON object with fields: alwaysSendAlert, companyId*, description, emailNoticeList, enclosureType, '
+                   'estimatedTime, flowPartnerWebhook, isPartnerManaged, isSendToPsa, jsonPartnerWebhook, name*, parameters, '
+                   'partnerEmailList, plannerCategoryId, platformType, policy*, psaBoard, psaCategory, psaItem, psaPriority, '
+                   'psaSource, psaStatus, psaSubType, psaType, recommendation, scoreOccurence, scoringMethod, '
+                   'slackPartnerWebhook, slackWebhook, teamsPartnerWebhook, teamsWebhook, type* (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_policy_id',
   'method': 'PATCH',
   'path': '/v2/policy/{id}',
   'cls': 'write',
-  'summary': "Patch a policy. Applies a JSON Patch document to the policy's settings (the fields of the `PUT /v2/policy/{id}` body), for "
-             'example `[{ "op": "replace", "path": "/parameters", "value": "60" }]`. The same rules apply as on update. Webhook URLs read '
-             'as `null` in the patch (they are never readable): `replace` one with a URL to set it or with `""` to clear it. `companyId`, '
-             '`typ…',
+  'summary': "Patch a policy. Applies a JSON Patch document to the policy's settings (the fields of the `PUT /v2/policy/{id}` "
+             'body), for example `[{ "op": "replace", "path": "/parameters", "value": "60" }]`. The same rules apply as on '
+             'update. Webhook URLs read as `null` in the patch (they are never readable): `replace` one with a URL to set it or '
+             'with `""` to clear it. `companyId`, `typ…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7819,8 +7864,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/policy/{id}',
   'cls': 'high_risk',
-  'summary': "Delete a policy. Deletes a policy with the portal's rule: a subscribed policy (published from a partner template pack) is "
-             'soft-deleted, so the next publish does not bring it back; any other policy is removed. Its exceptions are no longer listed.',
+  'summary': "Delete a policy. Deletes a policy with the portal's rule: a subscribed policy (published from a partner template "
+             'pack) is soft-deleted, so the next publish does not bring it back; any other policy is removed. Its exceptions are '
+             'no longer listed.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7845,28 +7891,28 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/policy',
   'cls': 'write',
-  'summary': "Create a policy. Creates a policy for a company through the same service the portal's policy editor uses: - `type` and "
-             '`policy` must be a test the product offers, and `policy` must belong to `type`. - The policy starts with no results '
-             '(`totalItems`, `complianceCount` and `allowance` are 0). **It is not evaluated now**: no job is started, and its results '
-             'appear after the nex…',
+  'summary': "Create a policy. Creates a policy for a company through the same service the portal's policy editor uses: - `type` "
+             'and `policy` must be a test the product offers, and `policy` must belong to `type`. - The policy starts with no '
+             'results (`totalItems`, `complianceCount` and `allowance` are 0). **It is not evaluated now**: no job is started, '
+             'and its results appear after the nex…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: alwaysSendAlert, companyId*, description, emailNoticeList, enclosureType, estimatedTime, '
-                   'flowPartnerWebhook, isPartnerManaged, isSendToPsa, jsonPartnerWebhook, name*, parameters, partnerEmailList, '
-                   'plannerCategoryId, platformType, policy*, psaBoard, psaCategory, psaItem, psaPriority, psaSource, psaStatus, '
-                   'psaSubType, psaType, recommendation, scoreOccurence, scoringMethod, slackPartnerWebhook, slackWebhook, '
-                   'teamsPartnerWebhook, teamsWebhook, type* (* = required)',
+           'desc': 'JSON object with fields: alwaysSendAlert, companyId*, description, emailNoticeList, enclosureType, '
+                   'estimatedTime, flowPartnerWebhook, isPartnerManaged, isSendToPsa, jsonPartnerWebhook, name*, parameters, '
+                   'partnerEmailList, plannerCategoryId, platformType, policy*, psaBoard, psaCategory, psaItem, psaPriority, '
+                   'psaSource, psaStatus, psaSubType, psaType, recommendation, scoreOccurence, scoringMethod, '
+                   'slackPartnerWebhook, slackWebhook, teamsPartnerWebhook, teamsWebhook, type* (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_get_v2_policy_review',
   'method': 'GET',
   'path': '/v2/policy/review',
   'cls': 'restricted_read',
-  'summary': "Get a company's policy review. Returns the company's policy review, the risk summary the portal's review screen shows: one "
-             "entry per policy category, in category order, with the category's risk score and its policies that have failing items (by "
-             "name). Uncategorized policies and policies with no failing items are left out. The review is built from the policies' latest "
-             'results; it does not…',
+  'summary': "Get a company's policy review. Returns the company's policy review, the risk summary the portal's review screen "
+             "shows: one entry per policy category, in category order, with the category's risk score and its policies that have "
+             'failing items (by name). Uncategorized policies and policies with no failing items are left out. The review is '
+             "built from the policies' latest results; it does not…",
   'params': [{'py': 'company_id',
               'wire': 'companyId',
               'loc': 'query',
@@ -7882,10 +7928,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/policy/{id}/exception',
   'cls': 'restricted_read',
-  'summary': "List a policy's exceptions. Lists every failing item recorded for the policy at its last evaluation, one entry per item, by "
-             'description. Each says whether it is ignored. Items whose object has since been deleted are left out. The list changes only '
-             'when the policy is evaluated (scheduled daily job or portal sync). Unlike the portal, which groups application exceptions by '
-             'application na…',
+  'summary': "List a policy's exceptions. Lists every failing item recorded for the policy at its last evaluation, one entry per "
+             'item, by description. Each says whether it is ignored. Items whose object has since been deleted are left out. The '
+             'list changes only when the policy is evaluated (scheduled daily job or portal sync). Unlike the portal, which '
+             'groups application exceptions by application na…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7910,10 +7956,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/policy/{id}/exception/{exceptionId}/ignore',
   'cls': 'high_risk',
-  'summary': "Ignore a policy exception. Ignores one failing item of the policy, as the portal's ignore toggle does: the item is ignored "
-             "indefinitely (`ignoreUntil` 2099-01-01) and the policy's `allowance` goes up by one, so the item no longer counts against "
-             'compliance. - **Idempotent**: ignoring an exception that is already ignored changes nothing (`changed: false`); the '
-             'allowance goes up by exac…',
+  'summary': "Ignore a policy exception. Ignores one failing item of the policy, as the portal's ignore toggle does: the item is "
+             "ignored indefinitely (`ignoreUntil` 2099-01-01) and the policy's `allowance` goes up by one, so the item no longer "
+             'counts against compliance. - **Idempotent**: ignoring an exception that is already ignored changes nothing '
+             '(`changed: false`); the allowance goes up by exac…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7948,9 +7994,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/policy/{id}/exception/{exceptionId}/unignore',
   'cls': 'high_risk',
   'summary': "Un-ignore a policy exception. Stops ignoring one failing item of the policy, as the portal's ignore toggle does: "
-             "`ignoreUntil` is cleared and the policy's `allowance` goes down by one, so the item counts against compliance again. - "
-             '**Idempotent**: un-ignoring an exception that is not ignored changes nothing (`changed: false`). - The exception must belong '
-             'to this policy; an id from anoth…',
+             "`ignoreUntil` is cleared and the policy's `allowance` goes down by one, so the item counts against compliance "
+             'again. - **Idempotent**: un-ignoring an exception that is not ignored changes nothing (`changed: false`). - The '
+             'exception must belong to this policy; an id from anoth…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -7984,10 +8030,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/product',
   'cls': 'restricted_read',
-  'summary': "List products. Lists the planner (technology roadmap) items of the partner's companies: products and projects that are "
-             'installed, proposed or scheduled for a company, with their status, priority, pricing and time estimates. Tags are not '
-             'included; read one item with `GET /v2/product/{id}` for its tags. Supports `$filter` (for example `companyId eq 42 and '
-             'isActive eq true`)…',
+  'summary': "List products. Lists the planner (technology roadmap) items of the partner's companies: products and projects that "
+             'are installed, proposed or scheduled for a company, with their status, priority, pricing and time estimates. Tags '
+             'are not included; read one item with `GET /v2/product/{id}` for its tags. Supports `$filter` (for example '
+             '`companyId eq 42 and isActive eq true`)…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -8057,10 +8103,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/product/$count',
   'cls': 'restricted_read',
-  'summary': "Count products. Lists the planner (technology roadmap) items of the partner's companies: products and projects that are "
-             'installed, proposed or scheduled for a company, with their status, priority, pricing and time estimates. Tags are not '
-             'included; read one item with `GET /v2/product/{id}` for its tags. Supports `$filter` (for example `companyId eq 42 and '
-             'isActive eq true`)…',
+  'summary': "Count products. Lists the planner (technology roadmap) items of the partner's companies: products and projects "
+             'that are installed, proposed or scheduled for a company, with their status, priority, pricing and time estimates. '
+             'Tags are not included; read one item with `GET /v2/product/{id}` for its tags. Supports `$filter` (for example '
+             '`companyId eq 42 and isActive eq true`)…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -8076,9 +8122,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/product/{id}',
   'cls': 'restricted_read',
-  'summary': "Get a product. Returns one planner (technology roadmap) item of any of the partner's companies, with its status, priority, "
-             'schedule, pricing, time estimates and tags. Deleted items are not found. To list or search items, use `GET '
-             '/v2/odata/product`.',
+  'summary': "Get a product. Returns one planner (technology roadmap) item of any of the partner's companies, with its status, "
+             'priority, schedule, pricing, time estimates and tags. Deleted items are not found. To list or search items, use '
+             '`GET /v2/odata/product`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8094,9 +8140,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/product/{id}',
   'cls': 'write',
-  'summary': 'Replace a product. Replaces every field of the planner item and replaces its tags with `tags` (send the full list; an empty '
-             "list removes them). `companyId` must be the item's company; it cannot be changed. `categoryData` creates or updates a "
-             'planner category and files the item under it, as on create.',
+  'summary': 'Replace a product. Replaces every field of the planner item and replaces its tags with `tags` (send the full list; '
+             "an empty list removes them). `companyId` must be the item's company; it cannot be changed. `categoryData` creates "
+             'or updates a planner category and files the item under it, as on create.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8108,21 +8154,22 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The product id (`productId`).'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: assessmentKey, assessmentQuestionKey, assigned, body*, category*, categoryData, clientLabel, '
-                   'companyId*, currentlyInstalled, datePublished*, editRights, estimatedDaysDuration, estimatedEndDate, estimatedStaff, '
-                   'estimatedStartDate, estimatedTotalHours, installDate, isActive, isClientVisible, isFavorite, isFrontPage, isRequired*, '
-                   'isShowClientLabel, isShowEstimated, isShowPrice*, monthlyUnitCost, monthlyUnitPrice, monthlyUnits, notes, order, '
-                   'priority, productCategoryId*, productCode, productType, projectUnitCost, projectUnitPrice, projectUnits, '
-                   'psaOpportunityKey, psaProjectKey, psaSalesOrderKey … (* = required)',
+           'desc': 'JSON object with fields: assessmentKey, assessmentQuestionKey, assigned, body*, category*, categoryData, '
+                   'clientLabel, companyId*, currentlyInstalled, datePublished*, editRights, estimatedDaysDuration, '
+                   'estimatedEndDate, estimatedStaff, estimatedStartDate, estimatedTotalHours, installDate, isActive, '
+                   'isClientVisible, isFavorite, isFrontPage, isRequired*, isShowClientLabel, isShowEstimated, isShowPrice*, '
+                   'monthlyUnitCost, monthlyUnitPrice, monthlyUnits, notes, order, priority, productCategoryId*, productCode, '
+                   'productType, projectUnitCost, projectUnitPrice, projectUnits, psaOpportunityKey, psaProjectKey, '
+                   'psaSalesOrderKey … (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_product_id',
   'method': 'PATCH',
   'path': '/v2/product/{id}',
   'cls': 'write',
-  'summary': 'Update a product. Applies a JSON Patch document (RFC 6902) to the item\'s `ProductRequest` fields, for example `[{ "op": '
-             '"replace", "path": "/status", "value": 30 }]`. Tags can be patched through `/tags`; the item\'s tags are rewritten from the '
-             'result. `/companyId` cannot be changed, and `categoryData` is ignored.',
+  'summary': "Update a product. Applies a JSON Patch document (RFC 6902) to the item's `ProductRequest` fields, for example `[{ "
+             '"op": "replace", "path": "/status", "value": 30 }]`. Tags can be patched through `/tags`; the item\'s tags are '
+             'rewritten from the result. `/companyId` cannot be changed, and `categoryData` is ignored.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8155,19 +8202,20 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/product',
   'cls': 'write',
-  'summary': 'Create a product. Adds a planner (technology roadmap) item to the company in `companyId`, with its tags. - `categoryData` '
-             "creates a planner category (or, with `categoryData.productCategoryId`, updates an existing one of the company's partner) and "
-             'files the item under it, overriding `productCategoryId`. - Tags are trimmed and de-duplicated; empty tags are skipped. - A '
-             'new `vi…',
+  'summary': 'Create a product. Adds a planner (technology roadmap) item to the company in `companyId`, with its tags. - '
+             '`categoryData` creates a planner category (or, with `categoryData.productCategoryId`, updates an existing one of '
+             "the company's partner) and files the item under it, overriding `productCategoryId`. - Tags are trimmed and "
+             'de-duplicated; empty tags are skipped. - A new `vi…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: assessmentKey, assessmentQuestionKey, assigned, body*, category*, categoryData, clientLabel, '
-                   'companyId*, currentlyInstalled, datePublished*, editRights, estimatedDaysDuration, estimatedEndDate, estimatedStaff, '
-                   'estimatedStartDate, estimatedTotalHours, installDate, isActive, isClientVisible, isFavorite, isFrontPage, isRequired*, '
-                   'isShowClientLabel, isShowEstimated, isShowPrice*, monthlyUnitCost, monthlyUnitPrice, monthlyUnits, notes, order, '
-                   'priority, productCategoryId*, productCode, productType, projectUnitCost, projectUnitPrice, projectUnits, '
-                   'psaOpportunityKey, psaProjectKey, psaSalesOrderKey … (* = required)',
+           'desc': 'JSON object with fields: assessmentKey, assessmentQuestionKey, assigned, body*, category*, categoryData, '
+                   'clientLabel, companyId*, currentlyInstalled, datePublished*, editRights, estimatedDaysDuration, '
+                   'estimatedEndDate, estimatedStaff, estimatedStartDate, estimatedTotalHours, installDate, isActive, '
+                   'isClientVisible, isFavorite, isFrontPage, isRequired*, isShowClientLabel, isShowEstimated, isShowPrice*, '
+                   'monthlyUnitCost, monthlyUnitPrice, monthlyUnits, notes, order, priority, productCategoryId*, productCode, '
+                   'productType, projectUnitCost, projectUnitPrice, projectUnits, psaOpportunityKey, psaProjectKey, '
+                   'psaSalesOrderKey … (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_quickstart',
@@ -8175,9 +8223,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/odata/quickstart',
   'cls': 'restricted_read',
   'summary': "List quickstarts. Lists the quickstarts of the partner's companies. Supports `$filter`, `$select`, `$orderby`, "
-             '`$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow '
-             "`@odata.nextLink` for the rest). For example `$filter=companyId eq 1042` or `$filter=category eq 'Email'`. Deleted "
-             'quickstarts are not listed. T…',
+             '`$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; '
+             "follow `@odata.nextLink` for the rest). For example `$filter=companyId eq 1042` or `$filter=category eq 'Email'`. "
+             'Deleted quickstarts are not listed. T…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -8248,9 +8296,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/odata/quickstart/$count',
   'cls': 'restricted_read',
   'summary': "Count quickstarts. Lists the quickstarts of the partner's companies. Supports `$filter`, `$select`, `$orderby`, "
-             '`$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; follow '
-             "`@odata.nextLink` for the rest). For example `$filter=companyId eq 1042` or `$filter=category eq 'Email'`. Deleted "
-             'quickstarts are not listed. T…',
+             '`$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at most 200 rows; '
+             "follow `@odata.nextLink` for the rest). For example `$filter=companyId eq 1042` or `$filter=category eq 'Email'`. "
+             'Deleted quickstarts are not listed. T…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -8266,8 +8314,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/quickstart/{quickstartId}',
   'cls': 'restricted_read',
-  'summary': 'Get a quickstart. Returns one quickstart by id. The quickstart is returned as is, not wrapped in the standard response '
-             'envelope. Deleted quickstarts are not found. To list or search quickstarts, use `GET /v2/odata/quickstart`.',
+  'summary': 'Get a quickstart. Returns one quickstart by id. The quickstart is returned as is, not wrapped in the standard '
+             'response envelope. Deleted quickstarts are not found. To list or search quickstarts, use `GET '
+             '/v2/odata/quickstart`.',
   'params': [{'py': 'quickstart_id',
               'wire': 'quickstartId',
               'loc': 'path',
@@ -8283,9 +8332,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/quickstart/{quickstartId}',
   'cls': 'write',
-  'summary': 'Replace a quickstart. Replaces every editable field of a quickstart with the values in the request; omitted optional fields '
-             'are cleared. The text and file rules of `POST /v2/quickstart` apply. `companyId` is required by the request model but '
-             'ignored: a quickstart cannot be moved to another company.',
+  'summary': 'Replace a quickstart. Replaces every editable field of a quickstart with the values in the request; omitted '
+             'optional fields are cleared. The text and file rules of `POST /v2/quickstart` apply. `companyId` is required by '
+             'the request model but ignored: a quickstart cannot be moved to another company.',
   'params': [{'py': 'quickstart_id',
               'wire': 'quickstartId',
               'loc': 'path',
@@ -8297,18 +8346,18 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': "The quickstart's id (`quickstartId`)."}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: body, category*, companyId*, contentType, datePublished*, description*, icon*, iconColor*, '
-                   'iconUrl, isFavorite, isText*, length, subject* (* = required)',
+           'desc': 'JSON object with fields: body, category*, companyId*, contentType, datePublished*, description*, icon*, '
+                   'iconColor*, iconUrl, isFavorite, isText*, length, subject* (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_quickstart_quickstart_id',
   'method': 'PATCH',
   'path': '/v2/quickstart/{quickstartId}',
   'cls': 'write',
-  'summary': 'Update a quickstart. Changes some fields of a quickstart with a JSON Patch document whose paths are fields of the quickstart '
-             'request (for example `[{ "op": "replace", "path": "/subject", "value": "Outlook on iOS" }]`). Fields the patch does not '
-             'touch keep their values. `companyId` cannot be changed: a patch that sets it to a different company is rejected with `400` '
-             'and nothing…',
+  'summary': 'Update a quickstart. Changes some fields of a quickstart with a JSON Patch document whose paths are fields of the '
+             'quickstart request (for example `[{ "op": "replace", "path": "/subject", "value": "Outlook on iOS" }]`). Fields '
+             'the patch does not touch keep their values. `companyId` cannot be changed: a patch that sets it to a different '
+             'company is rejected with `400` and nothing…',
   'params': [{'py': 'quickstart_id',
               'wire': 'quickstartId',
               'loc': 'path',
@@ -8324,8 +8373,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/quickstart/{quickstartId}',
   'cls': 'high_risk',
-  'summary': 'Delete a quickstart. Marks a quickstart as deleted. It disappears from the portal and from `GET /v2/odata/quickstart`, and '
-             'can no longer be read or changed through the API.',
+  'summary': 'Delete a quickstart. Marks a quickstart as deleted. It disappears from the portal and from `GET '
+             '/v2/odata/quickstart`, and can no longer be read or changed through the API.',
   'params': [{'py': 'quickstart_id',
               'wire': 'quickstartId',
               'loc': 'path',
@@ -8342,24 +8391,24 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/quickstart',
   'cls': 'write',
   'summary': "Create a quickstart. Creates a quickstart in a company's portal. `companyId` must be an existing company. - A text "
-             'quickstart (`isText: true`, the default) holds its HTML in `body`; `length` is computed from `body` and `contentType` '
-             'defaults to `text/html`. - A file quickstart (`isText: false`) needs `length` greater than 0 and `contentType`. This call '
-             'does not store a file: cr…',
+             'quickstart (`isText: true`, the default) holds its HTML in `body`; `length` is computed from `body` and '
+             '`contentType` defaults to `text/html`. - A file quickstart (`isText: false`) needs `length` greater than 0 and '
+             '`contentType`. This call does not store a file: cr…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: body, category*, companyId*, contentType, datePublished*, description*, icon*, iconColor*, '
-                   'iconUrl, isFavorite, isText*, length, subject* (* = required)',
+           'desc': 'JSON object with fields: body, category*, companyId*, contentType, datePublished*, description*, icon*, '
+                   'iconColor*, iconUrl, isFavorite, isText*, length, subject* (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_get_v2_roleassignment',
   'method': 'GET',
   'path': '/v2/roleassignment',
   'cls': 'restricted_read',
-  'summary': 'List role assignments. Lists role assignments by id, one page at a time, protected ones included and flagged. Assignments in '
-             'deleted companies or of deleted users are left out, as in the portal. - Scope (`scopeType`): `1` Partner (every company), '
-             '`2` CompanyGroup (the companies of a company group), `3` Company. `scopeId` is the partner, company group or company id. - '
-             'Member (`mem…',
+  'summary': 'List role assignments. Lists role assignments by id, one page at a time, protected ones included and flagged. '
+             'Assignments in deleted companies or of deleted users are left out, as in the portal. - Scope (`scopeType`): `1` '
+             'Partner (every company), `2` CompanyGroup (the companies of a company group), `3` Company. `scopeId` is the '
+             'partner, company group or company id. - Member (`mem…',
   'params': [{'py': 'role_id',
               'wire': 'roleId',
               'loc': 'query',
@@ -8420,10 +8469,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/roleassignment',
   'cls': 'high_risk',
-  'summary': 'Assign a client role. Assigns a client role to a client user, in a company or company group scope, through the same role '
-             "assignment service the portal uses. The user's cached permissions are cleared, so the role applies on their next request. "
-             'The API only creates assignments that meet all of these, and refuses the rest: - the role is not protected (not a system, '
-             'partner-level or…',
+  'summary': 'Assign a client role. Assigns a client role to a client user, in a company or company group scope, through the '
+             "same role assignment service the portal uses. The user's cached permissions are cleared, so the role applies on "
+             'their next request. The API only creates assignments that meet all of these, and refuses the rest: - the role is '
+             'not protected (not a system, partner-level or…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -8434,8 +8483,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/roleassignment/{id}',
   'cls': 'restricted_read',
-  'summary': "Get a role assignment. Returns one role assignment, protected or not, with its role's protection flags, scope and member "
-             '(see `GET /v2/roleassignment` for the scope and member values).',
+  'summary': "Get a role assignment. Returns one role assignment, protected or not, with its role's protection flags, scope and "
+             'member (see `GET /v2/roleassignment` for the scope and member values).',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8451,10 +8500,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/roleassignment/{id}',
   'cls': 'high_risk',
-  'summary': 'Remove a client role assignment. Removes a role assignment through the same role assignment service the portal uses. If the '
-             "user is left with no role, they get the default role, as in the portal; the affected users' cached permissions are cleared. "
-             'Only assignments the API could have created can be removed: a client role, a company or company group scope, and a client '
-             'user inside it. Anythi…',
+  'summary': 'Remove a client role assignment. Removes a role assignment through the same role assignment service the portal '
+             "uses. If the user is left with no role, they get the default role, as in the portal; the affected users' cached "
+             'permissions are cleared. Only assignments the API could have created can be removed: a client role, a company or '
+             'company group scope, and a client user inside it. Anythi…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8470,10 +8519,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/role',
   'cls': 'restricted_read',
-  'summary': 'List roles. Lists every role by name, protected roles included, each with its module permissions and why it is protected. A '
-             'role is **protected** when any of these is true: - it is a system role (`isSystem`); - it grants Read or more on a '
-             'partner-level module: `Partner`, any `Partner_*` module, or the Security Controls (impersonation) modules (`isPartnerRole`); '
-             '- it is…',
+  'summary': 'List roles. Lists every role by name, protected roles included, each with its module permissions and why it is '
+             'protected. A role is **protected** when any of these is true: - it is a system role (`isSystem`); - it grants Read '
+             'or more on a partner-level module: `Partner`, any `Partner_*` module, or the Security Controls (impersonation) '
+             'modules (`isPartnerRole`); - it is…',
   'params': [],
   'body': None,
   'oid': ''},
@@ -8481,10 +8530,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/role',
   'cls': 'high_risk',
-  'summary': 'Create a client role. Creates a client role through the same roles service the portal uses (same name normalisation and '
-             "default-role rule). A new role also grants Full on Home, as in the portal. - The partner's product version must allow "
-             'another role: the same check the portal applies when copying a role (Enterprise, or at most 10 roles). Otherwise `403`, and '
-             'nothing is created.…',
+  'summary': 'Create a client role. Creates a client role through the same roles service the portal uses (same name '
+             "normalisation and default-role rule). A new role also grants Full on Home, as in the portal. - The partner's "
+             'product version must allow another role: the same check the portal applies when copying a role (Enterprise, or at '
+             'most 10 roles). Otherwise `403`, and nothing is created.…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -8495,8 +8544,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/role/{id}',
   'cls': 'restricted_read',
-  'summary': 'Get a role. Returns one role, protected or not, with its module permissions and protection flags (see `GET /v2/role` for the '
-             'definition of a protected role).',
+  'summary': 'Get a role. Returns one role, protected or not, with its module permissions and protection flags (see `GET '
+             '/v2/role` for the definition of a protected role).',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8512,10 +8561,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/role/{id}',
   'cls': 'high_risk',
-  'summary': "Update a client role. Updates a client role's name, description, default flag, ticket permission and module permissions, "
-             "through the same roles service the portal uses, which clears the cached permissions of the role's users. - Protected roles "
-             '(system, partner-level or company admin; see `GET /v2/role`) are refused with `403`. - Modules listed in `claims` are set; '
-             'modules not li…',
+  'summary': "Update a client role. Updates a client role's name, description, default flag, ticket permission and module "
+             "permissions, through the same roles service the portal uses, which clears the cached permissions of the role's "
+             'users. - Protected roles (system, partner-level or company admin; see `GET /v2/role`) are refused with `403`. - '
+             'Modules listed in `claims` are set; modules not li…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8534,10 +8583,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PATCH',
   'path': '/v2/role/{id}',
   'cls': 'high_risk',
-  'summary': 'Patch a client role. Applies a JSON Patch document to the client role (the fields of the `PUT /v2/role/{id}` body, with '
-             '`claims` holding the role\'s current permissions), for example `[{ "op": "add", "path": "/claims/-", "value": { "module": '
-             '350000, "permission": 10000 } }]` to grant Read on `Support_Tickets`. The same rules apply as on update: protected roles are '
-             'refused with `…',
+  'summary': 'Patch a client role. Applies a JSON Patch document to the client role (the fields of the `PUT /v2/role/{id}` body, '
+             'with `claims` holding the role\'s current permissions), for example `[{ "op": "add", "path": "/claims/-", "value": '
+             '{ "module": 350000, "permission": 10000 } }]` to grant Read on `Support_Tickets`. The same rules apply as on '
+             'update: protected roles are refused with `…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8553,10 +8602,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/role/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a client role. Deletes a client role through the same roles service the portal uses. Its assignments are removed; a '
-             "user left with no role gets the default role, in the scope of the assignment it replaces, and the affected users' cached "
-             'permissions are cleared. - Protected roles (system, partner-level or company admin; see `GET /v2/role`) are refused with '
-             '`403`. - The def…',
+  'summary': 'Delete a client role. Deletes a client role through the same roles service the portal uses. Its assignments are '
+             'removed; a user left with no role gets the default role, in the scope of the assignment it replaces, and the '
+             "affected users' cached permissions are cleared. - Protected roles (system, partner-level or company admin; see "
+             '`GET /v2/role`) are refused with `403`. - The def…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8572,10 +8621,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/role/{id}/users',
   'cls': 'restricted_read',
-  'summary': "List a role's users. Lists the users who hold the role, one page at a time, ordered by email. Each user account is listed "
-             'once, with every assignment that gives it the role, so a user who holds it at several scopes, or both directly and through a '
-             'group, is not repeated. A person with accounts in more than one company has one entry per account, each with its own '
-             '`userId` and com…',
+  'summary': "List a role's users. Lists the users who hold the role, one page at a time, ordered by email. Each user account is "
+             'listed once, with every assignment that gives it the role, so a user who holds it at several scopes, or both '
+             'directly and through a group, is not repeated. A person with accounts in more than one company has one entry per '
+             'account, each with its own `userId` and com…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8618,10 +8667,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/serviceinstall',
   'cls': 'restricted_read',
-  'summary': "List service installs. Lists which services are installed on which endpoints, with each install's status, startup type and "
-             'version. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per '
-             'page; follow `@odata.nextLink` for the rest). For example: - the services on an endpoint: `$filter=endpointId eq 5531`; - '
-             'the endpoint…',
+  'summary': "List service installs. Lists which services are installed on which endpoints, with each install's status, startup "
+             'type and version. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 '
+             'paging limit (200 per page; follow `@odata.nextLink` for the rest). For example: - the services on an endpoint: '
+             '`$filter=endpointId eq 5531`; - the endpoint…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -8691,10 +8740,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/serviceinstall/$count',
   'cls': 'restricted_read',
-  'summary': "Count service installs. Lists which services are installed on which endpoints, with each install's status, startup type and "
-             'version. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per '
-             'page; follow `@odata.nextLink` for the rest). For example: - the services on an endpoint: `$filter=endpointId eq 5531`; - '
-             'the endpoint…',
+  'summary': "Count service installs. Lists which services are installed on which endpoints, with each install's status, startup "
+             'type and version. Supports `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 '
+             'paging limit (200 per page; follow `@odata.nextLink` for the rest). For example: - the services on an endpoint: '
+             '`$filter=endpointId eq 5531`; - the endpoint…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -8710,9 +8759,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/serviceinstall/{endpointId}/{serviceId}',
   'cls': 'read',
-  'summary': 'Get a service install. Returns the install of service `serviceId` on endpoint `endpointId` (not wrapped in a response '
-             'envelope): its status, startup type and version. An install is identified by these two ids. To list or search installs, use '
-             '`GET /v2/odata/serviceinstall`.',
+  'summary': 'Get a service install. Returns the install of service `serviceId` on endpoint `endpointId` (not wrapped in a '
+             'response envelope): its status, startup type and version. An install is identified by these two ids. To list or '
+             'search installs, use `GET /v2/odata/serviceinstall`.',
   'params': [{'py': 'endpoint_id',
               'wire': 'endpointId',
               'loc': 'path',
@@ -8737,10 +8786,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/serviceinstall/{endpointId}/{serviceId}',
   'cls': 'write',
-  'summary': 'Replace a service install. Replaces the status, startup type and version of the install of service `serviceId` on endpoint '
-             '`endpointId`; fields left out are cleared. `companyId`, `endpointId` and `serviceId` in the body are not applied. The '
-             "service must belong to the endpoint's company. `status` and `startupType` are limited to 100 characters and `fullVersion` to "
-             '50. Nothing is retur…',
+  'summary': 'Replace a service install. Replaces the status, startup type and version of the install of service `serviceId` on '
+             'endpoint `endpointId`; fields left out are cleared. `companyId`, `endpointId` and `serviceId` in the body are not '
+             "applied. The service must belong to the endpoint's company. `status` and `startupType` are limited to 100 "
+             'characters and `fullVersion` to 50. Nothing is retur…',
   'params': [{'py': 'endpoint_id',
               'wire': 'endpointId',
               'loc': 'path',
@@ -8761,17 +8810,18 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'The service id.'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: companyId*, endpointId, fullVersion, major, minor, serviceId, startupType, status, version (* '
-                   '= required)',
+           'desc': 'JSON object with fields: companyId*, endpointId, fullVersion, major, minor, serviceId, startupType, status, '
+                   'version (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_serviceinstall_endpoint_id_service_id',
   'method': 'PATCH',
   'path': '/v2/serviceinstall/{endpointId}/{serviceId}',
   'cls': 'write',
-  'summary': 'Update a service install. Applies a JSON Patch document to the install, for example `[{ "op": "replace", "path": "/status", '
-             '"value": "Stopped" }]`. Only `/status`, `/startupType`, `/fullVersion`, `/version`, `/major` and `/minor` are applied; '
-             "changing `/companyId` is refused. The service must belong to the endpoint's company. Nothing is returned on success.",
+  'summary': 'Update a service install. Applies a JSON Patch document to the install, for example `[{ "op": "replace", "path": '
+             '"/status", "value": "Stopped" }]`. Only `/status`, `/startupType`, `/fullVersion`, `/version`, `/major` and '
+             "`/minor` are applied; changing `/companyId` is refused. The service must belong to the endpoint's company. Nothing "
+             'is returned on success.',
   'params': [{'py': 'endpoint_id',
               'wire': 'endpointId',
               'loc': 'path',
@@ -8796,8 +8846,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/serviceinstall/{endpointId}/{serviceId}',
   'cls': 'high_risk',
-  'summary': 'Delete a service install. Permanently deletes the record of service `serviceId` being installed on endpoint `endpointId`. '
-             "The service itself is kept. The service must belong to the endpoint's company. Nothing is returned on success.",
+  'summary': 'Delete a service install. Permanently deletes the record of service `serviceId` being installed on endpoint '
+             "`endpointId`. The service itself is kept. The service must belong to the endpoint's company. Nothing is returned "
+             'on success.',
   'params': [{'py': 'endpoint_id',
               'wire': 'endpointId',
               'loc': 'path',
@@ -8822,25 +8873,25 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/serviceinstall',
   'cls': 'write',
-  'summary': 'Create a service install. Records that service `serviceId` is installed on endpoint `endpointId`, with the status, startup '
-             'type and version sent. The agent records the installs it finds itself. Each service can be installed once per endpoint. The '
-             "service must belong to the endpoint's company. `status` and `startupType` are limited to 100 characters and `fullVersion` to "
-             '50. The body…',
+  'summary': 'Create a service install. Records that service `serviceId` is installed on endpoint `endpointId`, with the status, '
+             'startup type and version sent. The agent records the installs it finds itself. Each service can be installed once '
+             "per endpoint. The service must belong to the endpoint's company. `status` and `startupType` are limited to 100 "
+             'characters and `fullVersion` to 50. The body…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: endpointId*, fullVersion, major, minor, serviceId*, startupType, status, version (* = '
-                   'required)',
+           'desc': 'JSON object with fields: endpointId*, fullVersion, major, minor, serviceId*, startupType, status, version (* '
+                   '= required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_service',
   'method': 'GET',
   'path': '/v2/odata/service',
   'cls': 'read',
-  'summary': "List services. Lists the services recorded for the tenant's companies (for example Windows services), as found on endpoints "
-             'by the CloudRadial agent or added with `POST /v2/service`; one row per company and service. Supports `$filter`, `$select`, '
-             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow `@odata.nextLink` for the '
-             'res…',
+  'summary': "List services. Lists the services recorded for the tenant's companies (for example Windows services), as found on "
+             'endpoints by the CloudRadial agent or added with `POST /v2/service`; one row per company and service. Supports '
+             '`$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; '
+             'follow `@odata.nextLink` for the res…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -8910,10 +8961,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/service/$count',
   'cls': 'read',
-  'summary': "Count services. Lists the services recorded for the tenant's companies (for example Windows services), as found on endpoints "
-             'by the CloudRadial agent or added with `POST /v2/service`; one row per company and service. Supports `$filter`, `$select`, '
-             '`$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; follow `@odata.nextLink` for the '
-             'res…',
+  'summary': "Count services. Lists the services recorded for the tenant's companies (for example Windows services), as found on "
+             'endpoints by the CloudRadial agent or added with `POST /v2/service`; one row per company and service. Supports '
+             '`$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (200 per page; '
+             'follow `@odata.nextLink` for the res…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -8929,9 +8980,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/service/{id}',
   'cls': 'read',
-  'summary': 'Get a service. Returns one service (not wrapped in a response envelope). Services are not dated, so `dateCreated` and '
-             '`dateModified` are both the time of the request. To list or search services, use `GET /v2/odata/service`; to see which '
-             'endpoints have a service, use `GET /v2/odata/serviceinstall`.',
+  'summary': 'Get a service. Returns one service (not wrapped in a response envelope). Services are not dated, so `dateCreated` '
+             'and `dateModified` are both the time of the request. To list or search services, use `GET /v2/odata/service`; to '
+             'see which endpoints have a service, use `GET /v2/odata/serviceinstall`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8948,8 +8999,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'path': '/v2/service/{id}',
   'cls': 'write',
   'summary': 'Replace a service. Replaces the name, description and category of service `id`. The service must belong to company '
-             "`companyId` in the body; a service of another company is not found (`404`). The service's company does not change. Nothing "
-             'is returned on success.',
+             "`companyId` in the body; a service of another company is not found (`404`). The service's company does not change. "
+             'Nothing is returned on success.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8968,8 +9019,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/service/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a service. Permanently deletes service `id` and every record of it being installed on an endpoint. This cannot be '
-             'undone; the agent adds the service again the next time it finds it on an endpoint. Nothing is returned on success.',
+  'summary': 'Delete a service. Permanently deletes service `id` and every record of it being installed on an endpoint. This '
+             'cannot be undone; the agent adds the service again the next time it finds it on an endpoint. Nothing is returned '
+             'on success.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -8985,9 +9037,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PATCH',
   'path': '/v2/service/{id}',
   'cls': 'write',
-  'summary': 'Update a service. Applies a JSON Patch document to service `id`, for example `[{ "op": "replace", "path": "/category", '
-             '"value": "Backup" }]`. Only `/name`, `/description` and `/category` are applied; a change to `/companyId` is ignored. '
-             'Nothing is returned on success.',
+  'summary': 'Update a service. Applies a JSON Patch document to service `id`, for example `[{ "op": "replace", "path": '
+             '"/category", "value": "Backup" }]`. Only `/name`, `/description` and `/category` are applied; a change to '
+             '`/companyId` is ignored. Nothing is returned on success.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -9003,9 +9055,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/service',
   'cls': 'write',
-  'summary': "Create a service. Adds a service to company `companyId`'s list of services. The agent adds the services it finds on "
-             'endpoints itself; it reuses a service with the same name and description. The body is the new service (not wrapped in a '
-             'response envelope), and the `Location` header points at it. Install it on an endpoint with `POST /v2/serviceinstall`.',
+  'summary': "Create a service. Adds a service to company `companyId`'s list of services. The agent adds the services it finds "
+             'on endpoints itself; it reuses a service with the same name and description. The body is the new service (not '
+             'wrapped in a response envelope), and the `Location` header points at it. Install it on an endpoint with `POST '
+             '/v2/serviceinstall`.',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -9016,8 +9069,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/signaldevice',
   'cls': 'restricted_read',
-  'summary': 'List enrolled Signal devices. Returns every install enrolled under the partner, most recently seen first — including revoked '
-             'ones, by design. Filter on state if you only want the live fleet.',
+  'summary': 'List enrolled Signal devices. Returns every install enrolled under the partner, most recently seen first — '
+             'including revoked ones, by design. Filter on state if you only want the live fleet.',
   'params': [],
   'body': None,
   'oid': ''},
@@ -9025,9 +9078,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/signaldevice/fleetstats',
   'cls': 'restricted_read',
-  'summary': "Get fleet summary counts. Counts the partner's enrolled installs, leaving out revoked ones. `checkingIn` counts installs "
-             'with a signed-in user and no pending sign-out; `needsAttention` counts installs nobody is signed in on, which cannot receive '
-             'messages; `onLatestClient` counts installs reporting `latestClientVersion`.',
+  'summary': "Get fleet summary counts. Counts the partner's enrolled installs, leaving out revoked ones. `checkingIn` counts "
+             'installs with a signed-in user and no pending sign-out; `needsAttention` counts installs nobody is signed in on, '
+             'which cannot receive messages; `onLatestClient` counts installs reporting `latestClientVersion`.',
   'params': [],
   'body': None,
   'oid': ''},
@@ -9035,10 +9088,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/signaldevice/{installationId}/rebootstrap',
   'cls': 'high_risk',
-  'summary': 'Reset a Signal device. Tells the install to start over: on its next check-in it stops, purges its cached credentials and '
-             'notices, and returns to the signed-out state. The enrollment stays active, so this is a one-shot reset rather than a '
-             'permanent kill. Recovery is NOT automatic. An install holds no credential of its own, so someone has to sign in on that '
-             'machine again before it…',
+  'summary': 'Reset a Signal device. Tells the install to start over: on its next check-in it stops, purges its cached '
+             'credentials and notices, and returns to the signed-out state. The enrollment stays active, so this is a one-shot '
+             'reset rather than a permanent kill. Recovery is NOT automatic. An install holds no credential of its own, so '
+             'someone has to sign in on that machine again before it…',
   'params': [{'py': 'installation_id',
               'wire': 'installationId',
               'loc': 'path',
@@ -9054,8 +9107,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/signaldevice/{installationId}/revoke',
   'cls': 'high_risk',
-  'summary': 'Revoke a Signal device. Revokes the enrollment. The install signs out on its next poll and, unlike a reset, does not come '
-             'back when someone signs in again — until it is unrevoked.',
+  'summary': 'Revoke a Signal device. Revokes the enrollment. The install signs out on its next poll and, unlike a reset, does '
+             'not come back when someone signs in again — until it is unrevoked.',
   'params': [{'py': 'installation_id',
               'wire': 'installationId',
               'loc': 'path',
@@ -9071,8 +9124,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/signaldevice/{installationId}/unrevoke',
   'cls': 'high_risk',
-  'summary': 'Unrevoke a Signal device. Reverses a revoke. The enrollment is active again and the next sign-in on that machine re-enrolls '
-             'it (same install, same fleet row).',
+  'summary': 'Unrevoke a Signal device. Reverses a revoke. The enrollment is active again and the next sign-in on that machine '
+             're-enrolls it (same install, same fleet row).',
   'params': [{'py': 'installation_id',
               'wire': 'installationId',
               'loc': 'path',
@@ -9088,10 +9141,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/signalmessage',
   'cls': 'restricted_read',
-  'summary': 'List Signal messages. Supports OData filtering, sorting, and paging. Returns ONE ROW PER (message, company): a message '
-             "broadcast to twenty companies appears as twenty rows sharing a signalMessageId, each carrying that company's own reach "
-             'counters. Filter on companyId to scope to a single tenant, or call GET v2/signalmessage/{id} for the broadcast-level view '
-             'with the counts summe…',
+  'summary': 'List Signal messages. Supports OData filtering, sorting, and paging. Returns ONE ROW PER (message, company): a '
+             'message broadcast to twenty companies appears as twenty rows sharing a signalMessageId, each carrying that '
+             "company's own reach counters. Filter on companyId to scope to a single tenant, or call GET v2/signalmessage/{id} "
+             'for the broadcast-level view with the counts summe…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -9161,10 +9214,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/signalmessage/$count',
   'cls': 'restricted_read',
-  'summary': 'Count Signal messages. Supports OData filtering, sorting, and paging. Returns ONE ROW PER (message, company): a message '
-             "broadcast to twenty companies appears as twenty rows sharing a signalMessageId, each carrying that company's own reach "
-             'counters. Filter on companyId to scope to a single tenant, or call GET v2/signalmessage/{id} for the broadcast-level view '
-             'with the counts summe…',
+  'summary': 'Count Signal messages. Supports OData filtering, sorting, and paging. Returns ONE ROW PER (message, company): a '
+             'message broadcast to twenty companies appears as twenty rows sharing a signalMessageId, each carrying that '
+             "company's own reach counters. Filter on companyId to scope to a single tenant, or call GET v2/signalmessage/{id} "
+             'for the broadcast-level view with the counts summe…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -9180,10 +9233,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/signalmessage/{signalMessageId}',
   'cls': 'restricted_read',
-  'summary': 'Get a Signal message by ID. Returns one message of any status, with its targets and its audience, read, acknowledged and '
-             'acted counts summed across every company it targets. `companyId` and `companyName` are filled only when the message targets '
-             'exactly one company. A message belonging to another partner is reported as not found. For one row per targeted company, '
-             'query `GET /v2/odata/s…',
+  'summary': 'Get a Signal message by ID. Returns one message of any status, with its targets and its audience, read, '
+             'acknowledged and acted counts summed across every company it targets. `companyId` and `companyName` are filled '
+             'only when the message targets exactly one company. A message belonging to another partner is reported as not '
+             'found. For one row per targeted company, query `GET /v2/odata/s…',
   'params': [{'py': 'signal_message_id',
               'wire': 'signalMessageId',
               'loc': 'path',
@@ -9199,9 +9252,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/signalmessage/{signalMessageId}',
   'cls': 'high_risk',
-  'summary': 'Edit an active Signal message. Active and scheduled (not yet sent) messages can be edited; resolved, retracted and expired '
-             'messages cannot (`400`). Pass the version you last read; if the message has changed since, the edit is rejected with 409 and '
-             'the response carries the current version.',
+  'summary': 'Edit an active Signal message. Active and scheduled (not yet sent) messages can be edited; resolved, retracted and '
+             'expired messages cannot (`400`). Pass the version you last read; if the message has changed since, the edit is '
+             'rejected with 409 and the response carries the current version.',
   'params': [{'py': 'signal_message_id',
               'wire': 'signalMessageId',
               'loc': 'path',
@@ -9213,31 +9266,31 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': 'Signal message ID'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: ackRequired, body, deepLinkLabel, deepLinkUrl, dueAt, expiresAt, priority, title*, version (* '
-                   '= required)',
+           'desc': 'JSON object with fields: ackRequired, body, deepLinkLabel, deepLinkUrl, dueAt, expiresAt, priority, title*, '
+                   'version (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_post_v2_signalmessage',
   'method': 'POST',
   'path': '/v2/signalmessage',
   'cls': 'high_risk',
-  'summary': 'Publish a Signal message. Messages published through the API are attributed to the API key rather than to a person, so they '
-             'appear in the portal as "API: {key name}". Delivery is by client poll: a message published here reaches devices on their '
-             'next poll. Setting scheduledSendAt to a future time creates the message with a status of "scheduled"; a background sweep '
-             'activates it at tha…',
+  'summary': 'Publish a Signal message. Messages published through the API are attributed to the API key rather than to a '
+             'person, so they appear in the portal as "API: {key name}". Delivery is by client poll: a message published here '
+             'reaches devices on their next poll. Setting scheduledSendAt to a future time creates the message with a status of '
+             '"scheduled"; a background sweep activates it at tha…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: ackRequired, allCompanies, body, companyIds, dedupeKey, deepLinkLabel, deepLinkUrl, dueAt, '
-                   'expiresAt, groupIds, isTest, priority, roles, scheduledSendAt, title*, users (* = required)',
+           'desc': 'JSON object with fields: ackRequired, allCompanies, body, companyIds, dedupeKey, deepLinkLabel, deepLinkUrl, '
+                   'dueAt, expiresAt, groupIds, isTest, priority, roles, scheduledSendAt, title*, users (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_post_v2_signalmessage_signal_message_id_resolve',
   'method': 'POST',
   'path': '/v2/signalmessage/{signalMessageId}/resolve',
   'cls': 'high_risk',
-  'summary': "Resolve a Signal message. Marks the message as handled and clears it from recipients' clients. Pass the version you last "
-             'read; a stale version is rejected with 409.',
+  'summary': "Resolve a Signal message. Marks the message as handled and clears it from recipients' clients. Pass the version "
+             'you last read; a stale version is rejected with 409.',
   'params': [{'py': 'signal_message_id',
               'wire': 'signalMessageId',
               'loc': 'path',
@@ -9253,8 +9306,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/signalmessage/{signalMessageId}/retract',
   'cls': 'high_risk',
-  'summary': "Retract a Signal message. Withdraws a message that should not have been sent, clearing it from recipients' clients. Pass the "
-             'version you last read; a stale version is rejected with 409.',
+  'summary': "Retract a Signal message. Withdraws a message that should not have been sent, clearing it from recipients' "
+             'clients. Pass the version you last read; a stale version is rejected with 409.',
   'params': [{'py': 'signal_message_id',
               'wire': 'signalMessageId',
               'loc': 'path',
@@ -9270,9 +9323,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/signalmessage/{signalMessageId}/recipient',
   'cls': 'restricted_read',
-  'summary': "Get per-recipient engagement for a Signal message. Whether individual identities are returned at all is the tenant's "
-             'decision: companies set to aggregate read receipts withhold their people. Check perUser and suppressedCompanies on the '
-             'response before reading anything into an empty or short list. take is clamped server-side to 200.',
+  'summary': 'Get per-recipient engagement for a Signal message. Whether individual identities are returned at all is the '
+             "tenant's decision: companies set to aggregate read receipts withhold their people. Check perUser and "
+             'suppressedCompanies on the response before reading anything into an empty or short list. take is clamped '
+             'server-side to 200.',
   'params': [{'py': 'signal_message_id',
               'wire': 'signalMessageId',
               'loc': 'path',
@@ -9342,23 +9396,23 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/signalmessage/estimate',
   'cls': 'write',
-  'summary': 'Estimate how far a message would reach. Takes the same body as a publish and reports the audience it would reach, without '
-             'sending anything.',
+  'summary': 'Estimate how far a message would reach. Takes the same body as a publish and reports the audience it would reach, '
+             'without sending anything.',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: ackRequired, allCompanies, body, companyIds, dedupeKey, deepLinkLabel, deepLinkUrl, dueAt, '
-                   'expiresAt, groupIds, isTest, priority, roles, scheduledSendAt, title*, users (* = required)',
+           'desc': 'JSON object with fields: ackRequired, allCompanies, body, companyIds, dedupeKey, deepLinkLabel, deepLinkUrl, '
+                   'dueAt, expiresAt, groupIds, isTest, priority, roles, scheduledSendAt, title*, users (* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_v2_odata_token',
   'method': 'GET',
   'path': '/v2/odata/token',
   'cls': 'restricted_read',
-  'summary': "List company tokens. Lists the tokens (variables) of the partner's companies, one row per company and token. Supports "
-             '`$filter`, `$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and `$count`; a page holds at most 1000 rows (follow '
-             "`@odata.nextLink` for the rest). For example `$filter=companyId eq 1042` or `$filter=name eq 'HelpDeskPhone'`. Partner-level "
-             'tokens and toke…',
+  'summary': "List company tokens. Lists the tokens (variables) of the partner's companies, one row per company and token. "
+             'Supports `$filter`, `$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and `$count`; a page holds at most '
+             '1000 rows (follow `@odata.nextLink` for the rest). For example `$filter=companyId eq 1042` or `$filter=name eq '
+             "'HelpDeskPhone'`. Partner-level tokens and toke…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -9428,10 +9482,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/token/$count',
   'cls': 'restricted_read',
-  'summary': "Count company tokens. Lists the tokens (variables) of the partner's companies, one row per company and token. Supports "
-             '`$filter`, `$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and `$count`; a page holds at most 1000 rows (follow '
-             "`@odata.nextLink` for the rest). For example `$filter=companyId eq 1042` or `$filter=name eq 'HelpDeskPhone'`. Partner-level "
-             'tokens and toke…',
+  'summary': "Count company tokens. Lists the tokens (variables) of the partner's companies, one row per company and token. "
+             'Supports `$filter`, `$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and `$count`; a page holds at most '
+             '1000 rows (follow `@odata.nextLink` for the rest). For example `$filter=companyId eq 1042` or `$filter=name eq '
+             "'HelpDeskPhone'`. Partner-level tokens and toke…",
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -9447,9 +9501,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/token',
   'cls': 'restricted_read',
-  'summary': 'List tokens. Returns every token (variable) of the partner or of one company, sorted by name and wrapped in the standard '
-             'response envelope. With `companyId` `0` (or omitted) the partner-level tokens are returned; with a company id, that '
-             "company's tokens. To query tokens across companies, use `GET /v2/odata/token`.",
+  'summary': 'List tokens. Returns every token (variable) of the partner or of one company, sorted by name and wrapped in the '
+             'standard response envelope. With `companyId` `0` (or omitted) the partner-level tokens are returned; with a '
+             "company id, that company's tokens. To query tokens across companies, use `GET /v2/odata/token`.",
   'params': [{'py': 'company_id',
               'wire': 'companyId',
               'loc': 'query',
@@ -9465,10 +9519,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/token',
   'cls': 'write',
-  'summary': 'Create or update a token. Adds a token (variable) to the partner (`companyId` `0`) or to a company. If a token with this '
-             'name (case-sensitive; a leading `@` is ignored) already exists, its value is replaced and its type too when `type` is sent, '
-             'so the call is an upsert. A new token without `type` is a string token. The response is `201` in both cases, and the '
-             '`Location` header point…',
+  'summary': 'Create or update a token. Adds a token (variable) to the partner (`companyId` `0`) or to a company. If a token '
+             'with this name (case-sensitive; a leading `@` is ignored) already exists, its value is replaced and its type too '
+             'when `type` is sent, so the call is an upsert. A new token without `type` is a string token. The response is `201` '
+             'in both cases, and the `Location` header point…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -9479,9 +9533,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/token/{tokenName}',
   'cls': 'restricted_read',
-  'summary': 'Get a token. Returns one token (variable), wrapped in the standard response envelope. Tokens are keyed by `companyId` and '
-             "name: `companyId` `0` (or omitted) addresses the partner-level tokens, a company id addresses that company's tokens. Names "
-             'are case-sensitive and a leading `@` is ignored.',
+  'summary': 'Get a token. Returns one token (variable), wrapped in the standard response envelope. Tokens are keyed by '
+             '`companyId` and name: `companyId` `0` (or omitted) addresses the partner-level tokens, a company id addresses that '
+             "company's tokens. Names are case-sensitive and a leading `@` is ignored.",
   'params': [{'py': 'token_name',
               'wire': 'tokenName',
               'loc': 'path',
@@ -9506,10 +9560,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/token/{tokenName}',
   'cls': 'write',
-  'summary': "Replace a token's value. Sets the value (and the type, when `type` is sent) of an existing token. Tokens are keyed by "
-             "`companyId` and name: `companyId` `0` (or omitted) addresses the partner-level tokens, a company id addresses that company's "
-             'tokens. Names are case-sensitive and a leading `@` is ignored. The `companyId` query parameter and the token name in the '
-             'path must match `com…',
+  'summary': "Replace a token's value. Sets the value (and the type, when `type` is sent) of an existing token. Tokens are keyed "
+             'by `companyId` and name: `companyId` `0` (or omitted) addresses the partner-level tokens, a company id addresses '
+             "that company's tokens. Names are case-sensitive and a leading `@` is ignored. The `companyId` query parameter and "
+             'the token name in the path must match `com…',
   'params': [{'py': 'token_name',
               'wire': 'tokenName',
               'loc': 'path',
@@ -9537,10 +9591,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PATCH',
   'path': '/v2/token/{tokenName}',
   'cls': 'write',
-  'summary': "Update a token. Changes a token's `value` or `type` with a JSON Patch document whose paths are fields of the token request "
-             '(for example `[{ "op": "replace", "path": "/value", "value": "+1 555 0199" }]`). Tokens are keyed by `companyId` and name: '
-             "`companyId` `0` (or omitted) addresses the partner-level tokens, a company id addresses that company's tokens. Names are "
-             'case-sen…',
+  'summary': "Update a token. Changes a token's `value` or `type` with a JSON Patch document whose paths are fields of the token "
+             'request (for example `[{ "op": "replace", "path": "/value", "value": "+1 555 0199" }]`). Tokens are keyed by '
+             '`companyId` and name: `companyId` `0` (or omitted) addresses the partner-level tokens, a company id addresses that '
+             "company's tokens. Names are case-sen…",
   'params': [{'py': 'token_name',
               'wire': 'tokenName',
               'loc': 'path',
@@ -9565,9 +9619,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/token/{tokenName}',
   'cls': 'high_risk',
-  'summary': 'Delete a token. Removes a token (variable) from the partner or a company. Tokens are keyed by `companyId` and name: '
-             "`companyId` `0` (or omitted) addresses the partner-level tokens, a company id addresses that company's tokens. Names are "
-             'case-sensitive and a leading `@` is ignored.',
+  'summary': 'Delete a token. Removes a token (variable) from the partner or a company. Tokens are keyed by `companyId` and '
+             "name: `companyId` `0` (or omitted) addresses the partner-level tokens, a company id addresses that company's "
+             'tokens. Names are case-sensitive and a leading `@` is ignored.',
   'params': [{'py': 'token_name',
               'wire': 'tokenName',
               'loc': 'path',
@@ -9592,10 +9646,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/user',
   'cls': 'restricted_read',
-  'summary': "List users. Lists the portal users of the partner's companies, including the partner's own staff. Supports `$filter`, "
-             '`$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at '
-             "most 200 rows; follow `@odata.nextLink` for the rest). For example: - one company's users: `$filter=companyId eq 1042`; - by "
-             'email…',
+  'summary': "List users. Lists the portal users of the partner's companies, including the partner's own staff. Supports "
+             '`$filter`, `$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging '
+             "limit (a page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example: - one company's users: "
+             '`$filter=companyId eq 1042`; - by email…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -9665,10 +9719,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/odata/user/$count',
   'cls': 'restricted_read',
-  'summary': "Count users. Lists the portal users of the partner's companies, including the partner's own staff. Supports `$filter`, "
-             '`$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging limit (a page holds at '
-             "most 200 rows; follow `@odata.nextLink` for the rest). For example: - one company's users: `$filter=companyId eq 1042`; - by "
-             'email…',
+  'summary': "Count users. Lists the portal users of the partner's companies, including the partner's own staff. Supports "
+             '`$filter`, `$select`, `$orderby`, `$expand=company`, `$top`, `$skip` and `$count`, with the standard v2 paging '
+             "limit (a page holds at most 200 rows; follow `@odata.nextLink` for the rest). For example: - one company's users: "
+             '`$filter=companyId eq 1042`; - by email…',
   'params': [{'py': 'filter',
               'wire': '$filter',
               'loc': 'query',
@@ -9684,9 +9738,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/user/{id}',
   'cls': 'restricted_read',
-  'summary': "Get a user. Returns one user by id, including users in the partner's own company (partner staff): reading them is allowed "
-             'even though the user API cannot create, change or delete them. `isPartnerAdminUser` is returned for information only; it '
-             'cannot be set through this API. To list or search users, use `GET /v2/odata/user`.',
+  'summary': "Get a user. Returns one user by id, including users in the partner's own company (partner staff): reading them is "
+             'allowed even though the user API cannot create, change or delete them. `isPartnerAdminUser` is returned for '
+             'information only; it cannot be set through this API. To list or search users, use `GET /v2/odata/user`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -9702,10 +9756,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/user/{id}',
   'cls': 'high_risk',
-  'summary': "Update a user. Replaces the user's fields with the request. The user must belong to `companyId` in the body; the update "
-             'never moves a user to another company. - A changed email (trimmed) must not belong to another user in the company, nor be an '
-             'alternative email of one. - An empty `userName` keeps the current username; a changed one must not be in use by another user '
-             'in t…',
+  'summary': "Update a user. Replaces the user's fields with the request. The user must belong to `companyId` in the body; the "
+             'update never moves a user to another company. - A changed email (trimmed) must not belong to another user in the '
+             'company, nor be an alternative email of one. - An empty `userName` keeps the current username; a changed one must '
+             'not be in use by another user in t…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -9717,20 +9771,21 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': "The user's id (`userId`)."}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: city, companyId*, country, department, email*, firstName*, is365Active, isCompliance, '
-                   'isDigestOptIn, isDirectOptIn, isLoginDisabled, isOfficeStrongAuthentication, isShowInDirectory, lastName*, '
-                   'mobilePhone, phoneNumber, postalCode, priorityStatus, psaChildAccountKey, psaKey, psaSiteKey, source, state, '
-                   'streetAddress, ticketBoardOverride, ticketStatusOverride, title, userName (* = required)',
+           'desc': 'JSON object with fields: city, companyId*, country, department, email*, firstName*, is365Active, '
+                   'isCompliance, isDigestOptIn, isDirectOptIn, isLoginDisabled, isOfficeStrongAuthentication, '
+                   'isShowInDirectory, lastName*, mobilePhone, phoneNumber, postalCode, priorityStatus, psaChildAccountKey, '
+                   'psaKey, psaSiteKey, source, state, streetAddress, ticketBoardOverride, ticketStatusOverride, title, userName '
+                   '(* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_user_id',
   'method': 'PATCH',
   'path': '/v2/user/{id}',
   'cls': 'high_risk',
-  'summary': "Patch a user's profile. Applies a JSON Patch document (RFC 6902) to the user's profile fields. Only these paths may be "
-             'targeted (names match the user request, compared case-insensitively): `/firstName`, `/lastName`, `/email`, `/userName`, '
-             '`/phoneNumber`, `/mobilePhone`, `/department`, `/title`, `/country`, `/streetAddress`, `/city`, `/state`, `/postalCode`, '
-             '`/isShowInDirectory`, `…',
+  'summary': "Patch a user's profile. Applies a JSON Patch document (RFC 6902) to the user's profile fields. Only these paths "
+             'may be targeted (names match the user request, compared case-insensitively): `/firstName`, `/lastName`, `/email`, '
+             '`/userName`, `/phoneNumber`, `/mobilePhone`, `/department`, `/title`, `/country`, `/streetAddress`, `/city`, '
+             '`/state`, `/postalCode`, `/isShowInDirectory`, `…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -9755,9 +9810,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/user/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a user. Soft-deletes the user: the record is marked deleted and no longer signs in or appears in lists. The user must '
-             "belong to the `companyId` query parameter. Users in the partner's own company (partner staff) cannot be deleted through the "
-             'API (`403`).',
+  'summary': 'Delete a user. Soft-deletes the user: the record is marked deleted and no longer signs in or appears in lists. The '
+             "user must belong to the `companyId` query parameter. Users in the partner's own company (partner staff) cannot be "
+             'deleted through the API (`403`).',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -9782,9 +9837,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/applicationuser/{id}',
   'cls': 'restricted_read',
-  'summary': "Get a user. Returns one user by id, including users in the partner's own company (partner staff): reading them is allowed "
-             'even though the user API cannot create, change or delete them. `isPartnerAdminUser` is returned for information only; it '
-             'cannot be set through this API. To list or search users, use `GET /v2/odata/user`.',
+  'summary': "Get a user. Returns one user by id, including users in the partner's own company (partner staff): reading them is "
+             'allowed even though the user API cannot create, change or delete them. `isPartnerAdminUser` is returned for '
+             'information only; it cannot be set through this API. To list or search users, use `GET /v2/odata/user`.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -9800,10 +9855,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/applicationuser/{id}',
   'cls': 'high_risk',
-  'summary': "Update a user. Replaces the user's fields with the request. The user must belong to `companyId` in the body; the update "
-             'never moves a user to another company. - A changed email (trimmed) must not belong to another user in the company, nor be an '
-             'alternative email of one. - An empty `userName` keeps the current username; a changed one must not be in use by another user '
-             'in t…',
+  'summary': "Update a user. Replaces the user's fields with the request. The user must belong to `companyId` in the body; the "
+             'update never moves a user to another company. - A changed email (trimmed) must not belong to another user in the '
+             'company, nor be an alternative email of one. - An empty `userName` keeps the current username; a changed one must '
+             'not be in use by another user in t…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -9815,20 +9870,21 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'desc': "The user's id (`userId`)."}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: city, companyId*, country, department, email*, firstName*, is365Active, isCompliance, '
-                   'isDigestOptIn, isDirectOptIn, isLoginDisabled, isOfficeStrongAuthentication, isShowInDirectory, lastName*, '
-                   'mobilePhone, phoneNumber, postalCode, priorityStatus, psaChildAccountKey, psaKey, psaSiteKey, source, state, '
-                   'streetAddress, ticketBoardOverride, ticketStatusOverride, title, userName (* = required)',
+           'desc': 'JSON object with fields: city, companyId*, country, department, email*, firstName*, is365Active, '
+                   'isCompliance, isDigestOptIn, isDirectOptIn, isLoginDisabled, isOfficeStrongAuthentication, '
+                   'isShowInDirectory, lastName*, mobilePhone, phoneNumber, postalCode, priorityStatus, psaChildAccountKey, '
+                   'psaKey, psaSiteKey, source, state, streetAddress, ticketBoardOverride, ticketStatusOverride, title, userName '
+                   '(* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_patch_v2_applicationuser_id',
   'method': 'PATCH',
   'path': '/v2/applicationuser/{id}',
   'cls': 'high_risk',
-  'summary': "Patch a user's profile. Applies a JSON Patch document (RFC 6902) to the user's profile fields. Only these paths may be "
-             'targeted (names match the user request, compared case-insensitively): `/firstName`, `/lastName`, `/email`, `/userName`, '
-             '`/phoneNumber`, `/mobilePhone`, `/department`, `/title`, `/country`, `/streetAddress`, `/city`, `/state`, `/postalCode`, '
-             '`/isShowInDirectory`, `…',
+  'summary': "Patch a user's profile. Applies a JSON Patch document (RFC 6902) to the user's profile fields. Only these paths "
+             'may be targeted (names match the user request, compared case-insensitively): `/firstName`, `/lastName`, `/email`, '
+             '`/userName`, `/phoneNumber`, `/mobilePhone`, `/department`, `/title`, `/country`, `/streetAddress`, `/city`, '
+             '`/state`, `/postalCode`, `/isShowInDirectory`, `…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -9853,9 +9909,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/applicationuser/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a user. Soft-deletes the user: the record is marked deleted and no longer signs in or appears in lists. The user must '
-             "belong to the `companyId` query parameter. Users in the partner's own company (partner staff) cannot be deleted through the "
-             'API (`403`).',
+  'summary': 'Delete a user. Soft-deletes the user: the record is marked deleted and no longer signs in or appears in lists. The '
+             "user must belong to the `companyId` query parameter. Users in the partner's own company (partner staff) cannot be "
+             'deleted through the API (`403`).',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -9880,44 +9936,46 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/user',
   'cls': 'high_risk',
-  'summary': "Create a user. Creates a portal user in one of the partner's client companies. - The email address (trimmed) must not "
-             'already belong to a user in the company, nor be an alternative email of one. - `userName` defaults to the email address. - '
-             "`companyId` cannot be the partner's own company: partner staff are not managed through the API (`403`). - Otherwise "
-             '`companyId` must…',
+  'summary': "Create a user. Creates a portal user in one of the partner's client companies. - The email address (trimmed) must "
+             'not already belong to a user in the company, nor be an alternative email of one. - `userName` defaults to the '
+             "email address. - `companyId` cannot be the partner's own company: partner staff are not managed through the API "
+             '(`403`). - Otherwise `companyId` must…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: city, companyId*, country, department, email*, firstName*, is365Active, isCompliance, '
-                   'isDigestOptIn, isDirectOptIn, isLoginDisabled, isOfficeStrongAuthentication, isShowInDirectory, lastName*, '
-                   'mobilePhone, phoneNumber, postalCode, priorityStatus, psaChildAccountKey, psaKey, psaSiteKey, source, state, '
-                   'streetAddress, ticketBoardOverride, ticketStatusOverride, title, userName (* = required)',
+           'desc': 'JSON object with fields: city, companyId*, country, department, email*, firstName*, is365Active, '
+                   'isCompliance, isDigestOptIn, isDirectOptIn, isLoginDisabled, isOfficeStrongAuthentication, '
+                   'isShowInDirectory, lastName*, mobilePhone, phoneNumber, postalCode, priorityStatus, psaChildAccountKey, '
+                   'psaKey, psaSiteKey, source, state, streetAddress, ticketBoardOverride, ticketStatusOverride, title, userName '
+                   '(* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_post_v2_applicationuser',
   'method': 'POST',
   'path': '/v2/applicationuser',
   'cls': 'high_risk',
-  'summary': "Create a user. Creates a portal user in one of the partner's client companies. - The email address (trimmed) must not "
-             'already belong to a user in the company, nor be an alternative email of one. - `userName` defaults to the email address. - '
-             "`companyId` cannot be the partner's own company: partner staff are not managed through the API (`403`). - Otherwise "
-             '`companyId` must…',
+  'summary': "Create a user. Creates a portal user in one of the partner's client companies. - The email address (trimmed) must "
+             'not already belong to a user in the company, nor be an alternative email of one. - `userName` defaults to the '
+             "email address. - `companyId` cannot be the partner's own company: partner staff are not managed through the API "
+             '(`403`). - Otherwise `companyId` must…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: city, companyId*, country, department, email*, firstName*, is365Active, isCompliance, '
-                   'isDigestOptIn, isDirectOptIn, isLoginDisabled, isOfficeStrongAuthentication, isShowInDirectory, lastName*, '
-                   'mobilePhone, phoneNumber, postalCode, priorityStatus, psaChildAccountKey, psaKey, psaSiteKey, source, state, '
-                   'streetAddress, ticketBoardOverride, ticketStatusOverride, title, userName (* = required)',
+           'desc': 'JSON object with fields: city, companyId*, country, department, email*, firstName*, is365Active, '
+                   'isCompliance, isDigestOptIn, isDirectOptIn, isLoginDisabled, isOfficeStrongAuthentication, '
+                   'isShowInDirectory, lastName*, mobilePhone, phoneNumber, postalCode, priorityStatus, psaChildAccountKey, '
+                   'psaKey, psaSiteKey, source, state, streetAddress, ticketBoardOverride, ticketStatusOverride, title, userName '
+                   '(* = required)',
            'ct': 'application/json'},
   'oid': ''},
  {'name': 'cloudradial_put_v2_user_id_supportpin',
   'method': 'PUT',
   'path': '/v2/user/{id}/supportpin',
   'cls': 'high_risk',
-  'summary': "Set a user's Support PIN. Sets the PIN a user quotes to the help desk, with the same rules and write path as the portal: the "
-             "PIN is checked against the partner's Support PIN rules (allowed characters, minimum length, at most 32 characters), written "
-             "to the user's PSA contact, and then saved. The PIN is never returned or logged. - When the user is not linked to a PSA "
-             'contact, or the P…',
+  'summary': "Set a user's Support PIN. Sets the PIN a user quotes to the help desk, with the same rules and write path as the "
+             "portal: the PIN is checked against the partner's Support PIN rules (allowed characters, minimum length, at most 32 "
+             "characters), written to the user's PSA contact, and then saved. The PIN is never returned or logged. - When the "
+             'user is not linked to a PSA contact, or the P…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -9942,10 +10000,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/action',
   'cls': 'restricted_read',
-  'summary': "List webhook actions. Lists the partner's (non-deleted) webhook actions by name, each with its latest run's status. - No "
-             'secret material is returned: each header shows its name and `isSet`, never its value, and the signing secret shows only as '
-             '`hasSigningSecret`. Key Vault secret names are never returned. - Run statuses: `0` Queued, `1` Sending, `2` Delivered, `3` '
-             'Failed, `4` Sk…',
+  'summary': "List webhook actions. Lists the partner's (non-deleted) webhook actions by name, each with its latest run's "
+             'status. - No secret material is returned: each header shows its name and `isSet`, never its value, and the signing '
+             'secret shows only as `hasSigningSecret`. Key Vault secret names are never returned. - Run statuses: `0` Queued, '
+             '`1` Sending, `2` Delivered, `3` Failed, `4` Sk…',
   'params': [],
   'body': None,
   'oid': ''},
@@ -9953,10 +10011,11 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/action',
   'cls': 'high_risk',
-  'summary': 'Create a webhook action. Creates a webhook action through the same service the portal uses, and generates its signing '
-             'secret. - **The signing secret is returned once**, in this response (`signingSecret`, `whsec_...`). Store it: no later read '
-             'returns it. Use rotate-secret to replace a lost secret. - The URL must pass the partner action URL policy (HTTPS, a public '
-             'host); `method` mus…',
+  'summary': "The new webhook action's signing secret (`signingSecret`, `whsec_...`), "
+             'shown once in this response. Create a webhook action. Creates a webhook action through the same service the portal '
+             'uses, and generates its signing secret. - The signing secret is returned once, in this response (`signingSecret`, '
+             '`whsec_...`). Store it: no later read returns it. Use rotate-secret to replace a lost secret. - The URL must pass '
+             'the partner action URL policy (HTTPS, a public host); `method` mus…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
@@ -9967,8 +10026,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/action/{id}',
   'cls': 'restricted_read',
-  'summary': "Get a webhook action. Returns one webhook action with its latest run's status. Header values and the signing secret are "
-             'never returned: the secret is shown only once, by create or rotate-secret.',
+  'summary': "Get a webhook action. Returns one webhook action with its latest run's status. Header values and the signing "
+             'secret are never returned: the secret is shown only once, by create or rotate-secret.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -9984,10 +10043,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'PUT',
   'path': '/v2/action/{id}',
   'cls': 'high_risk',
-  'summary': "Update a webhook action. Replaces a webhook action's name, description, enabled flag, URL, method and headers, through the "
-             'same service the portal uses. The signing secret is unchanged (see rotate-secret). - `type` cannot change. - `headers` '
-             "replaces the action's headers, matched by name: a header left out is removed (its secret is deleted from Key Vault), a "
-             'header sent with an emp…',
+  'summary': "Update a webhook action. Replaces a webhook action's name, description, enabled flag, URL, method and headers, "
+             'through the same service the portal uses. The signing secret is unchanged (see rotate-secret). - `type` cannot '
+             "change. - `headers` replaces the action's headers, matched by name: a header left out is removed (its secret is "
+             'deleted from Key Vault), a header sent with an emp…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -10006,9 +10065,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'DELETE',
   'path': '/v2/action/{id}',
   'cls': 'high_risk',
-  'summary': 'Delete a webhook action. Soft-deletes a webhook action and deletes its secrets from Key Vault. Its run history stays '
-             "readable. - Refused with `409` while any catalog item's Action question still picks the action; the body lists those catalog "
-             'items. Change those questions, or disable the action instead.',
+  'summary': 'Delete a webhook action. Soft-deletes a webhook action and deletes its secrets from Key Vault. Its run history '
+             "stays readable. - Refused with `409` while any catalog item's Action question still picks the action; the body "
+             'lists those catalog items. Change those questions, or disable the action instead.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -10040,8 +10099,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/action/{id}/disable',
   'cls': 'high_risk',
-  'summary': 'Disable a webhook action. Disables the action: submissions that pick it record a Skipped run and send nothing. This is how '
-             'to stop an action that catalog items still use.',
+  'summary': 'Disable a webhook action. Disables the action: submissions that pick it record a Skipped run and send nothing. '
+             'This is how to stop an action that catalog items still use.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -10057,10 +10116,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'POST',
   'path': '/v2/action/{id}/test',
   'cls': 'high_risk',
-  'summary': 'Send a test delivery. Sends the canned test payload (example ticket, company and user values, in the shape a catalog '
-             "submission sends) to the action's endpoint, signed as a real delivery is, and returns the result. - One attempt, made within "
-             'this request (10-second limit), never retried and never queued as a job. - The run is recorded as a test run attributed to '
-             '`Public API`, an…',
+  'summary': 'Send a test delivery. Sends the canned test payload (example ticket, company and user values, in the shape a '
+             "catalog submission sends) to the action's endpoint, signed as a real delivery is, and returns the result. - One "
+             'attempt, made within this request (10-second limit), never retried and never queued as a job. - The run is '
+             'recorded as a test run attributed to `Public API`, an…',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -10076,10 +10135,10 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/action/run',
   'cls': 'restricted_read',
-  'summary': 'List webhook action runs. Lists the runs of every webhook action (deleted actions included), newest first, one page at a '
-             'time. - Run statuses: `0` Queued, `1` Sending, `2` Delivered, `3` Failed, `4` Skipped. - Test runs are included (`isTest: '
-             "true`). - Runs cannot be resent through the API: resending queues a delivery job, which the API never does. Use the portal's "
-             'Run History.',
+  'summary': 'List webhook action runs. Lists the runs of every webhook action (deleted actions included), newest first, one '
+             'page at a time. - Run statuses: `0` Queued, `1` Sending, `2` Delivered, `3` Failed, `4` Skipped. - Test runs are '
+             'included (`isTest: true`). - Runs cannot be resent through the API: resending queues a delivery job, which the API '
+             "never does. Use the portal's Run History.",
   'params': [{'py': 'page',
               'wire': 'page',
               'loc': 'query',
@@ -10104,8 +10163,8 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/action/run/summary',
   'cls': 'restricted_read',
-  'summary': 'Summarize webhook action runs. Counts the runs recorded over the last 7 days, test runs left out: all runs, delivered, '
-             "failed, and the delivered share of finished runs. The same figures as the portal's Actions page.",
+  'summary': 'Summarize webhook action runs. Counts the runs recorded over the last 7 days, test runs left out: all runs, '
+             "delivered, failed, and the delivered share of finished runs. The same figures as the portal's Actions page.",
   'params': [],
   'body': None,
   'oid': ''},
@@ -10113,9 +10172,9 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
   'method': 'GET',
   'path': '/v2/action/run/{runId}',
   'cls': 'restricted_read',
-  'summary': 'Get a webhook action run. Returns one run in full: the request as sent (header values masked), the payload, every attempt, '
-             'the last status code and response excerpt, the failure reason, and `resentFromRunId` when the run was a portal resend. Runs '
-             'cannot be resent through the API.',
+  'summary': 'Get a webhook action run. Returns one run in full: the request as sent (header values masked), the payload, every '
+             'attempt, the last status code and response excerpt, the failure reason, and `resentFromRunId` when the run was a '
+             'portal resend. Runs cannot be resent through the API.',
   'params': [{'py': 'run_id',
               'wire': 'runId',
               'loc': 'path',
@@ -10125,6 +10184,26 @@ OPS = [{'name': 'cloudradial_v2_odata_archive_folder',
               'enum': None,
               'csv': False,
               'desc': 'The run id.'}],
+  'body': None,
+  'oid': ''},
+ {'name': 'cloudradial_post_v2_action_id_rotate_secret',
+  'method': 'POST',
+  'path': '/v2/action/{id}/rotate-secret',
+  'cls': 'high_risk',
+  'summary': "The webhook action's new signing secret (`signingSecret`), shown once "
+             "in this response. Rotate a webhook action's signing secret. Generates a new signing secret and deletes the "
+             'previous one from Key Vault; this cannot be undone. Every delivery after this call, including resends of earlier '
+             'runs, is signed with the new secret, so update the receiver before the next delivery. If the new secret cannot be '
+             'stored, the current one is kept.',
+  'params': [{'py': 'id',
+              'wire': 'id',
+              'loc': 'path',
+              'req': True,
+              'type': 'integer',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'The action id.'}],
   'body': None,
   'oid': ''}]
 
@@ -10146,7 +10225,14 @@ DROP_PATTERN = (
     r"|command[_\s.-]?line|script[_\s.-]?output|stdout|stderr|output|pwd|authori[sz]ation|bearer"
     r"|(^|[_\s.-])(html|body|comment|notes?)$|request[_\s.-]?body|connection[_\s.-]?string"
     r"|(access|license|sas|encryption|signing|master|shared|auth)[_\s.-]?keys?|script[_\s.-]?(text|body)|cmd[_\s.-]?line|conn[_\s.-]?str(ing)?"
-    r"|body[_\s.-]?text|log(on|in)[_\s.-]?user|(internal|admin)[_\s.-]?notes?|^memo$|^remarks?$)"
+    r"|body[_\s.-]?text|log(on|in)[_\s.-]?user|(internal|admin)[_\s.-]?notes?|^memo$|^remarks?$"
+    # identifiers that act as keys, PINs and webhook URLs, custom trait values, network and location data, remote-control ids
+    r"|update[_\s.-]?keys?|inbound[_\s.-]?address[_\s.-]?keys?|dedupe[_\s.-]?keys?|support[_\s.-]?pins?"
+    r"|webhook(?!s?[_\s.-]?configured)|^traits?$|traits?[_\s.-]?json|responses?[_\s.-]?json"
+    r"|ip[_\s.-]?address(?:es)?|^ip$|(?:last|internal|external|client|remote|source|public|local|user)[_\s.-]?ip(?:[_\s.-]?v?[46])?$|mac[_\s.-]?address"
+    r"|response[_\s.-]?excerpt|^request$|remediation[_\s.-]?info|evaluation[_\s.-]?info"
+    r"|screen[_\s.-]?connect|remote|(^|[_\s.-])(rdp|vnc)($|[_\s.-])|team[_\s.-]?viewer"
+    r"|street[_\s.-]?address|postal[_\s.-]?code|^(latitude|longitude)$)"
 )
 
 

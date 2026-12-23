@@ -1,7 +1,8 @@
 """Review decisions applied on top of the generated operation table (see generated_ops.py).
 
-Registered reads: no `$expand` (it can pull entities that are withheld), page sizes capped at 50 and checked before any
-request, and truncated replies say how to get the rest with `$top` / `$skip` (or `page[size]` / `page[number]`).
+All registered classes: no `$expand` (it can pull entities that are withheld).
+Reads and restricted reads: page sizes capped at 50 and checked before any request, and truncated replies say how to get
+the rest with `$top` / `$skip` (or `page[size]` / `page[number]`). Writes and deletes have no paging text.
 """
 import json
 import re
@@ -23,15 +24,18 @@ def _fix_text(text: str) -> str:
 
 def apply(ops):
     for op in ops:
-        if op["cls"] != "read":
-            continue
-        op["summary"] = _fix_text(op["summary"])
-        if op["path"].endswith("/$count"):
+        paged = op["cls"] in ("read", "restricted_read")
+        if paged:
+            op["summary"] = _fix_text(op["summary"])
+        if paged and op["path"].endswith("/$count"):
             first = op["summary"].split(". ")[0].rstrip(".")
             op["summary"] = f"{first}. Returns only the number of matching rows; takes `$filter` and no paging."
         params = []
         for p in op["params"]:
             if p["wire"] in _DROP_WIRE:
+                continue
+            if not paged:
+                params.append(p)
                 continue
             if p["wire"] == "$top":
                 p["desc"] = "Max rows per page, 1 to 50 (larger values are refused). Page with $skip."
@@ -94,6 +98,15 @@ def _hint(op, kw, shown, total, size):
         d = max((x for x in range(1, min(shown, size) + 1) if size % x == 0), default=1)
         return (f"Showing {shown} of {total} rows of this page. For the rest repeat with page[size]={d} and "
                 f"page[number]={(number - 1) * size // d + shown // d + 1}, then raise page[number].")
+    if "skip" in wires and "take" in wires:
+        skip = _int(kw.get(wires["skip"])) or 0
+        return f"Showing {shown} of {total} rows of this page. Call again with skip={skip + shown} and take (1-50) for the rest."
+    if "page" in wires and "pageSize" in wires:
+        size = _int(kw.get(wires["pageSize"])) or MAX_PAGE
+        number = _int(kw.get(wires["page"])) or 1
+        d = max((x for x in range(1, min(shown, size) + 1) if size % x == 0), default=1)
+        return (f"Showing {shown} of {total} rows of this page. For the rest repeat with pageSize={d} and "
+                f"page={(number - 1) * size // d + shown // d + 1}, then raise page.")
     return f"Showing {shown} of {total} rows; this tool cannot page, narrow the request."
 
 
@@ -167,8 +180,8 @@ def _shape(op, kw, data, g):
     if isinstance(data, list):
         holder, key, rows = None, None, data
     elif isinstance(data, dict):
-        lists = {k: v for k, v in data.items() if isinstance(v, list) and k in ("value", "data")}
-        key = "value" if "value" in lists else "data" if "data" in lists else None
+        lists = {k: v for k, v in data.items() if isinstance(v, list) and k in ("value", "data", "items", "results", "rows")}
+        key = next((k for k in ("value", "data", "items", "results", "rows") if k in lists), None)
         holder, rows = data, lists.get(key, [])
     else:
         return None
