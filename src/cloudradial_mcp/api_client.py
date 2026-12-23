@@ -48,15 +48,37 @@ def _classify(status_code: int) -> tuple[str, bool]:
     return "invalid_argument", False
 
 
+# A write that failed this way never reached the vendor; any other failure without an answer may have.
+_NOT_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
+
+
 class CloudRadialError(Exception):
-    def __init__(self, status_code: int, message: str):
+    """``write`` marks a failed change: it is never reported as retryable."""
+
+    def __init__(self, status_code: int, message: str, *, write: bool = False):
         self.status_code = status_code
         self.message = message
+        self.write = write
         super().__init__(f"CloudRadial API error {status_code}: {message}")
 
     def to_envelope(self) -> str:
         code, retryable = _classify(self.status_code)
-        return error_envelope(code, self.message, retryable)
+        return error_envelope(code, self.message, retryable and not self.write)
+
+
+def _write_error(status_code: int, *, sent: bool = True, detail: str = "") -> CloudRadialError:
+    """The error for a change that got no clear answer. It is sent once and never again (T-862)."""
+    if not sent:
+        return CloudRadialError(0, "Could not connect to CloudRadial. The request was not sent.", write=True)
+    what = f"CloudRadial answered HTTP {status_code}" if status_code else "CloudRadial did not answer"
+    if detail:
+        what += f" ({detail[:300]})"
+    return CloudRadialError(
+        status_code,
+        f"Result unknown: {what}. The change may already have been carried out. "
+        "Check in CloudRadial first; do not run it again before that.",
+        write=True,
+    )
 
 
 class CloudRadialClient:
@@ -129,8 +151,12 @@ class CloudRadialClient:
         headers = self._headers()
         params = self._clean_params(params)
 
+        # A change is sent once. After a timeout or a 5xx CloudRadial may already have done it.
+        write = method != "GET"
+        retries = 0 if write else _MAX_RETRIES
+
         last_exc: Exception | None = None
-        for attempt in range(_MAX_RETRIES + 1):
+        for attempt in range(retries + 1):
             try:
                 resp = await client.request(
                     method,
@@ -142,16 +168,24 @@ class CloudRadialClient:
                 )
             except httpx.RequestError as e:
                 last_exc = e
-                if attempt < _MAX_RETRIES:
+                if attempt < retries:
                     await asyncio.sleep(min(2**attempt, _MAX_BACKOFF_SECONDS))
                     continue
+                if write:
+                    raise _write_error(0, sent=not isinstance(e, _NOT_SENT)) from e
                 raise CloudRadialError(0, f"Could not reach {target!r}: {e or type(e).__name__}") from e
 
-            if resp.status_code in _RETRYABLE_STATUS and attempt < _MAX_RETRIES:
+            if resp.status_code in _RETRYABLE_STATUS and attempt < retries:
                 await asyncio.sleep(self._retry_delay(resp, attempt))
                 continue
 
-            self._raise_for_status(resp)
+            try:
+                self._raise_for_status(resp)
+            except CloudRadialError as e:
+                if write and (resp.status_code >= 500 or resp.status_code == 408):
+                    raise _write_error(resp.status_code, detail=str(e.message)) from e
+                e.write = write
+                raise
             return self._parse_body(resp)
 
         # Unreachable in practice (loop always returns or raises above), but
