@@ -89,7 +89,9 @@ async def test_other_4xx_on_a_write_shows_the_vendor_reason(upstream, write):
 # --- 200 replies that confirm nothing, every write method; old tools and SpecClient ---
 from cloudradial_mcp.api_client import SpecClient  # noqa: E402
 
-UNCLEAR_200 = {"empty": lambda: httpx.Response(200), "not_json": lambda: httpx.Response(200, text="<html>ok</html>")}
+UNCLEAR_200 = {"empty": lambda: httpx.Response(200), "not_json": lambda: httpx.Response(200, text="<html>ok</html>"),
+             "json_null": lambda: httpx.Response(200, text="null"), "empty_201": lambda: httpx.Response(201),
+             "empty_202": lambda: httpx.Response(202)}
 
 
 def _wire(monkeypatch, make):
