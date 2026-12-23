@@ -1,4 +1,5 @@
 import contextvars
+import re
 from collections.abc import Callable
 
 from mcp.server.fastmcp import FastMCP
@@ -16,6 +17,35 @@ from .config import Settings
 _gateway_creds_var: contextvars.ContextVar[tuple[str, str] | None] = contextvars.ContextVar(
     "cloudradial_gateway_creds", default=None
 )
+
+
+_QUERY_PARAMS = {"$filter", "$orderby", "$select", "$expand", "sort", "include"}
+_LITERAL = re.compile(r"'(?:[^']|'')*'|\"[^\"]*\"")
+_CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
+_WORDS = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*")
+
+
+async def _query_guard(op, kw, client):
+    """Refuse a query that names a withheld field, so it cannot filter, sort, select or expand on one."""
+    from .tools.generated import DROP_PATTERN, error_envelope
+    from .tools.generated_review import check_paging
+
+    bad = check_paging(op, kw)
+    if bad:
+        return error_envelope("invalid_argument", bad)
+
+    for p in op["params"]:
+        v = kw.get(p["py"])
+        if p["wire"] not in _QUERY_PARAMS or not isinstance(v, str):
+            continue
+        if p["wire"] == "$select" and "*" in v:
+            return error_envelope("invalid_argument", "$select=* is not available through this tool: name the fields you need")
+        words = _WORDS.findall(_LITERAL.sub("", v))
+        for name in [*words, *(f"{a} {b}" for a, b in zip(words, words[1:]))]:  # "Custom Field" is two words
+            flat = name.replace("-", "_")  # "E-mail" is read as e_mail, like a response key
+            if any(DROP_PATTERN.search(x) for x in (name, flat, _CAMEL.sub("_", flat), flat.lower(), flat.replace("_", ""))):
+                return error_envelope("invalid_argument", f"{p['wire']} names a field that is not available through this tool: {name}")
+    return None
 
 
 def get_client_from_context(settings: Settings) -> CloudRadialClient | None:
@@ -78,8 +108,12 @@ class GatewayCredsMiddleware:
             _gateway_creds_var.reset(ctx_token)
 
 
-def create_mcp_server(settings: Settings) -> FastMCP:
-    """Build the FastMCP server instance and register all CloudRadial tools."""
+def create_mcp_server(settings: Settings, check_grant=None) -> FastMCP:
+    """Build the FastMCP server instance and register all CloudRadial tools.
+
+    check_grant(tool_name) -> bool is the single grant gate for the spec-generated tools
+    (only ordinary reads are registered, shipped switched off behind tools/explicit.py; without it none is registered).
+    """
     # DNS-rebinding protection is a browser-oriented safeguard that rejects
     # non-localhost Host headers with 421. Disable it so the server works
     # correctly behind a reverse proxy or docker network.
@@ -123,5 +157,15 @@ def create_mcp_server(settings: Settings) -> FastMCP:
     feedback.register(mcp, client_factory)
     token.register(mcp, client_factory)
     archive.register(mcp, client_factory)
+
+    from .api_client import SpecClient
+    from .tools import generated
+    from .tools.generated_review import shape
+
+    def spec_client_factory() -> SpecClient | None:
+        client = client_factory()
+        return SpecClient(client) if client is not None else None
+
+    generated.register(mcp, spec_client_factory, check_grant=check_grant, guard=_query_guard, shape=shape)
 
     return mcp

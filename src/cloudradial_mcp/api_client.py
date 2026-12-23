@@ -63,6 +63,8 @@ class CloudRadialError(Exception):
 
     def to_envelope(self) -> str:
         code, retryable = _classify(self.status_code)
+        if self.status_code == 429:  # rate limited: the change was not carried out, so it can be sent again
+            return error_envelope(code, self.message, True)
         return error_envelope(code, self.message, retryable and not self.write)
 
 
@@ -145,14 +147,19 @@ class CloudRadialClient:
         path: str,
         params: dict | None = None,
         json_body: Any = None,
+        extra_headers: dict[str, str] | None = None,
+        retry_5xx: bool = True,
     ) -> Any:
         client = _get_http_client()
         target = f"{self._base_url}{path}"
         headers = self._headers()
+        for k, v in (extra_headers or {}).items():  # spec-declared headers / body content type; never auth
+            if k.lower() not in ("authorization", "accept", "content-length", "host"):
+                headers[k] = v
         params = self._clean_params(params)
 
         # A change is sent once. After a timeout or a 5xx CloudRadial may already have done it.
-        write = method != "GET"
+        write = method != "GET" or not retry_5xx  # retry_5xx=False marks a state-changing call (incl. side-effect GETs)
         retries = 0 if write else _MAX_RETRIES
 
         last_exc: Exception | None = None
@@ -187,8 +194,17 @@ class CloudRadialClient:
             except CloudRadialError as e:
                 if write and (resp.status_code >= 500 or resp.status_code == 408):
                     raise _write_error(resp.status_code, detail=str(e.message)) from e
+                if write and resp.status_code == 429:
+                    raise CloudRadialError(
+                        429,
+                        "Not executed: CloudRadial rate-limited the request (HTTP 429), so nothing was changed. "
+                        "Wait a moment, then send it again.",
+                        write=True,
+                    ) from e
                 e.write = write
                 raise
+            if write and method.upper() in ("POST", "PUT", "PATCH") and resp.status_code == 200 and not resp.content:
+                raise _write_error(200, detail="empty reply")  # a DELETE 204 is a normal answer; an empty create/update is not
             return self._parse_body(resp)
 
         # Unreachable in practice (loop always returns or raises above), but
@@ -208,3 +224,29 @@ class CloudRadialClient:
 
     async def delete(self, path: str, params: dict | None = None, json_body: Any = None) -> Any:
         return await self.request("DELETE", path, params=params, json_body=json_body)
+
+
+class SpecClient:
+    """Adapter the spec-generated tools (tools/generated.py) call: ``request(method, path, params=, json_body=, headers=)``.
+
+    Reads retry on 429/5xx as before; anything that can change state (non-GET, or a GET flagged
+    side_effect) retries on 429 only. Credentials stay in CloudRadialClient.
+    """
+
+    def __init__(self, client: CloudRadialClient):
+        self._client = client
+
+    async def request(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: dict | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        side_effect: bool = False,
+    ) -> Any:
+        write = method.upper() != "GET" or side_effect
+        return await self._client.request(
+            method, path, params=params, json_body=json_body, extra_headers=headers, retry_5xx=not write
+        )
